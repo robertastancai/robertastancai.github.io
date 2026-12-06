@@ -1,0 +1,1443 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<title>Portale analisi gara F1 · Robert Astancai</title>
+<meta name="description" content="Portale analisi gara F1 di Robert Astancai: telemetria, passo gara, tempi di prove libere, qualifiche e gara, previsioni, meteo, gomme e notizie del prossimo GP.">
+<meta name="robots" content="index, follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Portale analisi gara F1", "url": "https://robertastancai.github.io/portale/", "inLanguage": ["it", "en"], "description": "Portale analisi gara F1 di Robert Astancai: telemetria, passo gara, tempi di prove libere, qualifiche e gara, previsioni, meteo, gomme e notizie del prossimo GP.", "author": {"@type": "Person", "name": "Robert Astancai", "url": "https://robertastancai.github.io/"}, "isPartOf": {"@type": "WebSite", "name": "Robert Astancai", "url": "https://robertastancai.github.io/"}}</script>
+<meta name="author" content="Robert Astancai">
+<link rel="canonical" href="https://robertastancai.github.io/portale/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Portale analisi gara F1 · Robert Astancai">
+<meta property="og:description" content="Notizie, meteo, gomme, telemetria e passo gara del prossimo GP di Formula 1.">
+<meta property="og:url" content="https://robertastancai.github.io/portale/">
+<style>
+:root {
+  --red: #e10600; --red-d: #b00500; --black: #0b0b0c; --coal: #161617; --coal2: #222224; --white: #fff; --grey: #a1a1a6; --line: rgba(255,255,255,.1);
+  /* system fonts only. Bahnschrift (Windows) is the condensed racing face; Mac/Linux fall back to their own condensed faces */
+  --f-display: "Segoe UI Variable Display", "Segoe UI", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Roboto, Arial, sans-serif;
+  --f-num: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, Arial, sans-serif;
+  --f-body: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "Cascadia Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ease-b: cubic-bezier(.34,1.56,.64,1);
+  --r: 18px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--black); color: var(--white); font-family: var(--f-body); font-size: 17px; line-height: 1.6; letter-spacing: .005em; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 6px; }
+.site[data-lang="it"] [lang="en"], .site[data-lang="en"] [lang="it"] { display: none !important; }
+.wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+h1, h2 { font-family: var(--f-display); font-weight: 800; letter-spacing: -.04em; line-height: 1; margin: 0; text-wrap: balance; }
+h3 { font-family: var(--f-body); font-weight: 650; font-size: 1.15rem; line-height: 1.25; margin: 0; letter-spacing: -.01em; }
+p { margin: 0; }
+.eyebrow { font-size: .95rem; color: var(--red); font-weight: 650; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+.eyebrow::before { content: ""; width: 26px; height: 3px; background: var(--red); border-radius: 2px; }
+.title { font-size: clamp(2.6rem, 6.4vw, 5rem); margin-bottom: 14px; }
+.title b { color: var(--red); font-weight: 700; }
+.intro { color: var(--grey); max-width: 58ch; font-size: 1.08rem; margin-bottom: 38px; }
+.sub { font-family: var(--f-display); font-weight: 800; letter-spacing: -.03em; font-size: clamp(1.7rem, 3.2vw, 2.4rem); line-height: 1.05; margin: 64px 0 8px; }
+.src { font-size: .82rem; color: #7d7d82; margin-top: 18px; max-width: 90ch; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* nav */
+.nav { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 16px); left: 0; right: 0; z-index: 50; pointer-events: none; }
+.nav .wrap { display: flex; justify-content: flex-end; }
+.brand-fix { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 16px); left: 0; right: 0; z-index: 51; pointer-events: none; mix-blend-mode: difference; }
+.brand-fix .wrap { display: flex; }
+.brand { pointer-events: auto; display: flex; padding: 6px; border-radius: 999px; color: #fff; text-decoration: none; }
+.brand-mark { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #fff; display: grid; place-items: center; }
+.logo { width: 24px; height: auto; fill: currentColor; overflow: visible; }
+.logo > * { animation: stroke-in .8s cubic-bezier(.2,.8,.2,1) both; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.lg-bar { animation-delay: .1s; } .lg-r { animation-delay: .2s; }
+@keyframes stroke-in { from { transform: translateY(90px); opacity: 0; } }
+.brand:hover .lg-slash { transform: translateX(-26px); } .brand:hover .lg-r { transform: translateX(26px); }
+.menu { pointer-events: auto; display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(11,11,12,.92); border: 1px solid var(--line); }
+.menu a { text-decoration: none; padding: 10px 14px; border-radius: 999px; font-size: .92rem; font-weight: 550; transition: background .2s; }
+.menu a:hover { background: rgba(255,255,255,.1); }
+.lang { appearance: none; border: 0; width: 40px; height: 40px; border-radius: 50%; margin-inline: 4px; background: rgba(255,255,255,.1); color: inherit; font: 700 .8rem var(--f-body); cursor: pointer; overflow: hidden; display: grid; place-items: center; }
+.lang-roll { display: block; height: 1.2em; line-height: 1.2em; overflow: hidden; }
+.lang-roll span { display: block; transition: transform .45s cubic-bezier(.7,0,.2,1); }
+.site[data-lang="en"] .lang-roll span { transform: translateY(-100%); }
+.menu .cta { background: var(--red); color: #fff; padding: 11px 20px; }
+.menu .cta:hover { background: var(--red-d); }
+@media (max-width: 1000px) { .menu .link { display: none; } }
+
+.kerb { height: 10px; background: repeating-linear-gradient(90deg, var(--red) 0 40px, #fff 40px 80px); }
+.chk { height: 24px; background: conic-gradient(#fff 25%, #000 0 50%, #fff 0 75%, #000 0) 0 0 / 24px 24px; }
+
+/* hero */
+.hero { position: relative; min-height: min(100svh, 920px); display: flex; align-items: flex-end; overflow: hidden; background: var(--black); isolation: isolate; }
+.hero-stripes { position: absolute; inset: 0; z-index: -3; background: linear-gradient(115deg, transparent 52%, var(--red) 52% 61%, transparent 61% 64%, #fff 64% 66%, transparent 66%), var(--black); transition: opacity .8s; }
+.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; z-index: -2; opacity: 0; transform: scale(1.06); transition: opacity 1s ease, transform 2.4s cubic-bezier(.2,.8,.2,1); }
+.hero.has-photo .hero-photo { opacity: 1; transform: none; }
+.hero.has-photo .hero-stripes { opacity: 0; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(11,11,12,.55), transparent 28%, rgba(11,11,12,.1) 55%, rgba(11,11,12,.88)), linear-gradient(90deg, rgba(11,11,12,.6), transparent 65%); }
+.hero-inner { padding-block: 150px 60px; }
+.hero h1 { font-size: clamp(3.2rem, 9.6vw, 8.4rem); line-height: .95; letter-spacing: -.05em; }
+.hero h1 .l { display: block; } .hero h1 .r { color: var(--red); }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.chip { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 999px; background: rgba(255,255,255,.14); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-weight: 600; font-size: .95rem; animation: chip-in .6s cubic-bezier(.2,.8,.2,1) both; }
+.chip.red { background: var(--red); animation-delay: .14s; }
+@keyframes chip-in { from { transform: translateX(-24px); opacity: 0; } }
+.live { width: 9px; height: 9px; border-radius: 50%; background: var(--red); animation: pulse 1.6s infinite; }
+@keyframes pulse { 50% { opacity: .25; } }
+
+section { padding-block: 96px; }
+@media (max-width: 820px) { section { padding-block: 64px; } }
+.light { background: #fff; color: #0b0b0c; } .light .intro { color: #55555a; } .light .src { color: #77777c; }
+.dark2 { background: var(--coal); }
+
+/* cards: news */
+.news { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
+@media (max-width: 960px) { .news { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 620px) { .news { grid-template-columns: minmax(0,1fr); } }
+.card { display: flex; flex-direction: column; background: var(--black); color: #fff; text-decoration: none; position: relative; border-radius: var(--r); overflow: hidden; transition: transform .35s var(--ease-b), box-shadow .3s; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 22px 40px rgba(0,0,0,.25); }
+.card .ph { aspect-ratio: 16 / 10; background: #1a1a1a; position: relative; overflow: hidden; }
+.card .ph img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+.card:hover .ph img { transform: scale(1.05); }
+.card .ph.none { display: grid; place-items: center; background: repeating-linear-gradient(115deg, #151515 0 18px, #1d1d1d 18px 36px); font-family: var(--f-display); font-weight: 700; font-size: 1.5rem; color: #444;  }
+.card .credit { position: absolute; right: 8px; bottom: 8px; font-size: .68rem; background: rgba(0,0,0,.6); color: #fff; padding: 2px 8px; border-radius: 999px; }
+.card .tag { position: absolute; left: 12px; top: 12px; background: var(--red); color: #fff; font-weight: 650; font-size: .76rem; padding: 4px 11px; border-radius: 999px; }
+.card .tag.news { background: #fff; color: #000; } .card .tag.tech { background: rgba(11,11,12,.85); color: #fff; }
+.card .bd { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card h3 { font-size: 1.12rem; }
+.card p { font-size: .9rem; color: #b5b5ba; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.card .meta { margin-top: auto; padding-top: 6px; font-size: .78rem; color: #8b8b90; display: flex; justify-content: space-between; gap: 10px; }
+.card .meta b { color: #fff; font-weight: 600; }
+
+/* grand prix */
+.gp { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr); gap: 20px; align-items: center; }
+@media (max-width: 960px) { .gp { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } .gp .trackbox { grid-column: 1 / -1; order: -1; } }
+@media (max-width: 520px) { .gp { grid-template-columns: minmax(0,1fr); } }
+.col { display: grid; gap: 14px; }
+.stat { background: var(--coal); border-radius: var(--r); padding: 20px 22px; }
+.stat .k { font-size: .84rem; color: var(--grey); font-weight: 550; }
+.stat .v { font-family: var(--f-display); font-weight: 800; font-size: 2.7rem; letter-spacing: -.03em; line-height: 1; margin: 6px 0 6px; font-variant-numeric: tabular-nums; }
+.stat .v small { font-size: 1.1rem; color: var(--grey); font-weight: 500; margin-left: 4px; font-family: var(--f-body); }
+.stat .s { font-size: .86rem; color: #bdbdc2; }
+.stat.hot { background: var(--red); } .stat.hot .k, .stat.hot .s { color: rgba(255,255,255,.88); }
+.trackbox svg { width: 100%; height: auto; display: block; overflow: visible; }
+.trackbox .base { fill: none; stroke: #262628; stroke-width: 22; stroke-linejoin: round; stroke-linecap: round; }
+.trackbox .run { fill: none; stroke: #fff; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.trackbox.in .run { animation: draw 2.6s cubic-bezier(.65,0,.35,1) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.trackbox .car { fill: var(--red); stroke: #fff; stroke-width: 3; opacity: 0; }
+.trackbox.in .car { opacity: 1; transition: opacity .3s 2.6s; }
+.gpname { text-align: center; margin-top: 10px; font-size: .9rem; color: var(--grey); }
+
+/* weather */
+.wx { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; }
+@media (max-width: 960px) { .wx { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 480px) { .wx { grid-template-columns: minmax(0,1fr); } }
+.wxc { background: var(--coal); border-radius: var(--r); padding: 18px; display: grid; gap: 4px; }
+.wxc.race { background: var(--red); }
+.wxc .nm { font-weight: 650; } .wxc .tm { font-size: .8rem; color: var(--grey); } .wxc.race .tm { color: rgba(255,255,255,.85); }
+.wxc svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; margin: 8px 0 2px; }
+.wxc .t { font-family: var(--f-display); font-weight: 700; font-size: 2.3rem; line-height: 1; }
+.wxc .d { font-size: .82rem; color: #c4c4c8; display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 2px 12px; margin-top: 6px; }
+.wxc.race .d { color: #fff; }
+.bar { height: 6px; background: rgba(255,255,255,.12); border-radius: 3px; overflow: hidden; margin-top: 6px; } .bar i { display: block; height: 100%; background: #5aa9ff; }
+.wxc.race .bar { background: rgba(255,255,255,.3); } .wxc.race .bar i { background: #fff; }
+
+/* tyres */
+.tyres { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+@media (max-width: 860px) { .tyres { grid-template-columns: minmax(0,1fr); } }
+.tyre { background: var(--coal); border-radius: var(--r); padding: 22px; display: grid; gap: 10px; }
+.tyre svg.tr { width: 150px; height: 150px; margin: 0 auto 4px; transition: transform .9s cubic-bezier(.34,1.2,.64,1); }
+.tyre:hover svg.tr { transform: rotate(120deg); }
+.tyre h3 { text-align: center; font-size: 1.3rem; }
+.tyre .big { text-align: center; color: var(--grey); font-size: .9rem; margin-top: -6px; }
+.tyre dl { margin: 0; display: grid; gap: 8px; font-size: .9rem; }
+.tyre dl div { display: grid; grid-template-columns: 8.2em 1fr; gap: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+.tyre dt { color: var(--grey); } .tyre dd { margin: 0; }
+.range { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 0 0 8px; }
+.range div { text-align: center; padding: 14px 4px 10px; border-radius: 12px; background: var(--coal2); color: #777; font-family: var(--f-display); font-weight: 700; font-size: 1.5rem; line-height: 1; position: relative; }
+.range div small { display: block; font-family: var(--f-body); font-weight: 500; font-size: .72rem; margin-top: 6px; }
+.range .on { color: #fff; }
+.range .on.s { background: #e10600; } .range .on.m { background: #ffd100; color: #111; } .range .on.h { background: #f5f5f5; color: #111; }
+.scale { display: flex; justify-content: space-between; font-size: .8rem; color: var(--grey); margin-bottom: 26px; }
+.dry { margin-top: 26px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+@media (max-width: 700px) { .dry { grid-template-columns: minmax(0,1fr); } }
+.yr { background: var(--coal); border-radius: var(--r); padding: 18px 20px; }
+.yr b { font-family: var(--f-display); font-size: 1.9rem; font-weight: 700; display: block; line-height: 1; }
+.yr span { font-size: .85rem; color: var(--grey); }
+.yr .dist { display: flex; gap: 3px; margin-top: 10px; height: 8px; } .yr .dist i { display: block; background: var(--red); border-radius: 2px; } .yr .dist i:nth-child(2) { background: #fff; } .yr .dist i:nth-child(3) { background: #666; }
+.wet { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: 18px; }
+@media (max-width: 760px) { .wet { grid-template-columns: minmax(0,1fr); } }
+.wet .tyre svg.tr { width: 120px; height: 120px; }
+
+/* picker */
+.picker { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.pk { position: relative; }
+.pk input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.pk span { display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 10px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.18); background: var(--black); font: 650 .88rem var(--f-body); transition: background .15s, color .15s, transform .25s var(--ease-b); }
+.pk span::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--tc); flex: none; }
+.pk span::after { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.4); display: grid; place-items: center; font-size: 10px; line-height: 1; }
+.pk input:checked + span { background: #fff; color: #000; border-color: #fff; }
+.pk input:checked + span::after { content: "✓"; background: var(--red); border-color: var(--red); color: #fff; }
+.pk input:hover + span { transform: translateY(-2px); }
+.pk input:focus-visible + span { outline: 2px solid var(--red); outline-offset: 2px; }
+.pk em { font-style: normal; color: var(--red); }
+.quick { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+.quick button, .ghost { appearance: none; background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; padding: 7px 15px; font: 600 .85rem var(--f-body); cursor: pointer; transition: background .2s; }
+.quick button:hover, .ghost:hover { background: rgba(255,255,255,.12); }
+.hint { font-size: .9rem; color: var(--grey); margin-bottom: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.lab { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: 14px; align-items: start; }
+@media (max-width: 960px) { .lab { grid-template-columns: minmax(0,1fr); } }
+.panel { background: var(--black); border-radius: var(--r); padding: 18px; }
+.panel h4 { margin: 0 0 8px; font: 650 .9rem var(--f-body); color: var(--grey); }
+#map { width: 100%; height: auto; display: block; touch-action: none; cursor: crosshair; }
+.cv { position: relative; touch-action: none; cursor: crosshair; }
+.cv canvas { display: block; width: 100%; }
+.cv .o { position: absolute; inset: 0; pointer-events: none; }
+.charts { display: grid; gap: 16px; }
+.ctl { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.play { appearance: none; border: 0; width: 44px; height: 44px; border-radius: 50%; background: var(--red); color: #fff; cursor: pointer; display: grid; place-items: center; flex: none; transition: transform .25s var(--ease-b); }
+.play:hover { transform: scale(1.1); } .play svg { width: 15px; height: 15px; fill: currentColor; }
+input[type=range] { flex: 1; accent-color: var(--red); min-width: 0; }
+.read { margin-top: 12px; display: grid; gap: 4px; font-size: .8rem; }
+.read .rw { display: grid; grid-template-columns: 3.2em repeat(4, minmax(0,1fr)); gap: 4px 8px; padding: 7px 10px; border-radius: 10px; background: var(--coal); border-left: 4px solid var(--c); color: #d8d8dc; font-variant-numeric: tabular-nums; }
+.read .rw b { color: #fff; } .read .rw em { font-style: normal; color: #7f7f84; font-size: .72rem; display: block; }
+.read .ttl { font-size: .82rem; color: var(--grey); padding: 4px 2px 2px; }
+.tip { position: fixed; z-index: 80; pointer-events: none; background: rgba(22,22,23,.96); border: 1px solid rgba(255,255,255,.18); border-radius: 12px; padding: 10px 12px; font-size: .78rem; box-shadow: 0 12px 30px rgba(0,0,0,.5); display: none; max-width: 340px; font-variant-numeric: tabular-nums; }
+.tip .h { font-weight: 650; margin-bottom: 6px; color: #fff; display: flex; justify-content: space-between; gap: 14px; }
+.tip table { border-collapse: collapse; width: 100%; min-width: 0; }
+.tip th, .tip td { padding: 2px 6px 2px 0; text-align: right; font-size: .76rem; border: 0; background: none; color: #ddd; text-transform: none; letter-spacing: 0; font-family: var(--f-body); font-weight: 400; }
+.tip th { color: #8d8d92; font-size: .68rem; } .tip td:first-child, .tip th:first-child { text-align: left; }
+.tip td:first-child { font-weight: 700; color: #fff; padding-left: 8px; border-left: 3px solid var(--c); }
+
+/* tables */
+.tw { overflow: auto; -webkit-overflow-scrolling: touch; border-radius: var(--r); border: 1px solid #e3e3e6; }
+.tw.laps { max-height: 560px; }
+table { width: 100%; min-width: 700px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { text-align: left; font: 650 .8rem var(--f-body); color: #fff; background: var(--black); padding: 12px 14px; position: sticky; top: 0; z-index: 2; white-space: nowrap; }
+td { padding: 11px 14px; border-bottom: 1px solid #ececef; font-size: .93rem; white-space: nowrap; }
+tr.row { transition: background .2s; } tr.row:hover { background: #f4f4f6; }
+td.pos { font-family: var(--f-display); font-weight: 700; font-size: 1.4rem; width: 54px; }
+.drvc { display: flex; align-items: center; gap: 10px; font-weight: 650; }
+.drvc i { width: 5px; height: 32px; background: var(--c); border-radius: 3px; flex: none; }
+.drvc small { display: block; font-weight: 400; color: #666; font-size: .78rem; }
+td.mono { font-family: var(--f-num); font-size: 1rem; }
+td.best, .fast { color: var(--red); font-weight: 700; }
+.pbar { height: 4px; background: #eee; margin-top: 5px; border-radius: 2px; } .pbar i { display: block; height: 100%; background: var(--red); border-radius: 2px; transform-origin: left; }
+.cmp { display: inline-flex; gap: 4px; }
+.cmp span, .cc { font: 700 .7rem var(--f-num); padding: 2px 6px; border-radius: 5px; color: #000; border: 1.5px solid #000; }
+.cmp .S, .cc.S { background: #e10600; color: #fff; border-color: #e10600; } .cmp .M, .cc.M { background: #ffd100; border-color: #ffd100; } .cmp .H, .cc.H { background: #fff; } .cmp .I, .cc.I { background: #2db84b; border-color: #2db84b; color: #fff; } .cmp .W, .cc.W { background: #1e6ad6; border-color: #1e6ad6; color: #fff; }
+.cc { margin-right: 6px; padding: 0 4px; font-size: .62rem; vertical-align: 1px; }
+td.lap { color: #777; width: 56px; } td.pit { background: #f7f7f8; color: #999; font-style: italic; }
+.tw.laps th:first-child, .tw.laps td:first-child { position: sticky; left: 0; background: #fff; z-index: 1; } .tw.laps th:first-child { background: var(--black); z-index: 3; }
+.ideal { font-weight: 700; }
+.sec b { display: block; font-family: var(--f-num); font-size: 1.02rem; } .sec small { color: #777; }
+.sec.p b { color: #7b2cbf; }
+
+
+/* thermometer for tyre windows */
+.thermo { margin: 4px 0 6px; }
+.thermo .tb { position: relative; height: 14px; background: #262628; border-radius: 7px; overflow: hidden; }
+.thermo .tb i { position: absolute; top: 0; bottom: 0; display: block; }
+.thermo .win { border-radius: 7px; opacity: .95; }
+.thermo .lv { background: repeating-linear-gradient(135deg, rgba(120,170,255,.9) 0 4px, rgba(120,170,255,.35) 4px 8px); z-index: 2; mix-blend-mode: normal; }
+.thermo .bt { width: 3px; background: #000; z-index: 3; }
+.thermo .tk { position: relative; height: 16px; margin-top: 4px; font-size: .68rem; color: #77777c; }
+.thermo .tk span { position: absolute; transform: translateX(-50%); }
+.tyre h3 span { color: var(--grey); font-weight: 500; font-size: .95rem; margin-left: 4px; }
+/* super times */
+.pickrow { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.pickrow label { font-weight: 600; color: var(--grey); }
+.pickrow select { background: var(--black); color: #fff; border: 1.5px solid rgba(255,255,255,.25); border-radius: 999px; padding: 10px 18px; font: 600 .95rem var(--f-body); min-width: 260px; max-width: 100%; }
+#sup-chart { display: grid; gap: 8px; }
+.schead { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; font-size: .86rem; color: #ccc; margin-bottom: 6px; }
+.schead i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; } .schead em { font-style: normal; color: var(--grey); margin-left: auto; }
+.k1 { background: #e10600; } .k2 { background: #f4f4f4; } .k3 { background: #777; }
+.sc { display: grid; grid-template-columns: 10.5em minmax(0, 1fr) 5.6em; gap: 12px; align-items: center; }
+.scn { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .scn i { width: 5px; height: 22px; border-radius: 3px; flex: none; }
+.sbar { display: flex; height: 18px; background: #1c1c1e; border-radius: 9px; overflow: hidden; } .sbar b { display: block; height: 100%; transition: width .8s var(--ease-b); }
+.scv { text-align: right; font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+@media (max-width: 620px) { .sc { grid-template-columns: 7.5em minmax(0, 1fr) 4.6em; } .scn { font-size: .82rem; } }
+
+/* tyre pictograms */
+.stn { display: flex; gap: 10px; align-items: flex-start; }
+.st1 { display: grid; justify-items: center; gap: 1px; min-width: 46px; }
+.st1 b { font-size: .95rem; line-height: 1.1; } .st1 small { font-size: .68rem; color: #777; line-height: 1.15; white-space: nowrap; } .st1 small.cl { color: #b00500; }
+.ti { display: block; }
+.cc { border-radius: 50%; width: 19px; height: 19px; padding: 0; display: inline-grid; place-items: center; font-size: .62rem; vertical-align: -4px; }
+/* trend */
+#trend { display: block; }
+.legend2 { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.lg { appearance: none; background: var(--black); color: #fff; border: 1.5px solid rgba(255,255,255,.16); border-radius: 999px; padding: 6px 13px 6px 10px; font: 600 .85rem var(--f-body); display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: opacity .2s; }
+.lg i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); } .lg.off { opacity: .35; } .lg:hover { border-color: #fff; }
+.tr { font-weight: 650; font-size: .9rem; white-space: nowrap; } .tr.up { color: #36d17c; } .tr.down { color: #ff5a4d; } .tr.flat { color: #aaa; }
+
+/* lap table colours: soft pastel fills, one fuchsia for the overall fastest lap */
+.tw.laps { border: 0; background: #fff; }
+.tw.laps table { border-collapse: separate; border-spacing: 3px; min-width: 700px; }
+.tw.laps th { border-radius: 9px; background: var(--black); }
+.tw.laps td { font-family: var(--f-num); font-variant-numeric: tabular-nums; padding: 7px 10px; border: 0; border-radius: 9px; background: #f6f6f8; color: #4a4a50; font-size: .92rem; white-space: nowrap; }
+.tw.laps td .ti { display: inline-block; vertical-align: middle; margin-right: 7px; }
+.tw.laps td .tm { vertical-align: middle; }
+.tw.laps td small { margin-left: 7px; font-size: .68rem; opacity: .85; vertical-align: middle; font-weight: 600; }
+.tw.laps td.lap { background: transparent; color: #8a8a90; font-weight: 600; text-align: center; }
+.tw.laps td.cg { background: #d6f0df; color: #1c6a3a; font-weight: 600; }
+.tw.laps td.cr { background: #fbdddb; color: #a3281f; }
+.tw.laps td.cgr { background: #fdecc0; color: #7c5200; }
+.tw.laps td.cdr { background: #f9d3bb; color: #8a3500; font-weight: 600; }
+.tw.laps td small.tfc { color: #6a6a72; font-weight: 500; font-style: italic; }
+.tw.laps td.cf { background: #cf3fb0; color: #fff; font-weight: 700; box-shadow: 0 0 0 2px #f2b6e6; }
+.lect { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.lc { background: #f6f6f8; border-radius: 14px; padding: 14px 16px; border-left: 5px solid var(--c); }
+.lc h5 { margin: 0 0 6px; font-size: 1.02rem; } .lc h5 small { font-weight: 400; color: #777; margin-left: 6px; }
+.lc ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; } .lc p { color: #777; font-size: .9rem; margin: 0; }
+.lc li { font-size: .9rem; line-height: 1.4; padding-left: 14px; position: relative; color: #333; } .lc li::before { content: ""; position: absolute; left: 0; top: .5em; width: 7px; height: 7px; border-radius: 50%; background: #999; }
+.lc li.ok::before { background: #2fbf5a; } .lc li.gr::before { background: #f0b429; } .lc li.dr::before { background: #ee7a2a; } .lc li.tf::before { background: #8a8a92; }
+.key { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; font-size: .88rem; }
+.key span { display: inline-flex; align-items: center; gap: 8px; color: #44444a; } .key i { width: 22px; height: 14px; border-radius: 5px; display: inline-block; }
+/* schedule */
+.sched { display: grid; gap: 22px; }
+.day h4 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 700; }
+.srow { display: grid; grid-template-columns: 9.5rem 11.5rem 8.5rem minmax(0, 1fr); gap: 10px 16px; align-items: center; padding: 11px 16px; background: var(--coal); border-radius: 12px; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+.srow.f1 { box-shadow: inset 4px 0 0 var(--red); } .srow.race { background: var(--red); }
+.srow .it { color: var(--grey); font-size: .88rem; } .srow.race .it { color: rgba(255,255,255,.85); }
+.srow .sr { font-size: .8rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #2a2a2c; justify-self: start; } .srow .sr.F1 { background: var(--red); } .srow.race .sr.F1 { background: #fff; color: var(--red); }
+.srow .nm { font-weight: 600; }
+@media (max-width: 720px) { .srow { grid-template-columns: 1fr 1fr; } .srow .nm { grid-column: 1 / -1; order: -1; } }
+.sch-head { display: grid; grid-template-columns: 9.5rem 11.5rem 8.5rem minmax(0, 1fr); gap: 10px 16px; padding: 0 16px 6px; font-size: .78rem; color: #77777c; }
+@media (max-width: 720px) { .sch-head { display: none; } }
+/* images opt-in + legal */
+.imgopt { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: -14px 0 24px; font-size: .88rem; color: #55555a; }
+.imgopt button { appearance: none; background: #0b0b0c; color: #fff; border: 0; border-radius: 999px; padding: 9px 18px; font: 600 .88rem var(--f-body); cursor: pointer; }
+.legal { text-align: left; max-width: 820px; margin: 26px auto 0; border-top: 1px solid #222; padding-top: 18px; }
+.legal summary { cursor: pointer; font-weight: 650; color: #fff; list-style: none; text-align: center; }
+.legal summary::-webkit-details-marker { display: none; } .legal summary::after { content: " +"; color: var(--red); } .legal[open] summary::after { content: " −"; }
+.legal h4 { margin: 20px 0 4px; color: #fff; font-size: .95rem; } .legal p { color: #a9a9ae; font-size: .88rem; margin: 0 0 6px; } .legal a { color: #fff; }
+
+/* tyre cards redesign */
+.range { gap: 10px; }
+.range div { display: grid; justify-items: center; gap: 4px; padding: 16px 6px 12px; border-radius: 16px; background: var(--coal); color: #777; font-size: 1rem; }
+.range div b { font-family: var(--f-display); font-weight: 800; font-size: 1.35rem; letter-spacing: -.02em; line-height: 1; margin-top: 4px; color: #fff; }
+.range div.off b { color: #555; } .range div small { margin-top: 0; font-size: .74rem; color: var(--grey); }
+.range .on { background: var(--coal2); box-shadow: inset 0 -3px 0 var(--k); } .range .on.s { --k: #e10600; } .range .on.m { --k: #ffd100; } .range .on.h { --k: #f2f2f2; }
+.range .on.s, .range .on.m, .range .on.h { color: #fff; }
+.tyre { padding: 0 0 20px; overflow: hidden; gap: 12px; background: linear-gradient(180deg, #1b1b1d, var(--coal)); position: relative; }
+.tyre > :not(.tcap):not(svg) { margin-inline: 22px; }
+.tyre .tcap { display: flex; align-items: baseline; justify-content: space-between; padding: 12px 22px; font-weight: 700; }
+.tyre .tcap b { font-family: var(--f-display); font-weight: 800; font-size: 1.7rem; letter-spacing: -.03em; line-height: 1; } .tyre .tcap span { font-size: .95rem; }
+.tyre svg.tr { width: 170px; height: 170px; margin: 6px auto 0; filter: drop-shadow(0 14px 18px rgba(0,0,0,.5)); }
+.tyre:hover svg.tr { transform: rotate(144deg); }
+.tyre .big { text-align: center; margin-top: 0; min-height: 3.2em; }
+.lapt { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lapt div { background: #0f0f10; border-radius: 12px; padding: 10px 12px; display: grid; gap: 2px; text-align: center; }
+.lapt span { font-size: .76rem; color: var(--grey); } .lapt b { font-family: var(--f-display); font-weight: 800; font-size: 1.45rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.gapc { font-size: .9rem; border-radius: 12px; padding: 10px 14px; background: rgba(255,255,255,.06); color: #dcdce0; } .gapc.lose { background: rgba(225,6,0,.14); } .gapc.best { background: rgba(47,191,90,.16); } .gapc b { color: #fff; font-variant-numeric: tabular-nums; }
+.wet .tyre svg.tr { width: 130px; height: 130px; }
+.pacepick { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; } .pacepick .quick { margin: 0; }
+.pacepick .quick button { color: #0b0b0c; border-color: rgba(11,11,12,.25); } .pacepick .quick button:hover { background: rgba(11,11,12,.06); }
+.pcount { font-weight: 700; color: #55555a; font-variant-numeric: tabular-nums; } .pcount.warn { color: var(--red); }
+#passo .pk span { background: #fff; color: #0b0b0c; border-color: rgba(11,11,12,.18); }
+#passo .pk input:checked + span { background: #0b0b0c; color: #fff; border-color: #0b0b0c; }
+#passo .pk span::after { border-color: rgba(11,11,12,.35); } #passo .pk input:checked + span::after { border-color: var(--red); }
+
+/* stops prediction card (dark card on the white prediction section) */
+.pred { background: #131315; color: #fff; border-radius: 22px; padding: 26px 28px; border-top: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 34px; box-shadow: 0 22px 50px rgba(0,0,0,.18); position: relative; overflow: hidden; }
+.pred::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 5px; background: linear-gradient(90deg, #e10600, #7a0300); }
+@media (max-width: 860px) { .pred { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 22px; } }
+.pred h4 { margin: 0 0 12px; font-size: .95rem; color: #a1a1a6; font-weight: 650; }
+.pbig { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; color: #fff; } .pbig b { font-family: var(--f-display); font-weight: 800; font-size: 3rem; letter-spacing: -.04em; line-height: 1; } .pbig span { color: #e10600; font-weight: 800; font-size: 1.3rem; }
+.pb { display: grid; grid-template-columns: 5.4em 1fr 3em; gap: 12px; align-items: center; font-size: .9rem; margin-bottom: 8px; color: #d6d6da; } .pb > div { height: 10px; background: #2a2a2e; border-radius: 5px; overflow: hidden; } .pb i { display: block; height: 100%; border-radius: 5px; } .pb b { text-align: right; font-variant-numeric: tabular-nums; color: #fff; }
+.pwhy { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: .92rem; }
+.pwhy li { position: relative; padding-left: 16px; color: #b9b9be; } .pwhy li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: #e10600; }
+.strat { background: #1b1b1e; border-radius: 16px; padding: 14px 16px 12px; margin-bottom: 12px; } .strat.alt { background: #171719; opacity: .92; }
+.strat .sh { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.strat .tg { font-size: .82rem; font-weight: 700; color: #fff; background: #2b2b2f; padding: 4px 12px; border-radius: 999px; } .strat:not(.alt) .tg { background: #e10600; }
+.strat .ic { display: flex; align-items: center; gap: 8px; } .strat .ar { color: #77777d; font-weight: 700; }
+.strat .tl { display: flex; height: 28px; border-radius: 9px; overflow: hidden; gap: 3px; } .strat .sg { display: grid; place-items: center; font-size: .78rem; font-weight: 800; letter-spacing: .02em; min-width: 0; overflow: hidden; }
+.strat .tm2 { position: relative; display: flex; justify-content: space-between; font-size: .72rem; color: #8b8b90; margin-top: 8px; height: 18px; }
+.strat .mk { position: absolute; transform: translateX(-50%); color: #fff; font-weight: 650; white-space: nowrap; top: 0; } .strat .mk::before { content: ""; position: absolute; left: 50%; top: -12px; width: 2px; height: 8px; background: #fff; transform: translateX(-50%); }
+/* prediction section */
+.prd { display: grid; gap: 8px; }
+.pr { display: grid; grid-template-columns: 2.2em minmax(0, 1.2fr) minmax(0, 2fr); gap: 14px; align-items: center; background: #f6f6f8; border-radius: 14px; padding: 10px 16px; border-left: 5px solid var(--c); }
+.pr .n { font-family: var(--f-display); font-weight: 800; font-size: 1.4rem; color: #55555a; }
+.pr .who b { display: block; font-size: 1.05rem; } .pr .who small { color: #666; font-size: .82rem; }
+.pr .bars { display: grid; gap: 5px; } .pr .br { display: grid; grid-template-columns: 4.6em 1fr 3.2em; gap: 10px; align-items: center; font-size: .8rem; color: #55555a; }
+.pr .br > div { height: 8px; background: #e4e4e8; border-radius: 4px; overflow: hidden; } .pr .br i { display: block; height: 100%; border-radius: 4px; }
+.pr .br i.w { background: var(--red); } .pr .br i.p { background: #0b0b0c; } .pr .br i.g { background: #8d8d95; }
+.pr .br b { text-align: right; color: #0b0b0c; font-variant-numeric: tabular-nums; }
+.trd { font-weight: 650; } .trd.up { color: #1c8a45; } .trd.down { color: #d03a2f; } .trd.flat { color: #777; }
+@media (max-width: 640px) { .pr { grid-template-columns: 2em minmax(0, 1fr); } .pr .bars { grid-column: 1 / -1; } }
+
+/* news photos: free-licence images stored on this site, with credit */
+.cardw { position: relative; }
+.cardw .card { height: 100%; }
+.cardw .credit { position: absolute; right: 10px; top: 10px; z-index: 3; max-width: calc(100% - 100px); font-size: .68rem; line-height: 1.3; background: rgba(0,0,0,.66); color: #fff; padding: 3px 9px; border-radius: 999px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cardw .credit a { color: #fff; text-decoration: none; } .cardw .credit a:hover { text-decoration: underline; }
+.card .ph.gen { display: grid; place-items: center; background: radial-gradient(120% 120% at 20% 0%, var(--c), #0b0b0c 78%); position: relative; }
+.card .ph.gen::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255,255,255,.05) 0 2px, transparent 2px 22px); }
+.card .ph.gen span { position: relative; z-index: 1; font-family: var(--f-display); font-weight: 800; font-size: clamp(2.2rem, 5vw, 3.4rem); letter-spacing: -.04em; color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,.45); }
+
+.telsel { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.telsel label { font-weight: 600; color: var(--grey); }
+.telsel select { background: var(--black); color: #fff; border: 1.5px solid rgba(255,255,255,.25); border-radius: 999px; padding: 10px 18px; font: 600 .95rem var(--f-body); min-width: 260px; max-width: 100%; }
+.telsel .tauto { color: var(--grey); font-size: .85rem; }
+
+.ser { display: inline-flex; align-items: center; gap: 8px; padding: 7px 8px 7px 12px; border-radius: 999px; background: var(--black); border: 1.5px solid var(--c); font: 650 .85rem var(--f-body); }
+.ser i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+.ser button { appearance: none; border: 0; background: rgba(255,255,255,.12); color: #fff; width: 22px; height: 22px; border-radius: 50%; cursor: pointer; font-size: .9rem; line-height: 1; }
+.ser button:hover { background: var(--red); }
+.telsel select#add-drv { min-width: 200px; }
+
+.builder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr) auto; gap: 14px; align-items: start; margin-bottom: 16px; }
+@media (max-width: 980px) { .builder { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .bcol.wide { grid-column: 1 / -1; } .addbtn { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .builder { grid-template-columns: minmax(0, 1fr); } }
+.bcol select { width: 100%; background: var(--black); color: #fff; border: 1.5px solid rgba(255,255,255,.25); border-radius: 14px; padding: 11px 14px; font: 600 .95rem var(--f-body); }
+.bhead { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; color: var(--grey); font-weight: 600; font-size: .9rem; }
+.bhead b { width: 24px; height: 24px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-size: .8rem; }
+.laplist { background: var(--black); border-radius: 14px; max-height: 262px; overflow: auto; border: 1.5px solid rgba(255,255,255,.14); }
+.laplist table { min-width: 0; width: 100%; font-size: .86rem; }
+.laplist th { background: #1a1a1c; color: #9a9a9f; font-weight: 600; padding: 8px 10px; position: sticky; top: 0; }
+.laplist td { padding: 6px 10px; border-bottom: 1px solid #1f1f22; color: #e8e8ec; white-space: nowrap; }
+.laplist tr.lp { cursor: pointer; } .laplist tr.lp:hover td { background: #1a1a1c; } .laplist tr.lp.on td { background: #2a0b09; box-shadow: inset 3px 0 0 var(--red); }
+.laplist .tm { font-variant-numeric: tabular-nums; font-weight: 650; }
+.laplist .bd { display: inline-block; font-size: .68rem; font-weight: 800; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; }
+.bd.best { background: #cf3fb0; color: #fff; } .bd.cool { background: #4a1a18; color: #ff8a80; } .bd.traffic { background: #2b2b30; color: #c9c9d0; } .bd.incident { background: #5a3300; color: #ffb74d; }
+.laplist .ti { vertical-align: middle; }
+.laplist .empty { padding: 18px; color: #77777c; text-align: center; }
+.addbtn { appearance: none; border: 0; background: var(--red); color: #fff; font: 700 .95rem var(--f-body); border-radius: 999px; padding: 12px 22px; cursor: pointer; align-self: end; white-space: nowrap; transition: transform .25s var(--ease-b); }
+.addbtn:hover { transform: translateY(-2px); } .addbtn:disabled { opacity: .4; cursor: default; transform: none; }
+
+/* times browser */
+.tmw { border-color: #2a2a2c; }
+#tm-t { min-width: 640px; } #tm-t th { background: #000; }
+#tm-t td { color: #e4e4e8; border-bottom: 1px solid #26262a; }
+#tm-t tr.row { cursor: pointer; } #tm-t tr.row:hover { background: #1c1c1f; }
+#tm-t tr.row.open { background: #1c1c1f; }
+#tm-t td.pos { color: #fff; }
+#tm-t .gapc2 { color: #a1a1a6; }
+#tm-t .best { color: #e10600; font-weight: 700; }
+#tm-t td.exp { padding: 14px 16px 18px; background: #131315; white-space: normal; }
+.lapgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.lgc { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 9px; background: #1f1f23; font-variant-numeric: tabular-nums; font-size: .88rem; }
+.lgc b { color: #8d8d92; font-weight: 600; min-width: 1.6em; }
+.lgc.pit { background: #2a1513; color: #ff9d94; } .lgc.pb { background: #3a1c32; color: #ff9be4; } .lgc.sb { background: #cf3fb0; color: #fff; } .lgc.sb b { color: #fff; }
+.lgc .tg { margin-left: auto; font-size: .66rem; font-weight: 800; letter-spacing: .04em; opacity: .85; }
+.lgc .ti { flex: none; }
+
+.pr .mt { display: block; color: #55555a; font-size: .74rem; line-height: 1.35; margin-top: 3px; }
+#pr-sur { display: grid; gap: 6px; margin-top: 16px; max-width: 80ch; } #pr-sur .pn { display: block; font-size: .92rem; color: #333; padding-left: 14px; position: relative; } #pr-sur .pn::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
+footer { background: #000; padding-block: 50px; text-align: center; color: #ccc; }
+footer .small { font-size: .82rem; color: #7d7d82; margin-top: 10px; max-width: 80ch; margin-inline: auto; }
+
+/* scroll animations (as portfolio): transform + opacity only, bounce landing */
+.sa { opacity: 0; transform: translateY(40px); transition: opacity .5s ease, transform .8s var(--ease-b); transition-delay: var(--sa-d, 0s); }
+.sa.sa-title { transform: translateX(-60px); } .sa.above { transform: translateY(-40px); } .sa.sa-title.above { transform: translateX(60px); }
+.sa.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; }
+  .sa { transition: opacity .5s ease, transform .8s var(--ease-b) !important; transition-delay: var(--sa-d, 0s) !important; }
+  .trackbox.in .run { animation: draw 2.6s cubic-bezier(.65,0,.35,1) forwards !important; animation-duration: 2.6s !important; }
+}
+</style>
+</head>
+<body>
+<div class="site" id="site" data-lang="it">
+<div class="brand-fix"><div class="wrap">
+  <a class="brand" href="/" aria-label="Robert Astancai, home"><span class="brand-mark">
+    <svg class="logo" viewBox="226 300 572 422" aria-hidden="true"><polygon class="lg-slash" points="400,317 440,317 282,706 240,706"/><rect class="lg-bar" x="480" y="317" width="43" height="389"/><path class="lg-r" d="M563 317H635C713 317 763 363 763 425C763 478 730 514 681 526L784 706H735L635 535H563V506H635C688 506 718 472 718 425C718 376 686 345 635 345H563Z"/></svg>
+  </span></a>
+</div></div>
+<header class="nav"><div class="wrap">
+  <nav class="menu" aria-label="Sezioni">
+    <a class="link" href="#news">News</a>
+    <a class="link" href="#gp" id="nav-gp">GP</a>
+    <a class="link" href="#previsione"><span lang="it">Previsione</span><span lang="en">Prediction</span></a>
+    <a class="link" href="#tele"><span lang="it">Telemetria</span><span lang="en">Telemetry</span></a>
+    <a class="link" href="#passo"><span lang="it">Passo gara</span><span lang="en">Race pace</span></a>
+    <a class="link" href="#tempi"><span lang="it">Tempi</span><span lang="en">Times</span></a>
+    <a class="link" href="#super">Super times</a>
+    <button type="button" class="lang" id="lang-toggle" aria-label="Switch to English"><span class="lang-roll" aria-hidden="true"><span>IT</span><span>EN</span></span></button>
+    <a class="cta" href="/">Portfolio</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="hero" id="hero">
+  <div class="hero-stripes" aria-hidden="true"></div>
+  <img class="hero-photo" id="hero-photo" alt="Monza" fetchpriority="high" decoding="async">
+  <div class="wrap hero-inner">
+    <h1><span lang="it"><span class="l">Portale</span><span class="l r">analisi gara</span></span><span lang="en"><span class="l">Race</span><span class="l r">analysis</span></span></h1>
+    <div class="chips" id="chips">
+      <span class="chip"><span class="live"></span><span lang="it">Prossimo GP</span><span lang="en">Next GP</span></span>
+    </div>
+  </div>
+</div>
+<div class="chk" aria-hidden="true"></div>
+
+<section id="news" class="light">
+  <div class="wrap">
+    <h2 class="title"><span lang="it">Ultime<br><b>notizie.</b></span><span lang="en">Latest<br><b>news.</b></span></h2>
+    <p class="intro"><span lang="it">Le storie della settimana. Ogni box porta all'articolo originale.</span><span lang="en">This week's stories. Every box links to the original article.</span></p>
+    <div class="news" id="news-grid"></div>
+    <p class="src" id="news-src"></p>
+  </div>
+</section>
+<div class="kerb" aria-hidden="true"></div>
+
+<section id="gp">
+  <div class="wrap">
+    <h2 class="title" id="gp-title"><span lang="it">Il prossimo<br><b>GP.</b></span><span lang="en">The next<br><b>GP.</b></span></h2>
+    <p class="intro" id="gp-intro"></p>
+    <div class="gp" id="gp-box"></div>
+
+    </div>
+</section>
+<div class="kerb" aria-hidden="true"></div>
+<section id="previsione" class="light">
+  <div class="wrap">
+    <h2 class="title"><span lang="it">La nostra<br><b>previsione.</b></span><span lang="en">Our<br><b>prediction.</b></span></h2>
+    <p class="intro" id="prev-intro"><span lang="it">Piloti, scuderie e soste per il GP di Las Vegas. Le calcoliamo dai nostri dati e le aggiorniamo dopo le prove libere.</span><span lang="en">Drivers, teams and pit stops for the Las Vegas GP. We work them out from our data and update them after practice.</span></p>
+    <h3 class="sub" style="color:#0b0b0c;margin-top:8px"><span lang="it">Piloti</span><span lang="en">Drivers</span></h3>
+    <div class="prd" id="pr-drv"></div>
+    <h3 class="sub" style="color:#0b0b0c"><span lang="it">Scuderie</span><span lang="en">Teams</span></h3>
+    <div class="prd" id="pr-team"></div>
+    <p class="src" id="pr-sur"></p>
+    <h3 class="sub" style="color:#0b0b0c"><span lang="it">Soste</span><span lang="en">Pit stops</span></h3>
+    <div id="pr-stops"></div>
+  </div>
+</section>
+<div class="kerb" aria-hidden="true"></div>
+<section id="gp2" style="padding-top:20px">
+  <div class="wrap">
+    <h3 class="sub"><span lang="it">Programma del weekend</span><span lang="en">Weekend schedule</span></h3>
+    <p class="intro" id="sch-intro" style="margin-bottom:22px"><span lang="it">Orari ufficiali, ora di Las Vegas e ora italiana. Soggetti a variazioni.</span><span lang="en">Official times, Las Vegas and Italian time. Subject to change.</span></p>
+    <div class="sched" id="sched"></div>
+
+    <h3 class="sub"><span lang="it">Che tempo farà</span><span lang="en">What the weather will do</span></h3>
+    <p class="intro" id="wx-intro" style="margin-bottom:22px"><span lang="it">Previsione all'inizio di ogni sessione, ora di Las Vegas.</span><span lang="en">Forecast at the start of each session, Las Vegas time.</span></p>
+    <div class="wx" id="wx"></div>
+
+    <h3 class="sub"><span lang="it">Che gomme ci saranno</span><span lang="en">Which tyres are coming</span></h3>
+    <p class="intro" id="tyre-intro" style="margin-bottom:22px"></p>
+    <div class="range" id="range"></div>
+    <div class="scale"><span><span lang="it">← più morbida</span><span lang="en">← softer</span></span><span><span lang="it">più dura →</span><span lang="en">harder →</span></span></div>
+    <div class="tyres" id="tyres"></div>
+
+    <h3 class="sub"><span lang="it">Soste: com'è andata gli anni scorsi</span><span lang="en">Pit stops: how past years went</span></h3>
+    <p class="intro" style="margin-bottom:22px"><span lang="it">Gare 2023–2025, tutte all'asciutto, contando chi è arrivato al traguardo.</span><span lang="en">2023–2025 races, all dry, counting the finishers.</span></p>
+    <div class="dry" id="dry"></div>
+
+    <h3 class="sub"><span lang="it">E se piove</span><span lang="en">And if it rains</span></h3>
+    <p class="intro" style="margin-bottom:22px"><span lang="it">Intermedia verde e full wet blu.</span><span lang="en">Green intermediate and blue full wet.</span></p>
+    <div class="wet" id="wet"></div>
+    <p class="src" id="gp-src"></p>
+  </div>
+</section>
+<div class="kerb" aria-hidden="true"></div>
+
+<section id="tele" class="dark2">
+  <div class="wrap">
+    <h2 class="title"><span lang="it">Telemetria<br><b>a confronto.</b></span><span lang="en">Telemetry<br><b>head to head.</b></span></h2>
+    <p class="intro"><span lang="it">Di default c'è la pista di questo weekend. Scegli il pilota, poi la sessione, poi uno dei suoi giri cronometrati (best, cool, traffico, incidente) e premi + per aggiungerlo. Puoi ripetere con un altro pilota o con lo stesso, anche di anni diversi sulla stessa pista. Passa il mouse su mappa o grafici per leggere velocità, freno, marcia, giri e sterzo; un clic fissa il punto.</span><span lang="en">By default you get this weekend's circuit. Pick the driver, then the session, then one of their timed laps (best, cool, traffic, incident) and press + to add it. Repeat with another driver or the same one, even from different years on the same circuit. Hover the map or charts to read speed, brake, gear, rpm and steering; a click pins the point.</span></p>
+    <div class="telsel"><label for="tel-circuit"><span lang="it">Pista</span><span lang="en">Circuit</span></label><select id="tel-circuit"></select><span class="tauto" id="tel-auto"></span></div>
+    <div class="builder">
+      <div class="bcol"><div class="bhead"><b>1</b><label for="b-drv"><span lang="it">Pilota</span><span lang="en">Driver</span></label></div><select id="b-drv"></select></div>
+      <div class="bcol"><div class="bhead"><b>2</b><label for="b-sess"><span lang="it">Sessione</span><span lang="en">Session</span></label></div><select id="b-sess"></select></div>
+      <div class="bcol wide"><div class="bhead"><b>3</b><span><span lang="it">Giro da analizzare</span><span lang="en">Lap to analyse</span></span></div><select id="b-laps"></select></div>
+      <button type="button" class="addbtn" id="add-btn"></button>
+    </div>
+    <div class="quick" id="quick"></div>
+    <div class="picker" id="picker" aria-label="Confronto"></div>
+    <div class="hint"><span id="pinmsg"></span><button class="ghost" id="unpin" hidden></button></div>
+    <div class="lab" id="lab">
+      <div class="panel">
+        <h4><span lang="it">Mappa: chi è più veloce, curva per curva</span><span lang="en">Map: who is fastest, corner by corner</span></h4>
+        <svg id="map" viewBox="0 0 600 460" role="img" aria-label="Mappa del tracciato"></svg>
+        <div class="ctl"><button class="play" id="play" aria-label="Play"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg></button><input type="range" id="scrub" min="0" max="299" value="0" aria-label="Posizione sul giro"></div>
+        <div class="read" id="read"></div>
+      </div>
+      <div class="panel charts">
+        <div><h4><span lang="it">Velocità (km/h)</span><span lang="en">Speed (km/h)</span></h4><div class="cv" data-h="220"><canvas class="b"></canvas><canvas class="o"></canvas></div></div>
+        <div><h4><span lang="it">Acceleratore (%)</span><span lang="en">Throttle (%)</span></h4><div class="cv" data-h="130"><canvas class="b"></canvas><canvas class="o"></canvas></div></div>
+        <div><h4><span lang="it">Freno (una riga per pilota)</span><span lang="en">Brake (one lane per driver)</span></h4><div class="cv" data-h="110"><canvas class="b"></canvas><canvas class="o"></canvas></div></div>
+        <div><h4><span lang="it">Marcia</span><span lang="en">Gear</span></h4><div class="cv" data-h="120"><canvas class="b"></canvas><canvas class="o"></canvas></div></div>
+        <div><h4><span lang="it">Sterzo (gradi alle ruote, − sinistra / + destra)</span><span lang="en">Steering (road-wheel deg, − left / + right)</span></h4><div class="cv" data-h="120"><canvas class="b"></canvas><canvas class="o"></canvas></div></div>
+        <div><h4><span lang="it">Distacco dal più veloce (s)</span><span lang="en">Gap to the fastest (s)</span></h4><div class="cv" data-h="150"><canvas class="b"></canvas><canvas class="o"></canvas></div></div>
+      </div>
+    </div>
+    <p class="src" id="tele-src"></p>
+  </div>
+</section>
+
+<section id="passo" class="light">
+  <div class="wrap">
+    <h2 class="title"><span lang="it">Passo<br><b>gara.</b></span><span lang="en">Race<br><b>pace.</b></span></h2>
+    <p class="intro"><span lang="it">Scegli fino a 8 piloti. All'inizio ci sono quelli dei team più veloci nei super times.</span><span lang="en">Pick up to 8 drivers. By default, the ones from the teams ahead in the super times.</span></p>
+    <div class="pacepick"><div class="quick" id="pquick"></div><span class="pcount" id="pcount"></span></div>
+    <div class="picker" id="ppicker" role="group" aria-label="Piloti passo gara"></div>
+    <div class="tw"><table id="pace"></table></div>
+    <h3 class="sub" style="color:#0b0b0c"><span lang="it">Giro per giro</span><span lang="en">Lap by lap</span></h3>
+    
+    <div class="key"><span><i style="background:#cf3fb0"></i><span lang="it">Fucsia: giro più veloce in assoluto</span><span lang="en">Fuchsia: fastest lap overall</span></span><span><i style="background:#cfeedb"></i><span lang="it">Verde: passo costante</span><span lang="en">Green: steady pace</span></span><span><i style="background:#fdeab9"></i><span lang="it">Giallo: graining probabile</span><span lang="en">Yellow: likely graining</span></span><span><i style="background:#f9cfb5"></i><span lang="it">Arancio: calo della gomma</span><span lang="en">Orange: tyre drop</span></span><span><i style="background:#fff;border:1px solid #c9c9cf"></i><span lang="it">La scritta «traffico» non cambia il colore</span><span lang="en">The word “traffic” does not change the colour</span></span><span><i style="background:#fbdcd9"></i><span lang="it">Rosso chiaro: box o cool lap</span><span lang="en">Light red: pit or cool lap</span></span></div>
+    <div class="tw laps"><table id="laps"></table></div>
+    <h3 class="sub" style="color:#0b0b0c"><span lang="it">Come legge il passo</span><span lang="en">How the pace reads</span></h3>
+    <div class="lect" id="lect"></div>
+    <p class="src" id="pace-src"></p>
+  </div>
+</section>
+
+<section id="tempi" class="dark2">
+  <div class="wrap">
+    <h2 class="title"><span lang="it">Tutti i<br><b>tempi.</b></span><span lang="en">All the<br><b>times.</b></span></h2>
+    <p class="intro"><span lang="it">Prove libere, qualifiche, sprint e gara di ogni Gran Premio dal 2024 a oggi. Scegli anno, GP e sessione; clicca un pilota per vedere tutti i suoi giri.</span><span lang="en">Practice, qualifying, sprint and race of every Grand Prix from 2024 to today. Pick the year, GP and session; click a driver to see all of their laps.</span></p>
+    <div class="telsel"><label for="tm-year"><span lang="it">Anno</span><span lang="en">Year</span></label><select id="tm-year"></select>
+      <label for="tm-gp">GP</label><select id="tm-gp"></select>
+      <label for="tm-sess"><span lang="it">Sessione</span><span lang="en">Session</span></label><select id="tm-sess"></select></div>
+    <div class="tw tmw"><table id="tm-t"></table></div>
+    <p class="src" id="tm-src"></p>
+  </div>
+</section>
+
+<section id="super" class="dark2">
+  <div class="wrap">
+    <h2 class="title">Super<br><b>times.</b></h2>
+    <p class="intro"><span lang="it">I migliori tre settori di ogni team in tutto il weekend (prove libere e qualifiche) messi insieme, contro il miglior giro vero.</span><span lang="en">Each team's three best sectors across the whole weekend (practice and qualifying) put together, against the best real lap.</span></p>
+    <h3 class="sub" style="margin-top:8px"><span lang="it">Andamento della stagione</span><span lang="en">Season trend</span></h3>
+    <p class="intro" style="margin-bottom:16px"><span lang="it">Distacco in % del giro ideale di ogni team dal migliore, gara dopo gara. Chi scende si avvicina, chi sale perde terreno.</span><span lang="en">Each team's ideal lap as a % gap to the best, round after round. Lines going down are closing in, going up are losing ground.</span></p>
+    <div class="legend2" id="trend-leg"></div>
+    <div class="panel"><canvas id="trend" style="width:100%;height:340px;cursor:crosshair;touch-action:pan-y"></canvas></div>
+    <div class="tw" style="border-color:#2a2a2c;margin:14px 0 8px"><table id="trend-t"></table></div>
+    <h3 class="sub"><span lang="it">Pista per pista</span><span lang="en">Circuit by circuit</span></h3>
+    <div class="pickrow" id="sup-pick"></div>
+    <div class="panel" id="sup-chart"></div>
+    <div class="tw" style="border-color:#2a2a2c;margin-top:14px"><table id="super-t"></table></div>
+    <p class="src" id="super-src"></p>
+  </div>
+</section>
+
+</main>
+
+<div class="chk" aria-hidden="true"></div>
+<footer><div class="wrap">
+  <p>© 2026 Robert Astancai · <a href="/"><span lang="it">Torna al portfolio</span><span lang="en">Back to portfolio</span></a></p>
+  <p class="small"><span lang="it">Sito non ufficiale, senza scopo di lucro. Dati: <a href="https://openf1.org" rel="noopener noreferrer" target="_blank">OpenF1</a> (CC BY-NC-SA 4.0) e <a href="https://open-meteo.com" rel="noopener noreferrer" target="_blank">Open-Meteo</a> (CC BY 4.0).</span><span lang="en">Unofficial, non-profit site. Data: <a href="https://openf1.org" rel="noopener noreferrer" target="_blank">OpenF1</a> (CC BY-NC-SA 4.0) and <a href="https://open-meteo.com" rel="noopener noreferrer" target="_blank">Open-Meteo</a> (CC BY 4.0).</span></p>
+  <details class="legal" id="legal">
+    <summary><span lang="it">Note legali e privacy</span><span lang="en">Legal notes and privacy</span></summary>
+    <div lang="it">
+      <h4>Sito non ufficiale</h4>
+      <p>Questo è un progetto personale e non commerciale. Non è affiliato, sponsorizzato né approvato da Formula 1, FIA, Pirelli, dai team o dai piloti. F1, Formula 1, i nomi dei team e dei piloti, i loghi e gli altri marchi citati appartengono ai rispettivi proprietari e sono usati solo per identificare le informazioni. I disegni delle gomme sono illustrazioni generiche.</p>
+      <h4>Fonti e licenze</h4>
+      <p>Telemetria, tempi e storico: OpenF1, licenza CC BY-NC-SA 4.0 (uso educativo e non commerciale). I dati elaborati qui (grafici, tabelle, telemetria) sono pubblicati con la stessa licenza e solo per uso non commerciale. Previsioni meteo: Open-Meteo.com, licenza CC BY 4.0. Gli orari vengono dal calendario pubblicato da Formula 1 e possono cambiare. Le notizie sono solo titolo, breve estratto e link all'articolo originale delle testate citate (Motorsport.com, Autosport, BBC Sport, The Race, RaceFans), che conservano tutti i diritti. Le foto delle notizie non sono quelle delle testate: sono immagini con licenza libera (CC BY, CC BY-SA, CC0 o pubblico dominio) prese da Wikimedia Commons e salvate su questo sito, con autore e licenza su ogni foto. Non sempre mostrano l'evento della notizia; quando non ce n'è una adatta il sito usa una grafica generata. I feed RSS usati sono pubblici.</p>
+      <h4>Stime e previsioni</h4>
+      <p>Tempi previsti, finestre di temperatura delle gomme, sterzo e G laterali sono stime a scopo informativo e di divertimento, non dati ufficiali, e possono essere sbagliate. Nulla qui è un consiglio, una quota o un invito a scommettere.</p>
+      <h4>Privacy (GDPR)</h4>
+      <p>Titolare: Robert Astancai, astancaiionrobert@gmail.com. Il sito non usa cookie, statistiche, pubblicità o profilazione, quindi non serve il banner dei cookie. Salva solo la lingua scelta nella memoria del tuo browser (localStorage), che resta sul tuo dispositivo. Il sito non carica contenuti da servizi di terze parti: anche le foto stanno sul sito stesso. I link esterni portano a siti con le proprie informative. Il sito è ospitato su GitHub Pages da GitHub, Inc. (USA), che può registrare dati tecnici di connessione come l'IP per sicurezza e funzionamento (legittimo interesse, art. 6.1.f GDPR), con le garanzie previste dal GDPR per i trasferimenti negli USA. Puoi chiedermi accesso, correzione o cancellazione dei tuoi dati scrivendomi, e puoi fare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p>
+      <p>Ultimo aggiornamento: 30 novembre 2026.</p>
+    </div>
+    <div lang="en">
+      <h4>Unofficial site</h4>
+      <p>This is a personal, non-commercial project. It is not affiliated with, sponsored or endorsed by Formula 1, the FIA, Pirelli, the teams or the drivers. F1, Formula 1, team and driver names, logos and other marks mentioned belong to their owners and are used only to identify information. The tyre drawings are generic illustrations.</p>
+      <h4>Sources and licences</h4>
+      <p>Telemetry, lap times and history: OpenF1, CC BY-NC-SA 4.0 licence (educational and non-commercial use). The data processed here (charts, tables, telemetry) is published under the same licence and for non-commercial use only. Weather forecasts: Open-Meteo.com, CC BY 4.0. Schedules come from the calendar published by Formula 1 and may change. News is only a headline, a short excerpt and a link to the original article of the outlets named (Motorsport.com, Autosport, BBC Sport, The Race, RaceFans), which keep all rights. News photos are not the outlets' own: they are freely licensed images (CC BY, CC BY-SA, CC0 or public domain) from Wikimedia Commons, stored on this site, with author and licence on each photo. They do not always show the event in the story; when none fits, the site uses a generated graphic. The RSS feeds used are public.</p>
+      <h4>Estimates and forecasts</h4>
+      <p>Predicted lap times, tyre temperature windows, steering and lateral G are estimates for information and fun, not official data, and may be wrong. Nothing here is advice, odds or an invitation to bet.</p>
+      <h4>Privacy (GDPR)</h4>
+      <p>Controller: Robert Astancai, astancaiionrobert@gmail.com. The site uses no cookies, analytics, advertising or profiling, so no cookie banner is needed. It only saves your language choice in your browser storage (localStorage), which stays on your device. The site loads nothing from third-party services: the photos are hosted on the site itself. External links lead to sites with their own notices. The site is hosted on GitHub Pages by GitHub, Inc. (USA), which may log technical connection data such as your IP for security and operation (legitimate interest, Art. 6.1.f GDPR), with the safeguards the GDPR requires for transfers to the USA. You can ask me to access, correct or delete your data by emailing me, and you can complain to the Italian Data Protection Authority (garanteprivacy.it).</p>
+      <p>Last updated: 30 November 2026.</p>
+    </div>
+  </details>
+</div></footer>
+<div class="tip" id="tip"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const site = document.getElementById('site'), $ = id => document.getElementById(id), N = 300;
+  const L = () => site.dataset.lang, T = (it, en) => L() === 'it' ? it : en;
+  const DEFAULT = ['NOR', 'RUS', 'ANT', 'LEC', 'VER', 'LAW']; // top teams + the surprise of the last qualifying
+  const TOP = ['NOR', 'PIA', 'RUS', 'ANT', 'LEC', 'HAM', 'VER', 'HAD'];
+  let W, FORM, FC, TIDX, supInit = false, NEWS, GP, WX, TEL, PACE, SUP, sel = [], idx = 0, pin = -1, hov = -1, playing = false, raf = 0, pend = 0, tStart = 0, cw = 0, mapPts = [], cols = {}, dash = {}, ref = null;
+  const get = f => fetch(f).then(r => { if (!r.ok) throw 0; return r.json(); });
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const f3 = s => { const m = Math.floor(s / 60); return m + ':' + (s - m * 60).toFixed(3).padStart(6, '0'); };
+  const loc = () => L() === 'it' ? 'it-IT' : 'en-GB';
+
+  function setLang(l) {
+    site.dataset.lang = l; document.documentElement.lang = l;
+    try { localStorage.setItem('lang', l); } catch (e) {}
+    $('lang-toggle').setAttribute('aria-label', l === 'it' ? 'Switch to English' : 'Passa all’italiano');
+    renderAll();
+  }
+  $('lang-toggle').addEventListener('click', () => setLang(L() === 'it' ? 'en' : 'it'));
+  function renderAll() { renderNames(); renderSched(); renderPrev(); renderChips(); renderNews(); renderGP(); renderWX(); renderTyres(); renderQuick(); renderPace(); renderSuper(); if (CAT) { renderTelUI(); renderSeries(); telNote(); } renderTimesUI(); if (TEL) { renderRead(); renderPin(); update(); } }
+
+  /* ---------- names of the current weekend (everything comes from weekend.json) ---------- */
+  const gpName = () => W ? (L() === 'it' ? W.name_it : W.name_en) : '';
+  function renderNames() {
+    if (!W) return; const a = esc(W.name_it), b = esc(W.name_en);
+    $('nav-gp').textContent = gpName();
+    $('gp-title').innerHTML = `<span lang="it">GP di<br><b>${a}.</b></span><span lang="en">${b}<br><b>GP.</b></span>`;
+    $('prev-intro').innerHTML = `<span lang="it">Piloti, scuderie e soste per il GP di ${a}. Le calcoliamo dai nostri dati e le aggiorniamo dopo le prove libere.</span><span lang="en">Drivers, teams and pit stops for the ${b} GP. We work them out from our data and update them after practice.</span>`;
+    $('sch-intro').innerHTML = `<span lang="it">Orari ufficiali, ora di ${a} e ora italiana. Soggetti a variazioni.</span><span lang="en">Official times, ${b} and Italian time. Subject to change.</span>`;
+    $('wx-intro').innerHTML = `<span lang="it">Previsione all'inizio di ogni sessione, ora di ${a}.</span><span lang="en">Forecast at the start of each session, ${b} time.</span>`;
+  }
+
+  /* ---------- hero ---------- */
+  const HERO_PHOTO = false; // metti true quando sito/portale/monza.jpg esiste
+  const hp = $('hero-photo'), ok = () => $('hero').classList.add('has-photo');
+  if (HERO_PHOTO) hp.src = 'monza.jpg'; else hp.remove();
+  if (HERO_PHOTO) { if (hp.complete && hp.naturalWidth) ok(); else { hp.addEventListener('load', ok); hp.addEventListener('error', () => hp.remove()); } }
+  function renderChips() {
+    const s = GP && GP.schedule && GP.schedule.length ? GP.schedule : null; let when = '';
+    if (s) {
+      const fmt = (iso, o) => new Date(iso + 'Z').toLocaleDateString(loc(), Object.assign({ timeZone: 'UTC' }, o));
+      when = `${fmt(s[0].local, { day: 'numeric' })} – ${fmt(s[s.length - 1].local, { day: 'numeric', month: 'long' })}`;
+    }
+    const race = s && s.find(x => x.name === 'Race');
+    let rt = '';
+    if (race) { const d = new Date(race.utc); rt = T('Gara: ', 'Race: ') + d.toLocaleString(loc(), { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Rome' }) + T(' (ora italiana)', ' (Italian time)'); }
+    $('chips').innerHTML = `<span class="chip"><span class="live"></span>${T('Prossimo: GP ' + gpName(), 'Next: ' + gpName() + ' GP')}</span>` + (when ? `<span class="chip red">${when}</span>` : '') + (rt ? `<span class="chip">${rt}</span>` : '');
+  }
+
+  /* ---------- news ---------- */
+  function genThumb(n) {
+    const sb = n.subject || {}, c = sb.color || '#e10600', lab = sb.type === 'driver' ? sb.code : sb.type === 'generic' ? 'F1' : (sb.name || 'F1');
+    return `<div class="ph gen" style="--c:${esc(c)}"><span>${esc(lab)}</span></div>`;
+  }
+  function renderNews() {
+    if (!NEWS) return;
+    const KIND = { rumor: ['Rumor', 'Rumor'], tech: ['Tecnica', 'Tech'], news: ['News', 'News'] };
+    $('news-grid').innerHTML = NEWS.items.slice(0, 12).map(n => {
+      const when = new Date(n.date).toLocaleDateString(loc(), { day: 'numeric', month: 'short' });
+      const k = KIND[n.kind] || KIND.news, title = n.title.replace(/^F1(?: 20\d\d)?\s*\|\s*/, ''), ph = n.photo;
+      const photo = ph ? `<div class="ph"><img src="../${esc(ph.src)}" alt="" loading="lazy" decoding="async"></div>` : genThumb(n);
+      const credit = ph ? `<span class="credit"><a href="${esc(ph.page)}" target="_blank" rel="noopener noreferrer">${T('Foto', 'Photo')}: ${esc(ph.author)}</a> · <a href="${esc(ph.license_url || ph.page)}" target="_blank" rel="noopener noreferrer">${esc(ph.license)}</a></span>` : '';
+      return `<div class="cardw"><a class="card" href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${photo}<span class="tag ${n.kind}">${T(k[0], k[1])}</span><div class="bd"><h3>${esc(title)}</h3><p>${esc(n.excerpt)}</p><div class="meta"><b>${esc(n.source)}</b><span>${when}</span></div></div></a>${credit}</div>`;
+    }).join('');
+    $('news-src').textContent = T('Fonti: Motorsport.com, Autosport, BBC Sport, The Race, RaceFans. Foto con licenza libera da Wikimedia Commons.', 'Sources: Motorsport.com, Autosport, BBC Sport, The Race, RaceFans. Freely licensed photos from Wikimedia Commons.');
+    observe();
+  }
+
+  /* ---------- geometry ---------- */
+  function proj(pts, w, h, pad) {
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (const p of pts) { if (p[0] < x0) x0 = p[0]; if (p[0] > x1) x1 = p[0]; if (p[1] < y0) y0 = p[1]; if (p[1] > y1) y1 = p[1]; }
+    const s = Math.min((w - 2 * pad) / (x1 - x0), (h - 2 * pad) / (y1 - y0)), ox = (w - s * (x1 - x0)) / 2, oy = (h - s * (y1 - y0)) / 2;
+    return p => [ox + (p[0] - x0) * s, h - (oy + (p[1] - y0) * s)];
+  }
+  const ptsPath = a => a.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('') + 'Z';
+
+  /* ---------- Las Vegas ---------- */
+  function predHTML() {
+    const pd = prediction(); if (!pd.top) return '';
+    const total = (GP && GP.laps) || 50, label = k => k === 1 ? T('1 sosta', '1 stop') : T(`${k} soste`, `${k} stops`);
+    const bars = pd.probs.map(([k, v], i) => `<div class="pb"><span>${label(k)}</span><div><i style="width:${(v * 100).toFixed(0)}%;background:${i ? '#6b6b72' : '#e10600'}"></i></div><b>${(v * 100).toFixed(0)}%</b></div>`).join('');
+    const strat = pd.st.map((q, i) => {
+      const cs = q.seq.split('-'), first = Math.min(q.stop_lap, total - 5), rest = (total - first) / Math.max(1, cs.length - 1);
+      const seg = cs.map((c, k) => { const w = k === 0 ? first : rest, [bg, ink] = TC[c] || ['#888', '#fff']; return `<div class="sg" style="flex:${w};background:${bg};color:${ink}">${k === 0 ? '' : ''}${CNm2[c] || c}</div>`; }).join('');
+      const icons = cs.map(c => tyreIcon(c, false, 34)).join('<span class="ar">→</span>');
+      return `<div class="strat ${i ? 'alt' : ''}"><div class="sh"><span class="tg">${i ? T('Alternativa', 'Alternative') : T('Più probabile', 'Most likely')}</span><div class="ic">${icons}</div></div><div class="tl">${seg}</div><div class="tm2"><span>${T('Via', 'Start')}</span><span style="left:${(first / total * 100).toFixed(1)}%" class="mk">${cs.length > 2 ? T('1ª sosta', '1st stop') : T('sosta', 'stop')} · ${T('giro', 'lap')} ${q.stop_lap}</span><span>${total}</span></div></div>`;
+    }).join('');
+    return `<div class="pred sa"><div class="pl"><h4>${T('Quante soste', 'How many stops')}</h4><div class="pbig"><b>${label(pd.top[0])}</b><span>${(pd.top[1] * 100).toFixed(0)}%</span></div>${bars}<ul class="pwhy">${pd.why.map(x => `<li>${x}</li>`).join('')}</ul></div><div class="pr2"><h4>${T('Strategia', 'Strategy')}</h4>${strat}</div></div>`;
+  }
+  const CNm2 = { S: 'Soft', M: 'Medium', H: 'Hard' };
+  /* our own prediction, shown under the track: stops and strategy from the last three dry races, weighted to the recent ones */
+  function prediction() {
+    const hist = GP.pit_history || [], W = { 2023: 1, 2024: 2, 2025: 3 }, pr = {}; let tw = 0;
+    hist.forEach(h => { const w = W[h.year] || 1, tot = Object.values(h.dist).reduce((a, b) => a + b, 0); tw += w; Object.entries(h.dist).forEach(([k, v]) => { pr[k] = (pr[k] || 0) + w * v / tot; }); });
+    const probs = Object.entries(pr).map(([k, v]) => [+k, v / tw]).sort((a, b) => b[1] - a[1]);
+    const top = probs[0], st = (GP.strategies_2025 || []).slice(0, 2), CNm = { S: T('Morbida', 'Soft'), M: T('Media', 'Medium'), H: T('Dura', 'Hard') };
+    const fmt = q => q.seq.split('-').map(c => CNm[c] || c).join(' → ');
+    const race = WX && WX.sessions.find(x => x.name === 'Race'), lv = lvRange(), cold = lv[1] <= 30;
+    const why = [];
+    const last = hist[hist.length - 1]; if (last) { const tot = Object.values(last.dist).reduce((a, b) => a + b, 0), n = last.dist[String(last.stops)] || 0; why.push(T(`Nel ${last.year} ${n} piloti su ${tot} hanno fatto ${last.stops} ${last.stops === 1 ? 'sosta' : 'soste'}.`, `In ${last.year} ${n} of ${tot} drivers made ${last.stops} ${last.stops === 1 ? 'stop' : 'stops'}.`)); }
+    if (probs.length > 1 && probs[0][1] - probs[1][1] < .1) { const past = hist.map(h => `${h.year}: ${h.stops}`).join(', '); why.push(T(`È quasi un testa a testa (soste più comuni ${past}). Le prove libere diranno quale strada prenderanno i team.`, `It is nearly a coin flip (most common stops ${past}). Practice will show which way the teams go.`)); }
+    if (cold) why.push(T(`Asfalto freddo (${lv[0]}–${lv[1]} °C): poco degrado, ma rischio graining sulla morbida. Meglio media e dura.`, `Cold asphalt (${lv[0]}–${lv[1]} °C): little wear, but graining risk on the soft. Medium and hard preferred.`));
+    if (race) why.push(race.rain_prob >= 30 ? T(`In gara c’è ${race.rain_prob}% di pioggia: la strategia può cambiare.`, `${race.rain_prob}% chance of rain in the race: the strategy could change.`) : T(`In gara ${race.rain_prob}% di pioggia: si corre all’asciutto.`, `${race.rain_prob}% chance of rain in the race: dry running.`));
+    return { probs, top, st, fmt, why };
+  }
+  function renderGP() {
+    if (!GP) return;
+    const r = GP.record, ts = GP.top_speed, pe = GP.pit_expected;
+    const stat = (k, v, s, cls) => `<div class="stat ${cls || ''}"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+    $('gp-intro').textContent = T((W && W.blurb_it) || '', (W && W.blurb_en) || '');
+    const stops = pe && pe.stops != null ? pe.stops : '—', tot = pe ? Object.values(pe.dist).reduce((a, b) => a + b, 0) : 0, n = pe ? (pe.dist[String(pe.stops)] || 0) : 0;
+    $('gp-box').innerHTML =
+      `<div class="col sa">${stat(T('Record della pista', 'Track record'), f3(r.time), `${esc(r.driver)} · ${r.year}`, 'hot')}${stat(T('Giri', 'Laps'), GP.laps, `${GP.length_km ? GP.length_km.toFixed(3) : '—'} km · ${GP.race_km ? GP.race_km.toFixed(1) : '—'} km`)}</div>`
+      + `<div class="trackbox sa" id="trackbox"><svg viewBox="0 0 600 460" role="img" aria-label="${esc(GP.circuit)}"><path class="base" id="tb"/><path class="run" pathLength="1" id="tr"/><circle class="car" r="9" id="tc"/></svg><div class="gpname">${esc(GP.circuit)}</div></div>`
+      + `<div class="col sa">${stat(T('Velocità massima in gara', 'Top speed in race'), `${ts.kmh}<small>km/h</small>`, `${esc(ts.driver)} · ${ts.year}`)}${stat(T('Soste attese', 'Expected pit stops'), stops, pe ? T(`Nel ${pe.year}: ${n} piloti su ${tot}`, `In ${pe.year}: ${n} of ${tot} drivers`) : '')}</div>`;
+    const P = proj(GP.track, 600, 460, 30), d = ptsPath(GP.track.map(P));
+    $('tb').setAttribute('d', d); $('tr').setAttribute('d', d);
+    
+    observe(); lapDot(); renderDry();
+  }
+  let dotRun = false, dotObs;
+  function lapDot() {
+    const path = $('tr'), car = $('tc'), box = $('trackbox'); if (!path) return;
+    const len = path.getTotalLength(); let t0 = 0, vis = false;
+    if (dotObs) dotObs.disconnect();
+    dotObs = new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis && !dotRun) { dotRun = true; t0 = performance.now() + 2600; requestAnimationFrame(step); } }, { threshold: .2 }); dotObs.observe(box);
+    function step(now) { if (!vis) { dotRun = false; return; } const k = Math.max(0, (now - t0) / 9000 % 1), p = path.getPointAtLength(k * len); car.setAttribute('cx', p.x); car.setAttribute('cy', p.y); requestAnimationFrame(step); }
+  }
+
+  /* ---------- prediction: drivers, teams, stops ---------- */
+  function rng32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function renderPrev() {
+    if (!(FC && SUP && GP)) return;
+    const tr = buildTrend(); const slope = {}; if (tr) tr.list.forEach(o => { slope[o.team] = o.slope; });
+    const lv = lvRange(), cold = lv[1] <= 30, F = FC.teams;
+    const names = Object.keys(F).filter(t => F[t].quali != null && F[t].race != null); if (!names.length) return;
+    const degs = names.map(t => F[t].deg).filter(v => v != null), minDeg = degs.length ? Math.min(...degs) : 0;
+    const pen = t => { const f = F[t]; return Math.min(3, Math.max(0, ((f.deg == null ? minDeg : f.deg) - minDeg) * 20)) + (f.grain || 0) * .5 * (cold ? 1.5 : 1) + (f.drop || 0) * .3; };
+    const wk = t => { const w = F[t].weekend; if (!w) return null; const v = ['quali', 'fp', 'long'].map(k => w[k]).filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+    const score = {}, base = Math.min(...names.map(t => { const w = wk(t); return w == null ? .35 * F[t].quali + .5 * F[t].race : .25 * F[t].quali + .3 * F[t].race + .35 * w; }));
+    names.forEach(t => { const w = wk(t), b = w == null ? .35 * F[t].quali + .5 * F[t].race : .25 * F[t].quali + .3 * F[t].race + .35 * w; score[t] = (b - base) / (w == null ? .85 : .9) + .15 * pen(t); });
+    const tcol = {}; SUP.circuits.forEach(c => c.teams.forEach(x => { tcol[x.team] = x.color; }));
+    const byTeam = {}; Object.entries(FC.drivers).forEach(([c, d]) => { if (score[d.team] != null && d.race != null && d.quali != null) (byTeam[d.team] = byTeam[d.team] || []).push([c, d]); });
+    const clamp = v => Math.max(-.5, Math.min(.5, v)), rows = [];
+    Object.entries(byTeam).forEach(([t, ds]) => { const mq = ds.reduce((a, x) => a + x[1].quali, 0) / ds.length, mr = ds.reduce((a, x) => a + x[1].race, 0) / ds.length;
+      ds.forEach(([c, d]) => rows.push({ code: c, team: t, color: tcol[t] || '#888888', gap: score[t] + .3 * clamp(d.race - mr) + .3 * clamp(d.quali - mq), w: 0, p: 0, d })); });
+    // Monte Carlo: each driver gets his expected gap plus a random swing; count wins and podiums
+    const R = rng32(2026), gauss = () => Math.sqrt(-2 * Math.log(R() + 1e-12)) * Math.cos(2 * Math.PI * R()), SIMS = 6000, SD = .5, tpod = {};
+    for (let k = 0; k < SIMS; k++) {
+      const sc = rows.map((r, i) => [r.gap + SD * gauss(), i]).sort((a, b) => a[0] - b[0]); rows[sc[0][1]].w++;
+      const tset = new Set(); for (let j = 0; j < 3; j++) { rows[sc[j][1]].p++; tset.add(rows[sc[j][1]].team); } tset.forEach(t => { tpod[t] = (tpod[t] || 0) + 1; });
+    }
+    rows.sort((a, b) => b.w - a.w || b.p - a.p || a.gap - b.gap);  // same order as the percentages shown
+    const pc = v => v == null ? '—' : (v >= 0 ? '+' : '') + v.toFixed(2) + '%', gp = v => v == null ? '—' : Math.round(v * 100) + '%';
+    const top = rows.slice(0, 8), scale = Math.max(10, Math.ceil(Math.max(...top.map(r => r.p / SIMS * 100)) / 10) * 10);
+    $('pr-drv').innerHTML = top.map((r, i) => `<div class="pr" style="--c:${lighten(r.color)}"><b class="n">${i + 1}</b><div class="who"><b>${esc(r.code)}</b><small>${esc(r.team)}</small><small class="mt">${T('Gara', 'Race')} ${pc(r.d.race)} · ${T('Quali', 'Quali')} ${pc(r.d.quali)}${r.d.grain != null ? ' · graining ' + gp(r.d.grain) : ''}</small></div><div class="bars"><div class="br"><span>${T('Vittoria', 'Win')}</span><div><i class="w" style="width:${(r.w / SIMS * 100 / scale * 100).toFixed(1)}%"></i></div><b>${(r.w / SIMS * 100).toFixed(0)}%</b></div><div class="br"><span>${T('Podio', 'Podium')}</span><div><i class="p" style="width:${(r.p / SIMS * 100 / scale * 100).toFixed(1)}%"></i></div><b>${(r.p / SIMS * 100).toFixed(0)}%</b></div></div></div>`).join('');
+    const tl = [...names].sort((a, b) => (tpod[b] || 0) - (tpod[a] || 0) || score[a] - score[b]), tscale = Math.max(10, Math.ceil(Math.max(...tl.map(t => (tpod[t] || 0) / SIMS * 100)) / 10) * 10), tmx = Math.max(.3, ...tl.map(t => score[t]));
+    $('pr-team').innerHTML = tl.map((t, i) => { const f = F[t], sl = slope[t], tr2 = sl == null ? null : sl < -.03 ? ['up', T('si avvicina', 'closing in')] : sl > .03 ? ['down', T('perde terreno', 'losing ground')] : ['flat', T('stabile', 'steady')], w = f.weekend || {};
+      const chips = [`${T('Quali', 'Quali')} ${pc(f.quali)}`, `${T('Gara', 'Race')} ${pc(f.race)}`, `${T('Degrado', 'Deg')} ${f.deg == null ? '—' : f.deg.toFixed(2) + '%/' + T('giro', 'lap')}`, `graining ${gp(f.grain)}`, w.long != null ? `long run ${pc(w.long)}` : '', w.fp != null ? `FP ${pc(w.fp)}` : '', f.vmax ? `Vmax ${f.vmax} km/h` : ''].filter(Boolean);
+      return `<div class="pr tm" style="--c:${lighten(tcol[t] || '#888888')}"><b class="n">${i + 1}</b><div class="who"><b>${esc(t)}</b><small>${tr2 ? `<span class="trd ${tr2[0]}">${tr2[0] === 'up' ? '▲' : tr2[0] === 'down' ? '▼' : '■'} ${tr2[1]}</span>` : ''}</small><small class="mt">${chips.join(' · ')}</small></div><div class="bars"><div class="br"><span>${T('Distacco', 'Gap')}</span><div><i class="g" style="width:${Math.max(3, score[t] / tmx * 100).toFixed(0)}%"></i></div><b>${score[t] < .005 ? '0%' : '+' + score[t].toFixed(2) + '%'}</b></div><div class="br"><span>${T('Podio', 'Podium')}</span><div><i class="p" style="width:${((tpod[t] || 0) / SIMS * 100 / tscale * 100).toFixed(1)}%"></i></div><b>${((tpod[t] || 0) / SIMS * 100).toFixed(0)}%</b></div></div></div>`; }).join('');
+    const lead = tl[0], lf = F[lead], notes = [];
+    notes.push(T(`${lead} davanti: qualifica ${pc(lf.quali)}, passo gara ${pc(lf.race)}, degrado ${lf.deg == null ? '—' : lf.deg.toFixed(2)} %/giro, graining nel ${gp(lf.grain)} degli stint.`, `${lead} ahead: quali ${pc(lf.quali)}, race pace ${pc(lf.race)}, degradation ${lf.deg == null ? '—' : lf.deg.toFixed(2)} %/lap, graining in ${gp(lf.grain)} of stints.`));
+    const grainy = names.filter(t => (F[t].grain || 0) >= .15).sort((a, b) => F[b].grain - F[a].grain).slice(0, 3);
+    if (grainy.length) notes.push(T(`Più graining nel 2026: ${grainy.map(t => t + ' ' + gp(F[t].grain)).join(', ')}${cold ? ' (e qui l’asfalto è freddo: pesa di più)' : ''}.`, `Most graining in 2026: ${grainy.map(t => t + ' ' + gp(F[t].grain)).join(', ')}${cold ? ' (and the asphalt is cold here: it matters more)' : ''}.`));
+    const hasW = names.some(t => wk(t) != null);
+    notes.push(hasW ? T('Pesano le prove e le qualifiche di questo weekend (35%), poi gara (30%) e qualifica (25%) delle ultime 6 gare.', 'This weekend’s practice and qualifying weigh 35%, then race (30%) and qualifying (25%) pace of the last 6 races.') : T('Le prove del weekend non ci sono ancora: contano passo gara (50%) e qualifica (35%) delle ultime 6 gare.', 'No weekend running yet: race pace (50%) and qualifying (35%) of the last 6 races count.'));
+    const out = names.filter(t => slope[t] != null && !tl.slice(0, 4).includes(t)).sort((a, b) => slope[a] - slope[b])[0];
+    if (out && slope[out] < -.03) notes.push(T(`Possibile sorpresa: ${out}, si avvicina ai primi gara dopo gara.`, `Possible surprise: ${out}, closing on the leaders round after round.`));
+    $('pr-sur').innerHTML = notes.map(n => `<span class="pn">${esc(n)}</span>`).join('');
+    $('pr-stops').innerHTML = predHTML();
+    observe();
+  }
+
+  /* ---------- weekend schedule ---------- */
+  let SCH = null;
+  function renderSched() {
+    if (!SCH) return;
+    const days = {}; SCH.rows.forEach(r => (days[r.d] = days[r.d] || []).push(r));
+    const t = (d, hm, tz) => new Date(`${d}T${hm}:00${SCH.tz}`).toLocaleTimeString(loc(), { hour: '2-digit', minute: '2-digit', timeZone: tz });
+    const nextDay = (d, hm) => new Date(`${d}T${hm}:00${SCH.tz}`).toLocaleDateString(loc(), { weekday: 'short', timeZone: 'Europe/Rome' });
+    $('sched').innerHTML = Object.keys(days).map(d => {
+      const title = new Date(d + 'T12:00:00Z').toLocaleDateString(loc(), { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+      return `<div class="day sa"><h4>${title}</h4><div class="sch-head"><span>${T('Locale', 'Local')}</span><span>${T('Italia', 'Italy')}</span><span>${T('Serie', 'Series')}</span><span>${T('Sessione', 'Session')}</span></div>` + days[d].map(r => {
+        const rome = `${t(r.d, r.s, 'Europe/Rome')}–${t(r.d, r.e, 'Europe/Rome')}`, dd = nextDay(r.d, r.s) !== new Date(r.d + 'T12:00:00Z').toLocaleDateString(loc(), { weekday: 'short', timeZone: 'UTC' });
+        return `<div class="srow ${r.series === 'F1' ? 'f1' : ''}${r.race ? ' race' : ''}"><span>${r.s}–${r.e}</span><span class="it">${rome}${dd ? ' (' + nextDay(r.d, r.s) + ')' : ''}</span><span class="sr ${r.series.replace(' ', '')}">${r.series}</span><span class="nm">${T(r.it, r.en)}</span></div>`;
+      }).join('') + '</div>';
+    }).join('');
+    observe();
+  }
+
+  /* ---------- weather ---------- */
+  const IC = {
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+    cloud: '<path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9.5 4.3 4.3 0 0 1 17.5 18z"/>',
+    rain: '<path d="M7 14a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 5.5 4.3 4.3 0 0 1 17.5 14z"/><path d="M8 17l-1 3M12 17l-1 3M16 17l-1 3"/>'
+  };
+  function renderWX() {
+    if (!WX) return;
+    const NM = { 'Practice 1': ['Prove libere 1', 'Practice 1'], 'Practice 2': ['Prove libere 2', 'Practice 2'], 'Practice 3': ['Prove libere 3', 'Practice 3'], 'Qualifying': ['Qualifiche', 'Qualifying'], 'Race': ['Gara', 'Race'] };
+    $('wx').innerHTML = WX.sessions.map(s => {
+      const nm = NM[s.name] || [s.name, s.name], d = new Date(s.local + 'Z'), day = d.toLocaleDateString(loc(), { weekday: 'short', day: 'numeric', timeZone: 'UTC' }), hr = d.toLocaleTimeString(loc(), { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' });
+      const icon = s.rain_prob >= 40 ? 'rain' : s.cloud >= 50 ? 'cloud' : 'sun';
+      return `<div class="wxc sa${s.name === 'Race' ? ' race' : ''}"><div class="nm">${T(nm[0], nm[1])}</div><div class="tm">${day} · ${hr}</div><svg viewBox="0 0 24 24">${IC[icon]}</svg><div class="t">${Math.round(s.temp)}°C</div>
+        <div class="d"><span>${T('Pioggia', 'Rain')}</span><b>${s.rain_prob}%</b><span>${T('Vento', 'Wind')}</span><b>${Math.round(s.wind)} km/h</b><span>${T('Umidità', 'Humidity')}</span><b>${s.humidity}%</b><span>${T('Nuvole', 'Cloud')}</span><b>${s.cloud}%</b></div><div class="bar"><i style="width:${s.rain_prob}%"></i></div></div>`;
+    }).join('');
+    observe();
+  }
+
+  /* ---------- tyres ---------- */
+  function tyreSVG(c, label, dark) {
+    return `<svg class="tr" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#0a0a0a" stroke="#2c2c2e" stroke-width="2"/><circle cx="60" cy="60" r="47" fill="none" stroke="#1d1d1f" stroke-width="3" stroke-dasharray="6 5"/><circle cx="60" cy="60" r="41" fill="none" stroke="${c}" stroke-width="9"/><circle cx="60" cy="60" r="30" fill="#1b1b1d" stroke="#3a3a3d" stroke-width="2"/><g stroke="#4a4a4d" stroke-width="3" stroke-linecap="round"><path d="M60 34v14M60 72v14M34 60h14M72 60h14M42 42l10 10M68 68l10 10M78 42L68 52M52 68L42 78"/></g><circle cx="60" cy="60" r="6" fill="#888"/><text x="60" y="15" text-anchor="middle" font-size="9" font-weight="700" fill="${dark ? '#111' : '#fff'}" font-family="Bahnschrift,Arial,sans-serif" letter-spacing="1">${label}</text></svg>`;
+  }
+  /* detailed tyre: black tread with blocks, coloured sidewall band, rim with spokes and hub */
+  function tyreBig(letter, code) {
+    const [c, ink] = TC[letter] || ['#888', '#fff'], id = 'g' + letter + code;
+    const spokes = [0, 72, 144, 216, 288].map(a => `<path d="M100 100 L92.5 60 Q100 54 107.5 60 Z" fill="url(#${id}s)" transform="rotate(${a} 100 100)"/>`).join('');
+    const lugs = Array.from({ length: 10 }, (_, i) => `<circle cx="${(100 + 33 * Math.cos(i * Math.PI / 5)).toFixed(1)}" cy="${(100 + 33 * Math.sin(i * Math.PI / 5)).toFixed(1)}" r="2.2" fill="#0d0d0f"/>`).join('');
+    return `<svg class="tr" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="${id}t" cx="50%" cy="50%" r="50%"><stop offset="80%" stop-color="#0c0c0d"/><stop offset="100%" stop-color="#1a1a1c"/></radialGradient><linearGradient id="${id}s" x1="0" x2="1"><stop offset="0" stop-color="#55555b"/><stop offset="1" stop-color="#2e2e33"/></linearGradient><radialGradient id="${id}b" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="${c}" stop-opacity="1"/><stop offset="1" stop-color="${c}" stop-opacity=".78"/></radialGradient></defs>
+      <circle cx="100" cy="100" r="98" fill="url(#${id}t)"/><circle cx="100" cy="100" r="92" fill="none" stroke="#242427" stroke-width="9" stroke-dasharray="6.4 4.6"/>
+      <circle cx="100" cy="100" r="84" fill="#141416" stroke="#2c2c30" stroke-width="1.5"/>
+      <circle cx="100" cy="100" r="72" fill="none" stroke="url(#${id}b)" stroke-width="21"/>
+      <circle cx="100" cy="100" r="61" fill="#111113"/><circle cx="100" cy="100" r="50" fill="#232327" stroke="#3a3a40" stroke-width="2"/>
+      ${spokes}<circle cx="100" cy="100" r="22" fill="#2a2a2f" stroke="#45454b" stroke-width="1.5"/>${lugs}<circle cx="100" cy="100" r="9" fill="#9a9aa2"/><circle cx="100" cy="100" r="3.6" fill="#1b1b1e"/>
+      <path d="M36 70 A68 68 0 0 1 98 30" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="3" stroke-linecap="round"/>
+      <text x="100" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="${ink}" font-family="Segoe UI,Arial,sans-serif" letter-spacing="1.5">${code}</text>
+      <text x="100" y="176" text-anchor="middle" font-size="17" font-weight="800" fill="${ink}" font-family="Segoe UI,Arial,sans-serif">${letter}</text></svg>`;
+  }
+  /* temperature window drawn on a 0-70 °C thermometer, with the Las Vegas track range under it */
+  function thermo(lo, hi, best, col, lv) {
+    const sc = v => (Math.max(0, Math.min(70, v)) / 70 * 100).toFixed(1) + '%';
+    const ticks = [0, 10, 20, 30, 40, 50, 60, 70].map(v => `<span style="left:${sc(v)}">${v}</span>`).join('');
+    return `<div class="thermo"><div class="tb"><i class="lv" style="left:${sc(lv[0])};width:${(parseFloat(sc(lv[1])) - parseFloat(sc(lv[0]))).toFixed(1)}%"></i><i class="win" style="left:${sc(lo)};width:${(parseFloat(sc(hi)) - parseFloat(sc(lo))).toFixed(1)}%;background:${col}"></i><i class="bt" style="left:${sc(best)}"></i></div><div class="tk">${ticks}</div></div>`;
+  }
+  const WIN = { S: [40, 55, 50], M: [45, 60, 55], H: [50, 65, 60], I: [20, 50, 35], W: [10, 30, 20] }; // track temperature, °C
+  function lvRange() {
+    const h = (GP && GP.weather_hist) || [];
+    return h.length ? [Math.floor(Math.min(...h.map(x => x.track_min))), Math.ceil(Math.max(...h.map(x => x.track_max)))] : [15, 30];
+  }
+  function renderTyres() {
+    if (!GP) return;
+    const used = GP.stints_2025 || {}, lv = lvRange(), base = GP.pace_2025 || 96, rec = GP.record.time, OFF = { S: [-.55, 0], M: [0, .5], H: [.45, 1] };
+    const TY = (W && W.tyres) || { H: 'C3', M: 'C4', S: 'C5' }, inv = {}; Object.entries(TY).forEach(([l, c]) => { inv[c] = l.toLowerCase(); });
+    $('tyre-intro').innerHTML = T(`A ${gpName()} Pirelli porta <b>${TY.S} morbida, ${TY.M} media e ${TY.H} dura</b>. Nel 2026 la gamma va da C1 a C5.`, `At ${gpName()} Pirelli brings <b>${TY.S} soft, ${TY.M} medium and ${TY.H} hard</b>. The 2026 range runs from C1 to C5.`);
+    const R = ['C5', 'C4', 'C3', 'C2', 'C1'].map(c => [c, inv[c] || '']), nm = { h: T('dura', 'hard'), m: T('media', 'medium'), s: T('morbida', 'soft') };
+    $('range').innerHTML = R.map(([c, k]) => { const l = { s: 'S', m: 'M', h: 'H' }[k];
+      return `<div class="${k ? 'on ' + k : 'off'}">${l ? tyreIcon(l, false, 54) : '<svg class="ti" width="54" height="54" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="none" stroke="#3a3a3e" stroke-width="2" stroke-dasharray="3 3"/></svg>'}<b>${c}</b><small>${k ? nm[k] : T('a casa', 'not brought')}</small></div>`; }).join('');
+    const defs = [
+      [TY.S, '#e10600', T('Morbida', 'Soft'), 'SOFT', 'S', T('La più veloce sul giro secco. Scalda prima delle altre, ma si consuma e fa graining.', 'Quickest over one lap. Warms up first, but wears and grains.')],
+      [TY.M, '#ffd100', T('Media', 'Medium'), 'MEDIUM', 'M', T('Il compromesso tra velocità e durata.', 'The compromise between speed and life.')],
+      [TY.H, '#f5f5f5', T('Dura', 'Hard'), 'HARD', 'H', T('La più resistente, ma serve molto calore per farla lavorare.', 'The most durable, but needs plenty of heat to work.')]];
+    const fastR = Math.min(...Object.values(OFF).map(o => o[0])), fastD = Math.min(...Object.values(OFF).map(o => o[1]));
+    $('tyres').innerHTML = defs.map(([c, col, name, key, w, txt]) => {
+      const [lo, hi, bt] = WIN[w], gap = lo - lv[1], dR = OFF[w][0] - fastR, dD = OFF[w][1] - fastD, ink = TC[w][1];
+      return `<div class="tyre sa" style="--tc:${col}"><div class="tcap" style="background:${col};color:${ink}"><b>${c}</b><span>${name}</span></div>${tyreBig(w, c)}<div class="big">${txt}</div>${thermo(lo, hi, bt, col, lv)}
+      <div class="lapt"><div><span>${T('Giro in gara', 'Race lap')}</span><b>${f3(base + OFF[w][0])}</b></div><div><span>${T('Giro secco', 'Single lap')}</span><b>${f3(rec + OFF[w][1])}</b></div></div>
+      <div class="gapc ${dR ? 'lose' : 'best'}">${dR ? T(`Perde <b>${dR.toFixed(3)} s</b> a giro in gara e <b>${dD.toFixed(3)} s</b> sul giro secco rispetto alla più veloce`, `Loses <b>${dR.toFixed(3)} s</b> a lap in the race and <b>${dD.toFixed(3)} s</b> over a single lap to the fastest`) : T('<b>È la più veloce</b>, ma è anche la più delicata', '<b>The fastest</b>, but also the most delicate')}</div>
+      <dl><div><dt>${T('Finestra ideale', 'Ideal window')}</dt><dd><b>${lo}–${hi} °C</b> ${T('di pista, perfetta a', 'track, perfect at')} ${bt} °C</dd></div>
+      <div><dt>${esc(gpName())}</dt><dd>${lv[0]}–${lv[1]} °C ${gap > 0 ? T(`· ${gap} °C sotto la finestra`, `· ${gap} °C below the window`) : T('· dentro la finestra', '· inside the window')}</dd></div>
+      <div><dt>${T('Usata nel ' + ((W && W.ref_year) || ''), 'Used in ' + ((W && W.ref_year) || ''))}</dt><dd>${used[key] || 0} stint</dd></div></dl></div>`;
+    }).join('');
+    $('tyres').insertAdjacentHTML('afterend', '');
+    renderDry(); renderWet(); observe();
+  }
+  function renderDry() {
+    if (!GP || !GP.pit_history) return;
+    $('dry').innerHTML = GP.pit_history.map(p => {
+      const d = p.dist, tot = Object.values(d).reduce((a, b) => a + b, 0);
+      return `<div class="yr sa"><span>${p.year}</span><b>${p.stops} ${p.stops === 1 ? T('sosta', 'stop') : T('soste', 'stops')}</b><span>${Object.entries(d).map(([k, v]) => `${v} ${T('piloti con', 'drivers on')} ${k}`).join(' · ')}</span><div class="dist">${Object.values(d).map(v => `<i style="flex:${v / tot}"></i>`).join('')}</div></div>`;
+    }).join('');
+  }
+  function renderWet() {
+    if (!GP || !GP.pace_2025) return;
+    const base = GP.pace_2025, lv = lvRange(), tm = s => f3(s).replace(/\.\d+$/, '');
+    const i1 = base * 1.10, i2 = base * 1.12, w1 = i1 + 6, w2 = i2 + 7;
+    const card = (col, lab, name, sub, w, t1, t2, dark) => { const [lo, hi, bt] = WIN[w];
+      return `<div class="tyre sa">${tyreSVG(col, lab, dark)}<h3>${name}</h3><div class="big">${sub}</div>${thermo(lo, hi, bt, col, lv)}
+      <dl><div><dt>${T('Finestra ideale', 'Ideal window')}</dt><dd><b>${lo}–${hi} °C</b> ${T('di pista, perfetta intorno a', 'track, perfect around')} ${bt} °C</dd></div>
+      <div><dt>${T('Tempo sul giro', 'Lap time')}</dt><dd><b>${tm(t1)} – ${tm(t2)}</b></dd></div>
+      <div><dt>${T('Rispetto all’asciutto', 'Versus dry')}</dt><dd>+${(t1 - base).toFixed(0)} / +${(t2 - base).toFixed(0)} s</dd></div></dl></div>`; };
+    $('wet').innerHTML = card('#2db84b', 'INTER', T('Intermedia', 'Intermediate'), T('Pista bagnata, senza pozzanghere', 'Wet track, no standing water'), 'I', i1, i2, false)
+      + card('#1e6ad6', 'WET', 'Full wet', T('Pioggia forte, acqua in pista', 'Heavy rain, standing water'), 'W', w1, w2, false);
+  }
+
+  /* ---------- picker ---------- */
+  function lighten(c) {
+    let [r, g, b] = [1, 3, 5].map(i => parseInt(c.substr(i, 2), 16)); const l = r * .3 + g * .59 + b * .11;
+    if (l < 90) { const k = (90 - l) / 165; r += (255 - r) * k * 1.6; g += (255 - g) * k * 1.6; b += (255 - b) * k * 1.6; }
+    return `rgb(${Math.min(255, r | 0)},${Math.min(255, g | 0)},${Math.min(255, b | 0)})`;
+  }
+  /* ---------- telemetry builder: circuit -> driver -> session -> lap -> + ---------- */
+  const PALETTE = ['#ff453a', '#ffd60a', '#30d158', '#0a84ff', '#bf5af2', '#ff9f0a', '#64d2ff', '#ff6ba8', '#a2845e', '#40e0d0', '#c6f432', '#ffffff', '#8e8e93', '#ff7a59'];
+  const SN = { 'Qualifying': ['Qualifiche', 'Qualifying'], 'Practice 1': ['Prove libere 1', 'Practice 1'], 'Practice 2': ['Prove libere 2', 'Practice 2'], 'Practice 3': ['Prove libere 3', 'Practice 3'], 'Sprint Qualifying': ['Qualifiche sprint', 'Sprint qualifying'], 'Sprint Shootout': ['Qualifiche sprint', 'Sprint qualifying'], 'Sprint': ['Sprint', 'Sprint'], 'Race': ['Gara', 'Race'] };
+  const SAB = { 'Qualifying': 'Q', 'Practice 1': 'FP1', 'Practice 2': 'FP2', 'Practice 3': 'FP3', 'Sprint Qualifying': 'SQ', 'Sprint Shootout': 'SQ', 'Sprint': 'S', 'Race': 'R' };
+  const FLAG = { best: ['BEST', 'BEST'], cool: ['COOL', 'COOL'], traffic: ['TRAFFICO', 'TRAFFIC'], incident: ['INCIDENTE', 'INCIDENT'] };
+  let CAT = null, SERIES = [], IDX = {}, DRV = {}, tCirc = null, tAuto = true, bLap = null;
+  const circ = () => CAT.circuits.find(c => c.circuit === tCirc) || { sessions: [] };
+  const findSess = key => { for (const c of CAT.circuits) for (const x of c.sessions) if (String(x.key) === String(key)) return x; return null; };
+  const sessLabel = x => `${T((SN[x.name] || [x.name, x.name])[0], (SN[x.name] || [x.name, x.name])[1])} ${x.year}`;
+  const serLabel = sr => { const x = findSess(sr.key); return `${sr.code} ${x.year} ${SAB[x.name] || ''} g${sr.lap}`.trim(); };
+  const loadIdx = key => IDX[key] ? Promise.resolve(IDX[key]) : get(`../data/tel/${key}/index.json`).then(d => (IDX[key] = d));
+  const loadDrv = (key, code) => { const k = key + '/' + code; return DRV[k] ? Promise.resolve(DRV[k]) : get(`../data/tel/${key}/${code}.json`).then(d => (DRV[k] = d)); };
+  const decode = t => ({ t: t.t.map(v => v == null ? null : v / 1000), speed: t.speed, throttle: t.throttle, brake: t.brake, gear: t.gear, rpm: t.rpm.map(v => v == null ? null : v * 10), drs: t.drs, steer: t.steer.map(v => v == null ? null : v / 10), glat: t.glat.map(v => v == null ? null : v / 100) });
+  function defaultSeries(c) {
+    const ss = (CAT.circuits.find(v => v.circuit === c) || { sessions: [] }).sessions; if (!ss.length) return [];
+    const top = ss[0], same = ss.filter(v => v.year === top.year), x = top.year >= 2026 ? top : (same.find(v => v.kind === 'quali') || top), codes = x.drivers.map(d => d[0]); let pick = DEFAULT.filter(k => codes.includes(k)); if (pick.length < 3) pick = codes.slice(0, 6);
+    return pick.map(code => ({ key: x.key, code, lap: x.drivers.find(d => d[0] === code)[4] }));
+  }
+  async function rebuildTel() {
+    stop(); pin = -1;
+    try {
+      const loaded = await Promise.all(SERIES.map(sr => loadDrv(sr.key, sr.code)));
+      const ix0 = SERIES.length ? await loadIdx(SERIES[0].key) : (circ().sessions[0] ? await loadIdx(circ().sessions[0].key) : null); if (!ix0) return;
+      const drivers = {}, used = {};
+      SERIES.forEach((sr, i) => { const lap = loaded[i].laps.find(l => l.n === sr.lap); if (!lap) return; const ix = IDX[sr.key], d = (ix && ix.drivers[sr.code]) || {};
+        let lab = serLabel(sr); if (used[lab]) lab += ' #' + (++used[lab]); used[lab] = used[lab] || 1;
+        drivers[lab] = { code: lab, name: d.name || sr.code, team: d.team || '', color: PALETTE[i % PALETTE.length], pos: i + 1, time: lap.time || 999, lap: lap.n, sectors: lap.sectors, flag: lap.flag, tel: decode(lap.tel) };
+        cols[lab] = PALETTE[i % PALETTE.length]; dash[lab] = i >= PALETTE.length ? 1 : 0; });
+      TEL = { session: ix0.session, length_m: ix0.length_m, outline: ix0.outline, drivers }; sel = Object.keys(drivers);
+      renderSeries(); onSel(); renderTelUI(); telNote(); renderPin();
+    } catch (e) { /* data not ready */ }
+  }
+  function renderSeries() {
+    $('picker').innerHTML = SERIES.map((sr, i) => `<span class="ser" style="--c:${PALETTE[i % PALETTE.length]}"><i></i>${esc(serLabel(sr))}<button type="button" data-i="${i}" aria-label="${T('Rimuovi', 'Remove')}">×</button></span>`).join('');
+  }
+  $('picker').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; SERIES.splice(+b.dataset.i, 1); tAuto = false; rebuildTel(); });
+  function renderTelUI() {
+    if (!CAT) return;
+    $('tel-circuit').innerHTML = [...CAT.circuits].sort((a, b) => (W && b.circuit === W.circuit) - (W && a.circuit === W.circuit)).map(c => `<option value="${esc(c.circuit)}"${c.circuit === tCirc ? ' selected' : ''}>${esc(c.circuit)}${W && c.circuit === W.circuit ? T(' · pista di questo weekend', ' · this weekend') : ''}</option>`).join('');
+    $('tel-auto').textContent = tAuto ? T('scelta automatica: i migliori giri più recenti della pista', 'chosen automatically: the latest best laps on the circuit') : '';
+    const keepD = $('b-drv').value, ss = circ().sessions, map = {};
+    ss.forEach(x => x.drivers.forEach(d => { map[d[0]] = map[d[0]] || d[1]; }));
+    $('b-drv').innerHTML = Object.entries(map).sort((a, b) => a[1].localeCompare(b[1])).map(([c, n]) => `<option value="${esc(c)}">${esc(n)} (${esc(c)})</option>`).join('');
+    if (keepD && map[keepD]) $('b-drv').value = keepD;
+    fillSess(); $('add-btn').textContent = T('+ Aggiungi', '+ Add');
+  }
+  function fillSess() {
+    const code = $('b-drv').value, keep = $('b-sess').value, ss = circ().sessions.filter(x => x.drivers.some(d => d[0] === code));
+    $('b-sess').innerHTML = ss.map(x => `<option value="${esc(x.key)}">${esc(sessLabel(x))}</option>`).join('');
+    if (keep && ss.some(x => String(x.key) === keep)) $('b-sess').value = keep;
+    renderLapList();
+  }
+  async function renderLapList() {
+    const box = $('b-laps'), code = $('b-drv').value, key = $('b-sess').value; bLap = null; $('add-btn').disabled = true;
+    if (!code || !key) { box.innerHTML = ''; return; }
+    box.innerHTML = '<option>…</option>';
+    let ix; try { ix = await loadIdx(key); } catch (e) { box.innerHTML = `<option>${T('Dati non disponibili', 'Data unavailable')}</option>`; return; }
+    if ($('b-drv').value !== code || $('b-sess').value !== key) return;
+    const d = ix.drivers[code]; if (!d) { box.innerHTML = `<option>${T('Nessun giro per questo pilota', 'No laps for this driver')}</option>`; return; }
+    const bt = (d.laps.find(l => l[0] === d.best) || [])[1], CNM = { S: 'Soft', M: 'Medium', H: 'Hard', I: 'Inter', W: 'Wet' };
+    // every timed lap of the session; the best one is selected by default
+    box.innerHTML = d.laps.map(l => { const [n, t, fl, comp] = l;
+      return `<option value="${n}"${n === d.best ? ' selected' : ''}>${T('Giro', 'Lap')} ${n} · ${t ? f3(t) : '—'}${fl ? ' · ' + T(FLAG[fl][0], FLAG[fl][1]) : ''}${comp && comp !== '?' ? ' · ' + (CNM[comp] || comp) : ''}${t && bt && n !== d.best ? ' · +' + (t - bt).toFixed(3) : ''}</option>`; }).join('');
+    bLap = d.best; $('add-btn').disabled = false;
+  }
+  $('b-laps').addEventListener('change', e => { bLap = +e.target.value; });
+  $('b-drv').addEventListener('change', fillSess); $('b-sess').addEventListener('change', renderLapList);
+  $('tel-circuit').addEventListener('change', e => { tCirc = e.target.value; SERIES = defaultSeries(tCirc); tAuto = true; rebuildTel(); });
+  $('add-btn').addEventListener('click', () => {
+    const key = $('b-sess').value, code = $('b-drv').value; if (!key || !code || bLap == null) return;
+    if (SERIES.some(sr => String(sr.key) === key && sr.code === code && sr.lap === bLap)) return;
+    SERIES.push({ key, code, lap: bLap }); tAuto = false; rebuildTel();
+  });
+  function telNote() {
+    if (!TEL || !CAT) return; const yrs = [...new Set(SERIES.map(sr => findSess(sr.key)).filter(Boolean).map(x => x.year))].sort(), inc = SERIES.some(sr => { const l = TEL.drivers[serLabel(sr)]; return l && l.flag === 'incident'; });
+    const extra = inc ? T(' Nei giri di incidente la linea si ferma dove finiscono i dati.', ' On incident laps the line stops where the data ends.') : '';
+    $('tele-src').textContent = T(`Pista: ${tCirc}${yrs.length ? ' · anni ' + yrs.join(', ') : ''}. Il confronto è sulla distanza del giro. Traffico = un'altra auto a meno di 70 m per almeno 3 secondi; cool = giro di uscita/rientro o molto lento. Sterzo e G sono stimati dalla traiettoria.${extra}`, `Circuit: ${tCirc}${yrs.length ? ' · years ' + yrs.join(', ') : ''}. The comparison is along the lap distance. Traffic = another car within 70 m for at least 3 seconds; cool = in/out lap or very slow. Steering and G are estimated from the path.${extra}`);
+  }
+  function renderQuick() { $('quick').innerHTML = `<button data-q="def">${T('Predefiniti', 'Defaults')}</button><button data-q="prev">${T('+ miglior giro, anno prima', '+ best lap, year before')}</button><button data-q="none">${T('Nessuno', 'None')}</button>`; }
+  $('quick').addEventListener('click', e => {
+    const q = e.target.dataset && e.target.dataset.q; if (!q || !CAT) return;
+    if (q === 'def') { SERIES = defaultSeries(tCirc); tAuto = true; }
+    else if (q === 'none') { SERIES = []; tAuto = false; }
+    else if (q === 'prev') {
+      const add = []; SERIES.forEach(sr => { const x = findSess(sr.key); if (!x) return;
+        const prev = circ().sessions.filter(v => v.name === x.name && v.year < x.year && v.drivers.some(d => d[0] === sr.code)).sort((a, b) => b.year - a.year)[0]; if (!prev) return;
+        const lap = prev.drivers.find(d => d[0] === sr.code)[4];
+        if (!SERIES.concat(add).some(v => String(v.key) === String(prev.key) && v.code === sr.code && v.lap === lap)) add.push({ key: prev.key, code: sr.code, lap }); });
+      SERIES = SERIES.concat(add); tAuto = false;
+    }
+    rebuildTel();
+  });
+  function onSel() {
+    stop(); sel = sel.filter(c => TEL.drivers[c]).sort((a, b) => TEL.drivers[a].pos - TEL.drivers[b].pos);
+    const full = sel.filter(c => TEL.drivers[c].tel.t[N - 1] != null); ref = sel.length ? (full.length ? full : sel).reduce((a, b) => TEL.drivers[a].time <= TEL.drivers[b].time ? a : b) : null;
+    buildMap(); renderRead(); paintBase(); update(); renderPace();
+  }
+
+  /* ---------- map ---------- */
+  function buildMap() {
+    const o = TEL.outline, P = proj(o.x.map((x, i) => [x, o.y[i]]), 600, 460, 28);
+    mapPts = o.x.map((x, i) => P([x, o.y[i]]));
+    let h = `<path d="${ptsPath(mapPts)}" fill="none" stroke="#262628" stroke-width="22" stroke-linejoin="round"/>`;
+    if (sel.length) {
+      const by = {};
+      for (let i = 1; i < N; i++) { let best = null, bd = 1e9; for (const c of sel) { const t = TEL.drivers[c].tel.t; if (t[i] == null || t[i - 1] == null) continue; const dt = t[i] - t[i - 1]; if (dt < bd) { bd = dt; best = c; } } const p = mapPts[i - 1], q = mapPts[i]; (by[best] = by[best] || []).push(`M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}`); }
+      for (const c in by) h += `<path d="${by[c].join('')}" fill="none" stroke="${cols[c]}" stroke-width="10" stroke-linecap="round"/>`;
+    }
+    const s = mapPts[0];
+    h += `<path d="M${s[0] - 9} ${s[1] - 9}l18 18" stroke="#fff" stroke-width="3"/><circle id="pk" r="11" fill="none" stroke="#e10600" stroke-width="4" style="display:none"/><circle id="mk" r="8" fill="#fff" stroke="#000" stroke-width="3"/>`;
+    $('map').innerHTML = h;
+  }
+
+  /* ---------- charts: static layer cached; overlay draws only the lines ---------- */
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const prep = (c, w, h) => { c.width = w * dpr; c.height = h * dpr; c.style.height = h + 'px'; const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h); return g; };
+  function ln(g, arr, w, h, lo, hi, col, lw, d, step) {
+    g.beginPath(); g.strokeStyle = col; g.lineWidth = lw; g.lineJoin = 'round'; g.setLineDash(d ? [6, 4] : []); let pen = false, py = 0;
+    for (let i = 0; i < N; i++) { const v = arr[i]; if (v == null) { pen = false; continue; } const x = i / (N - 1) * w, y = h - (v - lo) / (hi - lo) * h;
+      if (!pen) { g.moveTo(x, y); pen = true; } else { if (step) g.lineTo(x, py); g.lineTo(x, y); } py = y; }
+    g.stroke(); g.setLineDash([]);
+  }
+  const gr = (g, w, h, n) => { g.strokeStyle = 'rgba(255,255,255,.08)'; g.lineWidth = 1; g.beginPath(); for (let i = 1; i < n; i++) { g.moveTo(0, h * i / n); g.lineTo(w, h * i / n); } g.stroke(); };
+  function paintBase() {
+    const cvs = document.querySelectorAll('.cv'); cvs.forEach(el => { el._w = el.clientWidth; el._h = +el.dataset.h; prep(el.querySelector('.o'), el._w, el._h); prep(el.querySelector('.b'), el._w, el._h); });
+    if (!sel.length) return;
+    const D = sel.map(c => TEL.drivers[c]), ctx = i => cvs[i].querySelector('.b').getContext('2d'), W = i => cvs[i]._w, H = i => cvs[i]._h;
+    let g = ctx(0); gr(g, W(0), H(0), 4); D.forEach(d => ln(g, d.tel.speed, W(0), H(0), 40, 340, cols[d.code], 1.8, dash[d.code]));
+    g = ctx(1); gr(g, W(1), H(1), 3); D.forEach(d => ln(g, d.tel.throttle, W(1), H(1), -5, 105, cols[d.code], 1.5, dash[d.code]));
+    g = ctx(2); const lane = Math.min(12, (H(2) - 8) / D.length);
+    D.forEach((d, k) => { const y = 4 + k * lane; g.fillStyle = 'rgba(255,255,255,.05)'; g.fillRect(0, y, W(2), lane - 2); g.fillStyle = cols[d.code]; for (let i = 0; i < N; i++) if (d.tel.brake[i]) g.fillRect(i / (N - 1) * W(2), y, W(2) / (N - 1) + .5, lane - 2); });
+    g = ctx(3); gr(g, W(3), H(3), 7); D.forEach(d => ln(g, d.tel.gear, W(3), H(3), .5, 8.5, cols[d.code], 1.6, dash[d.code], true));
+    g = ctx(4); gr(g, W(4), H(4), 4); g.strokeStyle = 'rgba(255,255,255,.25)'; g.beginPath(); g.moveTo(0, H(4) / 2); g.lineTo(W(4), H(4) / 2); g.stroke();
+    D.forEach(d => ln(g, d.tel.steer, W(4), H(4), -12, 12, cols[d.code], 1.4, dash[d.code]));
+    g = ctx(5); const R = TEL.drivers[ref].tel.t, dl = D.map(d => d.tel.t.map((t, i) => t == null || R[i] == null ? null : t - R[i])), mx = Math.max(.1, ...dl.flatMap(a => a.filter(v => v != null))) * 1.1;
+    gr(g, W(5), H(5), 3); D.forEach((d, k) => ln(g, dl[k], W(5), H(5) - 6, -mx * .04, mx, cols[d.code], 2, dash[d.code]));
+  }
+  const steerTxt = v => Math.abs(v) < 1 ? '0°' : (v < 0 ? T('sx ', 'L ') : T('dx ', 'R ')) + Math.abs(v).toFixed(0) + '°';
+  function renderRead() {
+    if (!sel.length) { $('read').innerHTML = `<div class="ttl">${T('Spunta almeno un pilota qui sopra.', 'Tick at least one driver above.')}</div>`; return; }
+    $('read').innerHTML = `<div class="ttl" id="rttl"></div>` + sel.map(c => `<div class="rw" style="--c:${cols[c]}" data-c="${c}"><b>${c}</b><span></span><span></span><span></span><span></span></div>`).join('');
+  }
+  function fill(rows, i, R) {
+    rows.forEach(r => { const d = TEL.drivers[r.dataset.c].tel, s = r.children, gap = d.t[i] - R;
+      if (d.speed[i] == null) { s[1].innerHTML = '—'; s[2].innerHTML = ''; s[3].innerHTML = ''; s[4].innerHTML = ''; return; }
+      s[1].innerHTML = `<b>${d.speed[i]}</b> km/h<em>${T('marcia', 'gear')} ${d.gear[i]} · ${d.rpm[i]} rpm</em>`;
+      s[2].innerHTML = `<b>${d.throttle[i]}%</b> ${T('gas', 'throttle')}<em>${d.brake[i] ? T('FRENO', 'BRAKE') : T('no freno', 'no brake')}${d.drs[i] ? ' · DRS' : ''}</em>`;
+      s[3].innerHTML = `<b>${steerTxt(d.steer[i])}</b><em>${Math.abs(d.glat[i]).toFixed(1)} G</em>`;
+      s[4].innerHTML = `<b>${gap < .0005 ? '—' : '+' + gap.toFixed(3)}</b><em>${T('distacco', 'gap')}</em>`; });
+  }
+  function update() {
+    if (!TEL) return;
+    const cvs = document.querySelectorAll('.cv'), has = sel.length > 0, show = pin >= 0 ? pin : idx;
+    cvs.forEach(el => { const g = el.querySelector('.o').getContext('2d'); g.clearRect(0, 0, el._w || 0, el._h || 0); if (!has) return;
+      if (pin >= 0) { const x = pin / (N - 1) * el._w; g.strokeStyle = '#e10600'; g.lineWidth = 2; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, el._h); g.stroke(); }
+      const x = idx / (N - 1) * el._w; g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, el._h); g.stroke(); });
+    const mk = $('mk'), pk = $('pk');
+    if (mk && mapPts[idx]) { mk.setAttribute('cx', mapPts[idx][0]); mk.setAttribute('cy', mapPts[idx][1]); mk.style.display = has ? '' : 'none'; }
+    if (pk) { if (pin >= 0 && has) { pk.setAttribute('cx', mapPts[pin][0]); pk.setAttribute('cy', mapPts[pin][1]); pk.style.display = ''; } else pk.style.display = 'none'; }
+    if ($('scrub').value != idx) $('scrub').value = idx;
+    if (!has) return;
+    fill($('read').querySelectorAll('.rw'), show, TEL.drivers[ref].tel.t[show]);
+    const km = (TEL.drivers[ref].tel.t.length ? show / (N - 1) * TEL.length_m / 1000 : 0).toFixed(2);
+    const tt = $('rttl'); if (tt) tt.textContent = pin >= 0 ? T(`Fissato a ${km} km`, `Pinned at ${km} km`) : T(`Mouse a ${km} km`, `Mouse at ${km} km`);
+  }
+  function renderPin() {
+    $('pinmsg').textContent = pin >= 0 ? T('Punto fissato. Clicca per spostarlo.', 'Point pinned. Click to move it.') : T('Clicca mappa o grafico per fissare un punto.', 'Click the map or a chart to pin a point.');
+    const u = $('unpin'); u.hidden = pin < 0; u.textContent = T('Sblocca punto', 'Unpin');
+  }
+  $('unpin').addEventListener('click', () => { pin = -1; renderPin(); update(); });
+
+  /* ---------- pointer: hover tooltip + click to pin ---------- */
+  const tip = $('tip');
+  function showTip(e, i) {
+    if (!sel.length) { tip.style.display = 'none'; return; }
+    const R = TEL.drivers[ref].tel.t[i], km = (i / (N - 1) * TEL.length_m / 1000).toFixed(2);
+    tip.innerHTML = `<div class="h"><span>${km} km</span><span></span></div><table><tr><th></th><th>km/h</th><th>${T('Mar', 'Gr')}</th><th>${T('Gas', 'Thr')}</th><th>${T('Fr', 'Br')}</th><th>rpm</th><th>${T('Sterzo', 'Steer')}</th><th>G</th></tr>` + sel.map(c => { const d = TEL.drivers[c].tel; if (d.speed[i] == null) return `<tr style="--c:${cols[c]}"><td>${esc(c)}</td><td colspan="7">—</td></tr>`; return `<tr style="--c:${cols[c]}"><td>${esc(c)}</td><td>${d.speed[i]}</td><td>${d.gear[i]}</td><td>${d.throttle[i]}%</td><td>${d.brake[i] ? '●' : '–'}</td><td>${d.rpm[i]}</td><td>${steerTxt(d.steer[i])}</td><td>${Math.abs(d.glat[i]).toFixed(1)}</td></tr>`; }).join('') + '</table>';
+    tip.style.display = 'block';
+    const w = tip.offsetWidth, h = tip.offsetHeight; let x = e.clientX + 18, y = e.clientY + 18;
+    if (x + w > innerWidth - 8) x = e.clientX - w - 18; if (y + h > innerHeight - 8) y = e.clientY - h - 18;
+    tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, y) + 'px';
+  }
+  function idxFrom(el, kind, e) {
+    const r = el.getBoundingClientRect();
+    if (kind === 'map') { const k = 600 / r.width, mx = (e.clientX - r.left) * k, my = (e.clientY - r.top) * k; let b = 0, bd = 1e9; for (let i = 0; i < N; i++) { const dd = (mapPts[i][0] - mx) ** 2 + (mapPts[i][1] - my) ** 2; if (dd < bd) { bd = dd; b = i; } } return b; }
+    return Math.max(0, Math.min(N - 1, Math.round((e.clientX - r.left) / r.width * (N - 1))));
+  }
+  const go = i => { pend = i; if (!raf) raf = requestAnimationFrame(() => { raf = 0; idx = pend; update(); }); };
+  function bind(el, kind) {
+    el.addEventListener('pointermove', e => { if (!sel.length) return; stop(); const i = idxFrom(el, kind, e); go(i); showTip(e, i); });
+    el.addEventListener('pointerleave', () => { tip.style.display = 'none'; });
+    el.addEventListener('click', e => { if (!sel.length) return; pin = idxFrom(el, kind, e); renderPin(); update(); });
+  }
+  document.querySelectorAll('.cv').forEach(el => bind(el, 'x')); bind($('map'), 'map');
+  function start() {
+    if (!sel.length) return; playing = true; $('play').innerHTML = '<svg viewBox="0 0 16 16"><path d="M2 2h4v12H2zM10 2h4v12h-4z"/></svg>';
+    const t = TEL.drivers[ref].tel.t, tot = t[N - 1]; if (idx >= N - 1) idx = 0; tStart = performance.now() - t[idx] * 1000 / 4;
+    const step = now => { if (!playing) return; const x = (now - tStart) * 4 / 1000; if (x >= tot) { idx = N - 1; update(); stop(); return; } while (idx < N - 1 && t[idx + 1] <= x) idx++; update(); requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  function stop() { if (!playing) return; playing = false; $('play').innerHTML = '<svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg>'; }
+  $('play').addEventListener('click', () => playing ? stop() : start());
+  $('scrub').addEventListener('input', e => { stop(); go(+e.target.value); });
+
+  /* ---------- race pace ---------- */
+  const CNAME = { S: 'Soft', M: 'Medium', H: 'Hard', I: 'Inter', W: 'Wet' };
+  /* ---------- race pace driver picker: up to 8 ---------- */
+  let psel = [], pinit = false, pwait = false;
+  const PMAX = 8;
+  function defaultPace() {
+    let order = [];
+    const tr = SUP && buildTrend(); if (tr) order = tr.list.map(o => o.team);
+    const picked = []; order.forEach(t => { PACE.drivers.filter(d => d.team === t).forEach(d => { if (picked.length < PMAX) picked.push(d.code); }); });
+    if (picked.length < PMAX) PACE.drivers.forEach(d => { if (picked.length < PMAX && !picked.includes(d.code)) picked.push(d.code); });
+    return picked.slice(0, PMAX);
+  }
+  function initPace() {
+    if (pinit || !PACE) return false;
+    if (!SUP && !pwait) { pwait = true; setTimeout(() => { if (!pinit) renderPace(true); }, 4000); return false; }
+    pinit = true; psel = defaultPace();
+    $('ppicker').innerHTML = [...PACE.drivers].sort((a, b) => (a.pos || 99) - (b.pos || 99)).map(d => `<label class="pk"><input type="checkbox" value="${d.code}"${psel.includes(d.code) ? ' checked' : ''}><span style="--tc:${cols[d.code] || d.color}">${d.code}</span></label>`).join('');
+    $('ppicker').addEventListener('change', e => {
+      const cb = e.target, on = [...$('ppicker').querySelectorAll('input:checked')].map(i => i.value);
+      if (on.length > PMAX) { cb.checked = false; const m = $('pcount'); m.textContent = T(`Massimo ${PMAX} piloti`, `Maximum ${PMAX} drivers`); m.classList.add('warn'); setTimeout(() => { m.classList.remove('warn'); renderPaceCount(); }, 1400); return; }
+      psel = on; renderPace();
+    });
+    $('pquick').addEventListener('click', e => { const q = e.target.dataset && e.target.dataset.q; if (!q) return;
+      psel = q === 'top' ? defaultPace() : q === 'tele' ? sel.filter(c => PACE.drivers.some(d => d.code === c)).slice(0, PMAX) : [];
+      $('ppicker').querySelectorAll('input').forEach(i => { i.checked = psel.includes(i.value); }); renderPace(); });
+    return true;
+  }
+  function renderPaceCount() { const m = $('pcount'); if (m) m.textContent = `${psel.length}/${PMAX}`; }
+
+  function renderPace(force) {
+    if (!PACE) return;
+    if (!pinit && !initPace()) { if (!force) return; pinit = true; psel = defaultPace(); }
+    $('pquick').innerHTML = `<button data-q="top">${T('Team davanti nei super times', 'Teams ahead in super times')}</button><button data-q="tele">${T('Quelli della telemetria', 'Same as telemetry')}</button><button data-q="none">${T('Nessuno', 'None')}</button>`; renderPaceCount();
+    const rows = PACE.drivers.filter(d => psel.includes(d.code)), T0 = $('pace'), TL = $('laps');
+    if (!rows.length) { const m = `<tr><td style="text-align:center;color:#777;padding:40px">${T('Scegli almeno un pilota.', 'Pick at least one driver.')}</td></tr>`; T0.innerHTML = m; TL.innerHTML = m; return; }
+    const best = rows[0].avg, span = Math.max(.001, rows[rows.length - 1].avg - best);
+    T0.innerHTML = `<thead><tr><th>#</th><th>${T('Pilota', 'Driver')}</th><th>${T('Media giro', 'Average lap')}</th><th>${T('Distacco', 'Gap')}</th><th>${T('Giro migliore', 'Best lap')}</th><th>${T('Media top 5', 'Top-5 avg')}</th><th>${T('Gomme · giri · nuova/usata · cool lap', 'Tyres · laps · new/used · cool laps')}</th><th>${T('Trend s/giro', 'Trend s/lap')}</th></tr></thead><tbody>`
+      + rows.map((d, i) => { const deg = d.stints.filter(s => s.deg != null).sort((a, b) => b.laps - a.laps)[0];
+        const st = stintCell(d.stints);
+        return `<tr class="row"><td class="pos">${i + 1}</td><td><div class="drvc" style="--c:${cols[d.code] || d.color}"><i></i><div>${d.code}<small>${esc(d.team)}</small></div></div></td><td class="mono"><b>${f3(d.avg)}</b><div class="pbar"><i style="transform:scaleX(${(1 - (d.avg - best) / span * .85).toFixed(3)})"></i></div></td><td class="mono ${i ? '' : 'best'}">${i ? '+' + (d.avg - best).toFixed(3) : T('riferimento', 'reference')}</td><td class="mono">${f3(d.best)}</td><td class="mono">${f3(d.top5)}</td><td>${st}</td><td class="mono">${deg ? (deg.deg > 0 ? '+' : '') + deg.deg.toFixed(3) : '—'}</td></tr>`; }).join('') + '</tbody>';
+    const maxLap = Math.max(...rows.map(d => d.laps.length ? d.laps[d.laps.length - 1][0] : 0)), byLap = {};
+    rows.forEach(d => d.laps.forEach(l => { (byLap[l[0]] = byLap[l[0]] || {})[d.code] = l; }));
+    let h = `<thead><tr><th>${T('Giro', 'Lap')}</th>` + rows.map(d => `<th style="box-shadow:inset 0 -3px 0 ${cols[d.code] || d.color}">${d.code}</th>`).join('') + '</tr></thead><tbody>';
+    const slick = c => c === 'S' || c === 'M' || c === 'H';
+    const cool = (l, d) => l[3] || (slick(l[2]) && l[1] > d.median * 1.12);
+    let gminAll = 1e9; PACE.drivers.forEach(d => d.laps.forEach(l => { if (l[1] && !cool(l, d) && l[1] < gminAll) gminAll = l[1]; }));
+    const A = {}; rows.forEach(d => { A[d.code] = analyse(d); });
+    for (let n = 1; n <= maxLap; n++) {
+      const row = byLap[n] || {};
+      h += `<tr><td class="lap">${n}</td>` + rows.map(d => { const l = row[d.code]; if (!l || !l[1]) return '<td class="cn">—</td>';
+        const a = A[d.code].laps[n] || {}; let cl = a.c || 'cn', note = [a.n, a.t].filter(Boolean).join(' · ');
+        if (!cool(l, d) && l[1] === gminAll) { cl = 'cf'; note = T('Giro più veloce della gara', 'Fastest lap of the race'); }
+        const lab = { cr: T('box', 'pit'), cgr: 'graining', cdr: T('calo', 'drop'), cf: T('record', 'fastest') }[cl] || '';
+        const tf = a.t && cl !== 'cr' ? T('traffico', 'traffic') : '';
+        return `<td class="${cl}"${note ? ` title="${esc(note)}"` : ''}>${tyreIcon(l[2], false, 22)}<span class="tm">${f3(l[1])}</span>${lab ? `<small>${lab}</small>` : ''}${tf ? `<small class="tfc">${tf}</small>` : ''}</td>`; }).join('') + '</tr>';
+    }
+    TL.innerHTML = h + '</tbody>';
+    $('lect').innerHTML = rows.map(d => { const L2 = A[d.code].notes;
+      return `<div class="lc" style="--c:${cols[d.code] || d.color}"><h5>${d.code} <small>${esc(d.team)}</small></h5>${L2.length ? '<ul>' + L2.map(x => `<li class="${x[0]}">${x[1]}</li>`).join('') + '</ul>' : `<p>${T('Nessun segnale particolare.', 'Nothing unusual.')}</p>`}</div>`; }).join('');
+    const ps = PACE.session, pn = SN[ps.name] || ['Gara', 'Race'], fp = /^Practice/.test(ps.name || ''); $('pace-src').textContent = T(`${pn[0]} · ${ps.circuit} ${ps.date}. ${fp ? 'Solo i long run: stint di almeno 5 giri con gomme slick.' : 'Riassunto con gomme slick e giri puliti.'}`, `${pn[1]} · ${ps.circuit} ${ps.date}. ${fp ? 'Long runs only: stints of at least 5 laps on slicks.' : 'Summary uses slick tyres and clean laps.'}`);
+  }
+
+  /* ---------- reading the race pace: graining, tyre drop, traffic, steady runs ---------- */
+  const rng = a => { const out = []; let s = a[0], p = a[0]; for (let i = 1; i <= a.length; i++) { if (a[i] === p + 1) { p = a[i]; continue; } out.push(s === p ? `${s}` : `${s}–${p}`); s = a[i]; p = a[i]; } return out.join(', '); };
+  function analyse(d) {
+    const laps = {}, notes = [], slickC = c => c === 'S' || c === 'M' || c === 'H';
+    const isCool = l => l[3] || (slickC(l[2]) && l[1] > d.median * 1.12);
+    const traffic = [], cg = new Set();
+    const put = (n, o) => { laps[n] = Object.assign(laps[n] || {}, o); };
+    d.laps.forEach(l => { if (!l[1]) return; if (isCool(l)) put(l[0], { c: 'cr', n: T('Box o cool lap', 'Pit or cool lap') });
+      else if (l[4] != null && l[4] < 0.8) { put(l[0], { t: T(`Traffico: ${l[4]} s dall’auto davanti`, `Traffic: ${l[4]} s behind the car ahead`) }); traffic.push(l[0]); } });
+    d.stints.forEach(st => {
+      const comp = (st.compound || '?')[0]; if (!slickC(comp)) return;
+      const ls = d.laps.filter(l => l[0] >= st.from && l[0] <= st.to && l[1] && !isCool(l));
+      if (ls.length < 3) return;
+      const cls = {};
+      // steady pace: 3+ consecutive laps within 0.6% of each other. Traffic does not matter: it can still be a race simulation
+      for (let i = 0; i + 2 < ls.length; i++) { const w = ls.slice(i, i + 3); if (w[2][0] - w[0][0] !== 2) continue; const mn = Math.min(...w.map(l => l[1])), mx = Math.max(...w.map(l => l[1])); if ((mx - mn) / mn <= .006) w.forEach(l => cls[l[0]] = 'cg'); }
+      if (ls.length >= 8) {
+        // trend of the stint (fuel burn + wear) by least squares, then look at what leaves the trend
+        const mx = ls.reduce((a, l) => a + l[0], 0) / ls.length, my = ls.reduce((a, l) => a + l[1], 0) / ls.length, den = ls.reduce((a, l) => a + (l[0] - mx) ** 2, 0) || 1;
+        const sl = ls.reduce((a, l) => a + (l[0] - mx) * (l[1] - my), 0) / den, fit = n => my + sl * (n - mx), r = l => l[1] / fit(l[0]) - 1;
+        // graining: first 10 laps of the set clearly above the trend for 3+ laps in a row
+        let run = [], gr = [];
+        ls.filter(l => l[0] - st.from < 10).forEach(l => { if (r(l) > .005) run.push(l[0]); else { if (run.length >= 3) gr.push(...run); run = []; } });
+        if (run.length >= 3) gr.push(...run);
+        gr.forEach(n => cls[n] = 'cgr');
+        if (gr.length) notes.push(['gr', T(`Graining probabile sulle ${CN[comp]} ai giri ${rng(gr)}: tempi sopra il passo, poi la gomma recupera.`, `Likely graining on the ${CN[comp]} on laps ${rng(gr)}: times above pace, then the tyre recovers.`)]);
+        // tyre drop: in the last 40% of the stint two laps in a row clearly above the trend
+        const late = ls.filter(l => l[0] >= st.from + Math.floor((st.to - st.from) * .6)); let dropAt = null;
+        for (let i = 0; i < late.length - 1; i++) if (r(late[i]) > .008 && r(late[i]) < .03 && r(late[i + 1]) > .008) { dropAt = late[i][0]; break; }
+        if (dropAt != null && st.to - st.from >= 9) { const dl = ls.filter(l => l[0] >= dropAt && r(l) < .03); dl.forEach(l => cls[l[0]] = 'cdr'); const worst = Math.max(...dl.map(r)) * 100;
+          notes.push(['dr', T(`Calo della ${CN[comp]} dal giro ${dropAt}: fino a +${worst.toFixed(1)}% sul trend.`, `${CN[comp]} drop from lap ${dropAt}: up to +${worst.toFixed(1)}% off the trend.`)]); }
+      }
+      const m = { cgr: T('Graining probabile', 'Likely graining'), cdr: T('Calo della gomma', 'Tyre drop'), cg: T('Passo costante', 'Steady pace') };
+      Object.keys(cls).forEach(n => { put(+n, { c: cls[n], n: m[cls[n]] }); if (cls[n] === 'cg') cg.add(+n); });
+    });
+    if (traffic.length) notes.push(['tf', T(`Traffico (meno di 0,8 s dall’auto davanti): ${traffic.length} giri, ${rng(traffic)}.`, `Traffic (under 0.8 s to the car ahead): ${traffic.length} laps, ${rng(traffic)}.`)]);
+    // longest run of steady laps, with its time range
+    const arr = [...cg].sort((a, b) => a - b); let best = null, s0 = null, p0 = null;
+    arr.concat([1e9]).forEach(n => { if (s0 === null) { s0 = p0 = n; return; } if (n === p0 + 1) { p0 = n; return; } if (!best || p0 - s0 > best[1] - best[0]) best = [s0, p0]; s0 = p0 = n; });
+    if (best) { const bl = d.laps.filter(l => l[0] >= best[0] && l[0] <= best[1] && l[1]).map(l => l[1]), avg = bl.reduce((a, b) => a + b, 0) / bl.length, comp = (d.laps.find(l => l[0] === best[0]) || [])[2];
+      notes.unshift(['ok', T(`Passo costante giri ${best[0]}–${best[1]} sulle ${CN[comp] || ''}: circa ${f3(avg)} (${bl.length} giri).`, `Steady pace laps ${best[0]}–${best[1]} on the ${CN[comp] || ''}: about ${f3(avg)} (${bl.length} laps).`)]); }
+    return { laps, notes };
+  }
+  const CN = { S: 'Soft', M: 'Medium', H: 'Hard' };
+
+  /* ---------- tyre pictogram, like the pit-wall tablet ---------- */
+  const TC = { S: ['#e10600', '#fff'], M: ['#ffd100', '#111'], H: ['#f2f2f2', '#111'], I: ['#2db84b', '#fff'], W: ['#1e6ad6', '#fff'] };
+  function tyreIcon(letter, used, size) {
+    const c = (TC[letter] || ['#888'])[0], z = size || 40;
+    return `<svg class="ti" width="${z}" height="${z}" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#0b0b0c"/><circle cx="22" cy="22" r="19.6" fill="none" stroke="#2c2c2f" stroke-width="2.4" stroke-dasharray="2.6 2.2"/><circle cx="22" cy="22" r="16" fill="#18181a"/><circle cx="22" cy="22" r="13.6" fill="none" stroke="${c}" stroke-width="4"${used ? ' stroke-dasharray="9 3.2"' : ''}/><circle cx="22" cy="22" r="9.6" fill="#101012"/><path d="M8.6 15.5A15 15 0 0 1 20 7.2" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.4" stroke-linecap="round"/><text x="22" y="27.6" text-anchor="middle" font-size="14.5" font-weight="800" fill="${c}" font-family="Segoe UI,Arial,sans-serif">${letter}</text></svg>`;
+  }
+  function stintCell(stints) {
+    return '<div class="stn">' + stints.map(s => {
+      const l = (s.compound || '?')[0];
+      return `<div class="st1" title="${esc(s.compound)}">${tyreIcon(l, !s.new, 38)}<b>${s.laps}</b><small>${s.new ? T('nuova', 'new') : T('usata', 'used') + (s.age ? ' +' + s.age : '')}</small><small class="cl">cool ${s.cool}</small></div>`;
+    }).join('') + '</div>';
+  }
+
+  /* ---------- season trend: gap of each team's ideal lap to the best team, round after round ---------- */
+  let trendHide = {}, trendHover = -1, TR = null;
+  function buildTrend() {
+    if (!SUP) return null;
+    const rounds = SUP.circuits.filter(c => c.year === 2026).sort((a, b) => a.date < b.date ? -1 : 1);
+    if (rounds.length < 2) return null;
+    const teams = {};
+    rounds.forEach((r, i) => { const m = Math.min(...r.teams.map(t => t.ideal));
+      r.teams.forEach(t => { const o = teams[t.team] = teams[t.team] || { team: t.team, color: t.color, g: rounds.map(() => null) }; o.g[i] = (t.ideal - m) / m * 100; }); });
+    const list = Object.values(teams);
+    list.forEach(o => {
+      const pts = o.g.map((v, i) => [i, v]).filter(p => p[1] != null), last = pts.slice(-6);
+      let slope = 0; if (last.length >= 3) { const mx = last.reduce((a, p) => a + p[0], 0) / last.length, my = last.reduce((a, p) => a + p[1], 0) / last.length; const den = last.reduce((a, p) => a + (p[0] - mx) ** 2, 0); slope = den ? last.reduce((a, p) => a + (p[0] - mx) * (p[1] - my), 0) / den : 0; }
+      o.slope = slope; o.now = pts.length ? pts[pts.length - 1][1] : null; o.avg = pts.reduce((a, p) => a + p[1], 0) / (pts.length || 1);
+      o.recent = last.reduce((a, p) => a + p[1], 0) / (last.length || 1);
+    });
+    list.sort((a, b) => a.recent - b.recent);
+    return { rounds, list };
+  }
+  const short = c => c.circuit.length > 9 ? c.circuit.slice(0, 3) : c.circuit;
+  function renderTrend() {
+    TR = buildTrend(); const box = $('trend');
+    if (!TR) { box.innerHTML = ''; return; }
+    $('trend-leg').innerHTML = TR.list.map(o => `<button class="lg${trendHide[o.team] ? ' off' : ''}" data-t="${esc(o.team)}" style="--c:${lighten(o.color)}"><i></i>${esc(o.team)}</button>`).join('');
+    paintTrend(); renderTrendTable();
+  }
+  function paintTrend() {
+    if (!TR) return; const cv = $('trend'), w = cv.clientWidth, h = 340; if (!w) return;
+    const g = prep(cv, w, h), L0 = 44, R0 = 12, T0 = 14, B0 = 30, pw = w - L0 - R0, ph = h - T0 - B0, n = TR.rounds.length;
+    const vis = TR.list.filter(o => !trendHide[o.team]), mx = Math.max(1, ...vis.flatMap(o => o.g.filter(v => v != null))) * 1.06;
+    const X = i => L0 + (n === 1 ? 0 : i / (n - 1)) * pw, Y = v => T0 + v / mx * ph;
+    g.font = '11px "Segoe UI",Arial,sans-serif'; g.fillStyle = '#8b8b90'; g.strokeStyle = 'rgba(255,255,255,.08)'; g.lineWidth = 1; g.textAlign = 'right';
+    const step = mx > 4 ? 1 : mx > 2 ? .5 : .25;
+    for (let v = 0; v <= mx; v += step) { g.beginPath(); g.moveTo(L0, Y(v)); g.lineTo(w - R0, Y(v)); g.stroke(); g.fillText(v.toFixed(step < 1 ? 1 : 0) + '%', L0 - 6, Y(v) + 4); }
+    g.textAlign = 'center'; TR.rounds.forEach((r, i) => { if (n < 14 || i % 2 === 0) g.fillText(short(r), X(i), h - 10); });
+    g.textAlign = 'left'; g.fillStyle = '#6f6f74'; g.fillText(T('più veloce ↑', 'faster ↑'), L0 + 4, T0 + 10);
+    const seen = {};
+    TR.list.forEach(o => { if (trendHide[o.team]) return; const col = lighten(o.color), dsh = seen[col] ? 1 : 0; seen[col] = 1;
+      g.beginPath(); g.strokeStyle = col; g.lineWidth = 2.2; g.lineJoin = 'round'; g.setLineDash(dsh ? [6, 4] : []); let pen = false;
+      o.g.forEach((v, i) => { if (v == null) { pen = false; return; } if (!pen) { g.moveTo(X(i), Y(v)); pen = true; } else g.lineTo(X(i), Y(v)); }); g.stroke(); g.setLineDash([]);
+      g.fillStyle = col; o.g.forEach((v, i) => { if (v != null) { g.beginPath(); g.arc(X(i), Y(v), 2.6, 0, 7); g.fill(); } }); });
+    if (trendHover >= 0) { g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 1; g.beginPath(); g.moveTo(X(trendHover), T0); g.lineTo(X(trendHover), T0 + ph); g.stroke(); }
+    cv._geo = { L0, pw, n };
+  }
+  function renderTrendTable() {
+    if (!TR) return;
+    const dirs = o => o.slope < -.03 ? ['up', T('si avvicina', 'closing in')] : o.slope > .03 ? ['down', T('perde terreno', 'losing ground')] : ['flat', T('stabile', 'steady')];
+    $('trend-t').innerHTML = `<thead><tr><th>#</th><th>Team</th><th>${T('Ultime gare', 'Recent')}</th><th>${T('Media stagione', 'Season avg')}</th><th>${T('Ultima pista', 'Last round')}</th><th>${T('Tendenza', 'Trend')}</th></tr></thead><tbody>`
+      + TR.list.map((o, i) => { const d = dirs(o);
+        return `<tr class="row" style="background:transparent"><td class="pos" style="color:#fff">${i + 1}</td><td><div class="drvc" style="--c:${lighten(o.color)};color:#fff"><i></i>${esc(o.team)}</div></td><td class="mono" style="color:#fff">${o.recent < .005 ? T('il migliore', 'the best') : '+' + o.recent.toFixed(2) + '%'}</td><td class="mono" style="color:#ddd">+${o.avg.toFixed(2)}%</td><td class="mono" style="color:#ddd">${o.now == null ? '—' : (o.now < .005 ? '0%' : '+' + o.now.toFixed(2) + '%')}</td><td><span class="tr ${d[0]}">${d[0] === 'up' ? '▲' : d[0] === 'down' ? '▼' : '■'} ${d[1]}</span></td></tr>`; }).join('') + '</tbody>';
+  }
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.lg'); if (!b) return; const t = b.dataset.t; trendHide[t] = !trendHide[t]; b.classList.toggle('off', !!trendHide[t]); paintTrend(); });
+  (function () {
+    const cv = $('trend');
+    cv.addEventListener('pointermove', e => {
+      if (!TR || !cv._geo) return; const r = cv.getBoundingClientRect(), gg = cv._geo, f = (e.clientX - r.left - gg.L0) / gg.pw, i = Math.max(0, Math.min(gg.n - 1, Math.round(f * (gg.n - 1))));
+      if (i !== trendHover) { trendHover = i; paintTrend(); }
+      const rd = TR.rounds[i], rows = TR.list.filter(o => !trendHide[o.team] && o.g[i] != null).sort((a, b) => a.g[i] - b.g[i]);
+      tip.innerHTML = `<div class="h"><span>${esc(rd.circuit)} ${rd.year}</span><span></span></div><table>` + rows.map(o => `<tr style="--c:${lighten(o.color)}"><td>${esc(o.team)}</td><td>${o.g[i] < .005 ? '0' : '+' + o.g[i].toFixed(2)}%</td></tr>`).join('') + '</table>';
+      tip.style.display = 'block'; const w = tip.offsetWidth, h = tip.offsetHeight; let x = e.clientX + 18, y = e.clientY + 14; if (x + w > innerWidth - 8) x = e.clientX - w - 18; if (y + h > innerHeight - 8) y = innerHeight - h - 8;
+      tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, y) + 'px';
+    });
+    cv.addEventListener('pointerleave', () => { trendHover = -1; tip.style.display = 'none'; paintTrend(); });
+  })();
+  addEventListener('resize', () => paintTrend());
+
+  /* ---------- super times: per circuit of the season, with a chart ---------- */
+  let supSel = 0;
+  function supLabel(c) { return `${c.circuit} ${c.year}`; }
+  function renderSuper() {
+    if (!SUP || !SUP.circuits || !SUP.circuits.length) return; renderTrend();
+    if (!supInit && W) { const k = SUP.circuits.findIndex(x => x.circuit === W.circuit && x.year === 2026); supSel = k >= 0 ? k : 0; supInit = true; }
+    const list = SUP.circuits, c = list[Math.min(supSel, list.length - 1)];
+    const pick = $('sup-pick');
+    pick.innerHTML = `<label for="sup-sel">${T('Pista', 'Circuit')}</label><select id="sup-sel">` + list.map((x, i) => `<option value="${i}"${i === supSel ? ' selected' : ''}>${esc(supLabel(x))}${W && x.circuit === W.circuit ? T(' · pista di questa settimana', ' · this week’s track') : ''}</option>`).join('') + '</select>';
+    $('sup-sel').addEventListener('change', e => { supSel = +e.target.value; renderSuper(); });
+    const best = i => Math.min(...c.teams.map(t => t.s[i].t)), b = [best(0), best(1), best(2)], bi = Math.min(...c.teams.map(t => t.ideal));
+    // chart: each team's gap to the best sector of the field, stacked S1 + S2 + S3
+    const gaps = c.teams.map(t => t.s.map((s, k) => s.t - b[k])), mx = Math.max(.05, ...gaps.map(g => g[0] + g[1] + g[2]));
+    $('sup-chart').innerHTML = `<div class="schead"><span><i class="k1"></i>S1</span><span><i class="k2"></i>S2</span><span><i class="k3"></i>S3</span><em>${T('Distacco dai migliori settori del campo, in secondi', 'Gap to the field’s best sectors, in seconds')}</em></div>` + c.teams.map((t, i) => {
+      const g = gaps[i], tot = g[0] + g[1] + g[2];
+      return `<div class="sc"><div class="scn"><i style="background:${lighten(t.color)}"></i>${esc(t.team)}</div><div class="sbar">${g.map((v, k) => `<b class="k${k + 1}" style="width:${(v / mx * 100).toFixed(2)}%"></b>`).join('')}</div><div class="scv">${tot < .0005 ? T('il migliore', 'the best') : '+' + tot.toFixed(3)}</div></div>`;
+    }).join('');
+    $('super-t').innerHTML = `<thead><tr><th>#</th><th>Team</th><th>S1</th><th>S2</th><th>S3</th><th>${T('Giro ideale', 'Ideal lap')}</th><th>${T('Miglior giro vero', 'Best real lap')}</th><th>${T('Persi', 'Lost')}</th></tr></thead><tbody>`
+      + c.teams.map((t, i) => `<tr class="row" style="background:transparent"><td class="pos" style="color:#fff">${i + 1}</td><td><div class="drvc" style="--c:${lighten(t.color)};color:#fff"><i></i>${esc(t.team)}</div></td>`
+        + t.s.map((s, k) => `<td class="sec" style="color:#ddd"><b${s.t === b[k] ? ' style="color:#e10600"' : ''}>${s.t.toFixed(3)}</b><small>${s.d}</small></td>`).join('')
+        + `<td class="mono ideal" style="color:${t.ideal === bi ? '#e10600' : '#fff'}">${f3(t.ideal)}</td><td class="mono" style="color:#ddd">${f3(t.lap.t)}<br><small style="color:#888">${t.lap.d}</small></td><td class="mono" style="color:#ddd">${(t.lap.t - t.ideal).toFixed(3)}</td></tr>`).join('') + '</tbody>';
+    const sl = (c.sessions || []).map(n => (SN[n] || [n, n])[L() === 'it' ? 0 : 1]).join(', '); $('super-src').textContent = T(`${c.circuit} ${c.year}${sl ? ' · sessioni: ' + sl : ''}. In rosso il miglior settore.`, `${c.circuit} ${c.year}${sl ? ' · sessions: ' + sl : ''}. Red is the best sector.`);
+  }
+
+  /* ---------- all the times: practice, qualifying, sprint, race of every GP 2024 -> today ---------- */
+  let TMI = null, TMS = {}, tmSel = null;
+  const hms = v => { const h = Math.floor(v / 3600), m = Math.floor(v % 3600 / 60), sec = (v % 60).toFixed(3).padStart(6, '0'); return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + sec; };
+  const SORT = { 'Practice 1': 1, 'Practice 2': 2, 'Practice 3': 3, 'Sprint Qualifying': 4, 'Sprint Shootout': 4, 'Sprint': 5, 'Qualifying': 6, 'Race': 7 };
+  const tmGp = () => { const y = TMI.years[tmSel.year] || []; return y.find(g => String(g.meeting) === String(tmSel.gp)) || y[y.length - 1]; };
+  function renderTimesUI() {
+    if (!TMI) return;
+    const years = Object.keys(TMI.years).filter(y => TMI.years[y].length).sort().reverse();
+    if (!years.length) return;
+    if (!tmSel) { const wy = TMI.years['2026'] || [], wg = (W && wy.find(g => g.circuit === W.circuit)) || wy[wy.length - 1] || TMI.years[years[0]].slice(-1)[0], yr = String(wg ? new Date(wg.date).getFullYear() : years[0]); tmSel = { year: years.includes(yr) ? yr : years[0], gp: wg && wg.meeting, sess: null }; }
+    $('tm-year').innerHTML = years.map(y => `<option value="${y}"${y === tmSel.year ? ' selected' : ''}>${y}</option>`).join('');
+    const gps = TMI.years[tmSel.year] || [], g = gps.find(x => String(x.meeting) === String(tmSel.gp)) || gps[gps.length - 1]; if (!g) return; tmSel.gp = g.meeting;
+    $('tm-gp').innerHTML = gps.map(x => `<option value="${x.meeting}"${String(x.meeting) === String(tmSel.gp) ? ' selected' : ''}>${esc(x.name)}</option>`).join('');
+    const ss = [...g.sessions].sort((a, b) => (SORT[a.name] || 9) - (SORT[b.name] || 9));
+    if (!ss.some(x => String(x.key) === String(tmSel.sess))) tmSel.sess = (ss[ss.length - 1] || {}).key;
+    $('tm-sess').innerHTML = ss.map(x => `<option value="${x.key}"${String(x.key) === String(tmSel.sess) ? ' selected' : ''}>${esc(T((SN[x.name] || [x.name, x.name])[0], (SN[x.name] || [x.name, x.name])[1]))}</option>`).join('');
+    renderTimes();
+  }
+  async function renderTimes() {
+    if (!tmSel || !tmSel.sess) return; const key = tmSel.sess;
+    let d; try { d = TMS[key] || (TMS[key] = await get(`../data/times/${key}.json`)); } catch (e) { $('tm-t').innerHTML = `<tr><td style="padding:30px;text-align:center">${T('Dati non disponibili', 'Data unavailable')}</td></tr>`; return; }
+    if (String(tmSel.sess) !== String(key)) return;
+    const kind = d.s.name, quali = /Qualifying|Shootout/.test(kind), race = kind === 'Race' || kind === 'Sprint';
+    const fmtGap = g => g == null ? '' : typeof g === 'number' ? '+' + g.toFixed(3) : String(g);
+    const head = race ? [T('Tempo / distacco', 'Time / gap'), T('Giri', 'Laps'), T('Giro migliore', 'Best lap'), T('Soste', 'Stops')] : quali ? ['Q1', 'Q2', 'Q3', T('Giri', 'Laps')] : [T('Miglior giro', 'Best lap'), T('Distacco', 'Gap'), T('Giri', 'Laps')];
+    const bestAll = d.best_all, rows = d.drivers, lead = rows.find(r => r.best) || {};
+    $('tm-t').innerHTML = `<thead><tr><th>#</th><th>${T('Pilota', 'Driver')}</th><th>Team</th>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>` + rows.map((r, i) => {
+      let cells;
+      if (race) cells = `<td class="mono">${r.dsq ? 'DSQ' : r.dns ? 'DNS' : r.dnf ? 'DNF' : (r.pos === 1 && typeof r.dur === 'number' ? hms(r.dur) : fmtGap(r.gap))}</td><td>${r.nlaps}</td><td class="mono ${r.best === bestAll ? 'best' : ''}">${r.best ? f3(r.best) : '—'}</td><td>${r.stops}</td>`;
+      else if (quali) { const q = Array.isArray(r.dur) ? r.dur : []; cells = [0, 1, 2].map(k => `<td class="mono ${q[k] && q[k] === bestAll ? 'best' : ''}">${q[k] ? f3(q[k]) : '—'}</td>`).join('') + `<td>${r.nlaps}</td>`; }
+      else cells = `<td class="mono ${r.best === bestAll ? 'best' : ''}">${r.best ? f3(r.best) : '—'}</td><td class="mono gapc2">${r.best && lead.best && r !== lead ? '+' + (r.best - lead.best).toFixed(3) : ''}</td><td>${r.nlaps}</td>`;
+      return `<tr class="row" data-i="${i}"><td class="pos">${r.pos || '–'}</td><td><div class="drvc" style="--c:${lighten(r.color)};color:#fff"><i></i><div>${esc(r.code)}<small>${esc(r.name)}</small></div></div></td><td style="color:#bbb">${esc(r.team)}</td>${cells}</tr>`;
+    }).join('') + '</tbody>';
+    $('tm-src').textContent = T(`${d.s.location} ${d.s.year} · ${SN[kind] ? SN[kind][0] : kind} · ${d.s.date}. Clicca un pilota per vedere tutti i giri.`, `${d.s.location} ${d.s.year} · ${SN[kind] ? SN[kind][1] : kind} · ${d.s.date}. Click a driver to see all laps.`);
+    $('tm-t').dataset.key = key;
+  }
+  $('tm-t').addEventListener('click', e => {
+    const tr = e.target.closest('tr.row'); if (!tr) return; const d = TMS[$('tm-t').dataset.key]; if (!d) return;
+    const nx = tr.nextElementSibling; if (nx && nx.classList.contains('xr')) { nx.remove(); tr.classList.remove('open'); return; }
+    const r = d.drivers[+tr.dataset.i], cols = tr.children.length;
+    const cells = r.laps.map(l => { const [n, t, pit, comp] = l, sb = t && t === d.best_all, pb = t && t === r.best;
+      return `<div class="lgc ${sb ? 'sb' : pb ? 'pb' : pit ? 'pit' : ''}"><b>${n}</b>${t ? f3(t) : '—'}${comp && comp !== '?' ? tyreIcon(comp, false, 16) : ''}<span class="tg">${sb ? T('RECORD', 'FASTEST') : pb ? 'BEST' : pit === 'o' ? 'OUT' : pit === 'i' ? 'IN' : ''}</span></div>`; }).join('');
+    const x = document.createElement('tr'); x.className = 'xr'; x.innerHTML = `<td class="exp" colspan="${cols}"><div class="lapgrid">${cells}</div></td>`; tr.after(x); tr.classList.add('open');
+  });
+  $('tm-year').addEventListener('change', e => { tmSel.year = e.target.value; tmSel.gp = null; tmSel.sess = null; renderTimesUI(); });
+  $('tm-gp').addEventListener('change', e => { tmSel.gp = e.target.value; tmSel.sess = null; renderTimesUI(); });
+  $('tm-sess').addEventListener('change', e => { tmSel.sess = e.target.value; renderTimes(); });
+
+  /* ---------- scroll animations ---------- */
+  let io;
+  function observe() {
+    if (!('IntersectionObserver' in window)) { document.querySelectorAll('.sa, .trackbox').forEach(e => e.classList.add('in')); return; }
+    io = io || new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); return; }
+      e.target.classList.remove('in'); e.target.classList.toggle('above', e.boundingClientRect.top < 0);
+    }), { threshold: .12 });
+    document.querySelectorAll('.title, .sub, .col, .trackbox, .pred, .pr, .cardw, .wxc, .tyre, .yr, .panel, .tw, .range, .day').forEach(el => {
+      if (el._o) return; el._o = 1; el.classList.add('sa'); if (el.matches('.title, .eyebrow')) el.classList.add('sa-title');
+      el.style.setProperty('--sa-d', Math.min([...el.parentElement.children].indexOf(el), 4) * .07 + 's'); io.observe(el);
+    });
+  }
+
+  /* ---------- boot ---------- */
+  renderQuick(); renderPin(); observe();
+  const ld = (f, set) => get(f).then(d => { set(d); renderAll(); }).catch(() => {});
+  ld('../data/news.json', d => NEWS = d); ld('../data/weekend.json', d => W = d); ld('../data/circuit.json', d => GP = d); ld('../data/form.json', d => FORM = d); ld('../data/forecast.json', d => FC = d);
+  ld('../data/weather.json', d => WX = d); ld('../data/schedule.json', d => SCH = d); ld('../data/supertimes.json', d => { SUP = d; });
+  get('../data/times/index.json').then(d => { TMI = d; renderTimesUI(); }).catch(() => {});
+  Promise.all([get('../data/tel/catalog.json'), get('../data/weekend.json'), get('../data/pace.json').catch(() => null)]).then(([cat, wk, p]) => {
+    CAT = cat; W = W || wk; PACE = p; tCirc = CAT.circuits.some(c => c.circuit === wk.circuit) ? wk.circuit : CAT.circuits[0].circuit;
+    SERIES = defaultSeries(tCirc); tAuto = true; return rebuildTel();
+  }).then(() => {
+    renderAll();
+    new ResizeObserver(() => { const w = document.querySelector('.cv').clientWidth; if (w && w !== cw) { cw = w; paintBase(); update(); } }).observe(document.querySelector('.cv'));
+  }).catch(() => {});
+  let saved; try { saved = localStorage.getItem('lang'); } catch (e) {}
+  if (saved === 'en') setLang('en');
+})();
+</script>
+</body>
+</html>

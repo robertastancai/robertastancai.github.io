@@ -1,0 +1,12 @@
+# Il repository e' pubblico: si pubblica SOLO quello elencato qui sotto, tutto il resto resta sul PC.
+*
+!*/
+!.gitignore
+!.gitattributes
+!.github/workflows/*.yml
+!portfolio.html
+!sito/**
+!tools/*.py
+!tools/*.sh
+!tools/weekends.json
+!tools/.state.json

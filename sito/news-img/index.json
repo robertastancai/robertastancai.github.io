@@ -1,0 +1,612 @@
+{
+ "generic0": [
+  {
+   "file": "aa4f36eea6.jpg",
+   "title": "File:2026 Chinese GP - Aston Martin - Fernando Alonso - FP1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Aston_Martin_-_Fernando_Alonso_-_FP1.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "0b3ddcebbe.jpg",
+   "title": "File:2026 Bahrain GP - Mercedes - Kimi Antonelli - Race.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Bahrain_GP_-_Mercedes_-_Kimi_Antonelli_-_Race.jpg",
+   "author": "Liauzh",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+   "file": "998d023597.jpg",
+   "title": "File:F1セーフティカー 鈴鹿2026.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:F1%E3%82%BB%E3%83%BC%E3%83%95%E3%83%86%E3%82%A3%E3%82%AB%E3%83%BC_%E9%88%B4%E9%B9%BF2026.jpg",
+   "author": "Ysys3455",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+   "file": "38a486be6e.jpg",
+   "title": "File:Lando Norris Mclaren F1 Car (55383927549).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lando_Norris_Mclaren_F1_Car_(55383927549).jpg",
+   "author": "Jason Puddephatt",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ ],
+ "team:Aston Martin": [
+  {
+   "file": "18748dbc14.jpg",
+   "title": "File:2026 Chinese GP - Aston Martin - AMR26.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Aston_Martin_-_AMR26.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "b5afd38730.jpg",
+   "title": "File:2026 Chinese GP - Aston Martin - Fernando Alonso - Qualifying.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Aston_Martin_-_Fernando_Alonso_-_Qualifying.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "42dc95fa50.jpg",
+   "title": "File:2026 Chinese GP - Aston Martin - Lance Stroll - FP1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Aston_Martin_-_Lance_Stroll_-_FP1.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "aa4f36eea6.jpg",
+   "title": "File:2026 Chinese GP - Aston Martin - Fernando Alonso - FP1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Aston_Martin_-_Fernando_Alonso_-_FP1.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  }
+ ],
+ "team:McLaren": [
+  {
+   "file": "9d4d635c9b.jpg",
+   "title": "File:2026 Chinese GP - McLaren - Oscar Piastri - FP1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_McLaren_-_Oscar_Piastri_-_FP1.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "f64ca9fd3b.jpg",
+   "title": "File:2026 Chinese GP - McLaren - Lando Norris - FP1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_McLaren_-_Lando_Norris_-_FP1.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "5655eec261.jpg",
+   "title": "File:2026 Bahrain GP - McLaren - Oscar Piastri - Race.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Bahrain_GP_-_McLaren_-_Oscar_Piastri_-_Race.jpg",
+   "author": "Liauzh",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+   "file": "6d63ddf243.jpg",
+   "title": "File:2026 Chinese GP - McLaren - Lando Norris - Qualifying.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_McLaren_-_Lando_Norris_-_Qualifying.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  }
+ ],
+ "topic:engine": [
+  {
+   "file": "3a81596d4e.jpg",
+   "title": "File:Ford Cosworth DFV Engine at Formula 1 Exhibition, London.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ford_Cosworth_DFV_Engine_at_Formula_1_Exhibition,_London.jpg",
+   "author": "Hullian111",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+   "file": "d457f07db0.jpg",
+   "title": "File:Ford-Cosworth JD VJ V10 F1 Engine.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ford-Cosworth_JD_VJ_V10_F1_Engine.jpg",
+   "author": "Cool Classic Club",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "2bbe0cfef5.jpg",
+   "title": "File:Ferrari Tipo 065-6 Engine and Mercedes AMG F1 W10 EQ Power+ MGU-K at Formula 1 Exhibition, London.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ferrari_Tipo_065-6_Engine_and_Mercedes_AMG_F1_W10_EQ_Power%2B_MGU-K_at_Formula_1_Exhibition,_London.jpg",
+   "author": "Hullian111",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+   "file": "7fe6e77c8f.jpg",
+   "title": "File:Beaulieu Motor Museum, Ford- Cosworth EBA Engine - geograph.org.uk - 8064817.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Beaulieu_Motor_Museum,_Ford-_Cosworth_EBA_Engine_-_geograph.org.uk_-_8064817.jpg",
+   "author": "Michael Garlick",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+   "file": "f81ca712b8.jpg",
+   "title": "File:Ferrari 033D engine Museo Ferrari.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ferrari_033D_engine_Museo_Ferrari.jpg",
+   "author": "storem",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+   "file": "71efd66f82.jpg",
+   "title": "File:Ferrari 043 engine side Museo Ferrari.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ferrari_043_engine_side_Museo_Ferrari.jpg",
+   "author": "storem",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+   "file": "02a3de33df.jpg",
+   "title": "File:1989-1993 Ford Cosworth HB Formula One engine (2015-01-01) 01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:1989-1993_Ford_Cosworth_HB_Formula_One_engine_(2015-01-01)_01.jpg",
+   "author": "OSX",
+   "license": "Public domain",
+   "license_url": ""
+  },
+  {
+   "file": "1509c0f3f4.jpg",
+   "title": "File:1989-1993 Ford Cosworth HB Formula One engine (2015-01-01) 02.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:1989-1993_Ford_Cosworth_HB_Formula_One_engine_(2015-01-01)_02.jpg",
+   "author": "OSX",
+   "license": "Public domain",
+   "license_url": ""
+  }
+ ],
+ "topic:tyre": [
+  {
+   "file": "650e5df68d.jpg",
+   "title": "File:Pirelli Tyre Sets at Formula 1 Exhibition, London 03.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pirelli_Tyre_Sets_at_Formula_1_Exhibition,_London_03.jpg",
+   "author": "Hullian111",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+   "file": "51fd2cdaad.jpg",
+   "title": "File:Pirelli Tyre Sets at Formula 1 Exhibition, London 02.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pirelli_Tyre_Sets_at_Formula_1_Exhibition,_London_02.jpg",
+   "author": "Hullian111",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+   "file": "55b836ef78.jpg",
+   "title": "File:Pirelli Tyre Sets at Formula 1 Exhibition, London 01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pirelli_Tyre_Sets_at_Formula_1_Exhibition,_London_01.jpg",
+   "author": "Hullian111",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+   "file": "441cc94660.jpg",
+   "title": "File:Pirelli Tyre Sets at Formula 1 Exhibition, London 04.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pirelli_Tyre_Sets_at_Formula_1_Exhibition,_London_04.jpg",
+   "author": "Hullian111",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+   "file": "44ed5e9211.jpg",
+   "title": "File:Pirelli Tire Range (52849596009).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pirelli_Tire_Range_(52849596009).jpg",
+   "author": "Steve",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+   "file": "6352859db8.jpg",
+   "title": "File:Ferrari 150° Italia Pirelli tyre 2017 Museo Fernando Alonso.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ferrari_150%C2%B0_Italia_Pirelli_tyre_2017_Museo_Fernando_Alonso.jpg",
+   "author": "Morio",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+   "file": "8042329286.jpg",
+   "title": "File:Pirelli tyres (43423604981).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pirelli_tyres_(43423604981).jpg",
+   "author": "Phil Guest from Bournemouth, UK",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+   "file": "9c0e2c7a8e.jpg",
+   "title": "File:Autosport International Show - 2014 F1 Pirelli Tyres.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Autosport_International_Show_-_2014_F1_Pirelli_Tyres.jpg",
+   "author": "Mathew Bedworth",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0"
+  }
+ ],
+ "team:Cadillac": [
+  {
+   "file": "aa3a95275d.jpg",
+   "title": "File:Cadillac at the 2026 Australian Grand Prix (028A7893).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Cadillac_at_the_2026_Australian_Grand_Prix_(028A7893).jpg",
+   "author": "Yu Chu Chin",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+   "file": "ae1b7ca579.jpg",
+   "title": "File:Cadillac at the 2026 Australian Grand Prix (028A7894).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Cadillac_at_the_2026_Australian_Grand_Prix_(028A7894).jpg",
+   "author": "Yu Chu Chin",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+   "file": "b0008639e9.jpg",
+   "title": "File:Cadillac at the 2026 Australian Grand Prix (028A7895).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Cadillac_at_the_2026_Australian_Grand_Prix_(028A7895).jpg",
+   "author": "Yu Chu Chin",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+   "file": "d07e542571.jpg",
+   "title": "File:2026 Chinese GP - Cadillac - MAC-26.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Cadillac_-_MAC-26.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  }
+ ],
+ "driver:PIA": [
+  {
+   "file": "6099264486.jpg",
+   "title": "File:2026 Chinese GP - McLaren - Oscar Piastri - Qualifying.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_McLaren_-_Oscar_Piastri_-_Qualifying.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "9d4d635c9b.jpg",
+   "title": "File:2026 Chinese GP - McLaren - Oscar Piastri - FP1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_McLaren_-_Oscar_Piastri_-_FP1.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "5655eec261.jpg",
+   "title": "File:2026 Bahrain GP - McLaren - Oscar Piastri - Race.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Bahrain_GP_-_McLaren_-_Oscar_Piastri_-_Race.jpg",
+   "author": "Liauzh",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+   "file": "f753cd64ab.jpg",
+   "title": "File:2026 Bahrain GP - McLaren - Oscar Piastri - FP1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Bahrain_GP_-_McLaren_-_Oscar_Piastri_-_FP1.jpg",
+   "author": "Liauzh",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ ],
+ "driver:ALO": [
+  {
+   "file": "b5afd38730.jpg",
+   "title": "File:2026 Chinese GP - Aston Martin - Fernando Alonso - Qualifying.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Aston_Martin_-_Fernando_Alonso_-_Qualifying.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "aa4f36eea6.jpg",
+   "title": "File:2026 Chinese GP - Aston Martin - Fernando Alonso - FP1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Aston_Martin_-_Fernando_Alonso_-_FP1.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "4ad2cc6731.jpg",
+   "title": "File:2026 Bahrain GP - Aston Martin - Fernando Alonso - FP2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Bahrain_GP_-_Aston_Martin_-_Fernando_Alonso_-_FP2.jpg",
+   "author": "Liauzh",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+   "file": "46843f8e52.jpg",
+   "title": "File:F1 2026, Aston Martin F1 Team, Aston Martin AMR26, Fernando Alonso, Spa Francorchamps (55425688703).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:F1_2026,_Aston_Martin_F1_Team,_Aston_Martin_AMR26,_Fernando_Alonso,_Spa_Francorchamps_(55425688703).jpg",
+   "author": "Der Alf",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  }
+ ],
+ "driver:NOR": [
+  {
+   "file": "6d63ddf243.jpg",
+   "title": "File:2026 Chinese GP - McLaren - Lando Norris - Qualifying.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_McLaren_-_Lando_Norris_-_Qualifying.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "f64ca9fd3b.jpg",
+   "title": "File:2026 Chinese GP - McLaren - Lando Norris - FP1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_McLaren_-_Lando_Norris_-_FP1.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "dde31b6bbe.jpg",
+   "title": "File:2026 Singapore GP - McLaren - Lando Norris - Sprint Race.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Singapore_GP_-_McLaren_-_Lando_Norris_-_Sprint_Race.jpg",
+   "author": "Liauzh",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+   "file": "2365350a37.jpg",
+   "title": "File:Norris Italian Grand Prix 2026.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Norris_Italian_Grand_Prix_2026.jpg",
+   "author": "Gzzz",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ ],
+ "driver:ANT": [
+  {
+   "file": "519c0b06fb.jpg",
+   "title": "File:2026 Chinese GP - Mercedes - Kimi Antonelli - Qualifying.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Mercedes_-_Kimi_Antonelli_-_Qualifying.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "0b3ddcebbe.jpg",
+   "title": "File:2026 Bahrain GP - Mercedes - Kimi Antonelli - Race.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Bahrain_GP_-_Mercedes_-_Kimi_Antonelli_-_Race.jpg",
+   "author": "Liauzh",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+   "file": "0b524cc33d.jpg",
+   "title": "File:2026 Chinese GP - Mercedes - Kimi Antonelli - Post Race Celebration.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Mercedes_-_Kimi_Antonelli_-_Post_Race_Celebration.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "c636a946ac.jpg",
+   "title": "File:Antonelli Italian Grand Prix 2026.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Antonelli_Italian_Grand_Prix_2026.jpg",
+   "author": "Gzzz",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ ],
+ "circuit:Las Vegas": [
+  {
+   "file": "9d9d3eea92.jpg",
+   "title": "File:Las Vegas Grand Prix (54942281143).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Las_Vegas_Grand_Prix_(54942281143).jpg",
+   "author": "DHSgov",
+   "license": "Public domain",
+   "license_url": ""
+  },
+  {
+   "file": "91f7327b7b.jpg",
+   "title": "File:Las Vegas Grand Prix (54942339969).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Las_Vegas_Grand_Prix_(54942339969).jpg",
+   "author": "DHSgov",
+   "license": "Public domain",
+   "license_url": ""
+  },
+  {
+   "file": "27d6d642c2.jpg",
+   "title": "File:Las Vegas Grand Prix (54942338669).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Las_Vegas_Grand_Prix_(54942338669).jpg",
+   "author": "DHSgov",
+   "license": "Public domain",
+   "license_url": ""
+  },
+  {
+   "file": "d371463590.jpg",
+   "title": "File:Las Vegas Grand Prix (54942281918).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Las_Vegas_Grand_Prix_(54942281918).jpg",
+   "author": "DHSgov",
+   "license": "Public domain",
+   "license_url": ""
+  }
+ ],
+ "team:Mercedes": [
+  {
+   "file": "df8b444c34.jpg",
+   "title": "File:2026 Chinese GP - Mercedes - W17.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Mercedes_-_W17.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "62cc1a5e65.jpg",
+   "title": "File:2026 Chinese GP - Mercedes - George Russell - Qualifying.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Mercedes_-_George_Russell_-_Qualifying.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "519c0b06fb.jpg",
+   "title": "File:2026 Chinese GP - Mercedes - Kimi Antonelli - Qualifying.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Mercedes_-_Kimi_Antonelli_-_Qualifying.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "0b3ddcebbe.jpg",
+   "title": "File:2026 Bahrain GP - Mercedes - Kimi Antonelli - Race.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Bahrain_GP_-_Mercedes_-_Kimi_Antonelli_-_Race.jpg",
+   "author": "Liauzh",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ ],
+ "team:Red Bull": [
+  {
+   "file": "9076c89524.jpg",
+   "title": "File:Red Bull Pit Lane at the 2026 Australian Grand Prix (028A8450).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Red_Bull_Pit_Lane_at_the_2026_Australian_Grand_Prix_(028A8450).jpg",
+   "author": "Yu Chu Chin",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+   "file": "cc44cffb5b.jpg",
+   "title": "File:2026 Chinese GP - Red Bull - Max Verstappen - Qualifying.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Red_Bull_-_Max_Verstappen_-_Qualifying.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "56d09722d1.jpg",
+   "title": "File:2026 Chinese GP - Red Bull - Isack Hadjar - FP1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Red_Bull_-_Isack_Hadjar_-_FP1.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "9b556475c4.jpg",
+   "title": "File:2026 Chinese GP - Red Bull - Max Verstappen - FP1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Red_Bull_-_Max_Verstappen_-_FP1.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  }
+ ],
+ "team:Ferrari": [
+  {
+   "file": "2d0c685502.jpg",
+   "title": "File:Charles Leclerc in a Ferrari Purosangue at the 2026 Australian Grand Prix (028A7896).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Charles_Leclerc_in_a_Ferrari_Purosangue_at_the_2026_Australian_Grand_Prix_(028A7896).jpg",
+   "author": "Yu Chu Chin",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+   "file": "a5a5522d9c.jpg",
+   "title": "File:2026 Chinese GP - Ferrari - Charles Leclerc - Qualifying.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Ferrari_-_Charles_Leclerc_-_Qualifying.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "c7a8684a10.jpg",
+   "title": "File:2026 Chinese GP - Ferrari - Lewis Hamilton - Qualifying.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Ferrari_-_Lewis_Hamilton_-_Qualifying.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "8a51530f9e.jpg",
+   "title": "File:2026 Chinese GP - Ferrari - Charles Leclerc - FP1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Ferrari_-_Charles_Leclerc_-_FP1.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  }
+ ],
+ "team:Audi": [
+  {
+   "file": "3b4523a0ae.jpg",
+   "title": "File:Audi Q7 at the 2026 Australian Grand Prix (028A8421).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Audi_Q7_at_the_2026_Australian_Grand_Prix_(028A8421).jpg",
+   "author": "Yu Chu Chin",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+   "file": "de4da4d440.jpg",
+   "title": "File:2026 Chinese GP - Audi - R26.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Audi_-_R26.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "0b960b4a1c.jpg",
+   "title": "File:2026 Chinese GP - Audi - Nico Hulkenberg - Qualifying.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Audi_-_Nico_Hulkenberg_-_Qualifying.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "9c633e6972.jpg",
+   "title": "File:2026 Chinese GP - Audi - Gabriel Bortoleto - Qualifying.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Audi_-_Gabriel_Bortoleto_-_Qualifying.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  }
+ ],
+ "team:Williams": [
+  {
+   "file": "dba6323c6e.jpg",
+   "title": "File:2026 Chinese GP - Williams - Alex Albon - Qualifying.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Williams_-_Alex_Albon_-_Qualifying.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "d992e725bf.jpg",
+   "title": "File:2026 Chinese GP - Williams - Carlos Sainz - FP1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Williams_-_Carlos_Sainz_-_FP1.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "096ffd8105.jpg",
+   "title": "File:F1 2026, Williams F1 Team, Willams FW48, Alexander Albon, Spa Francorchamps (55425959465).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:F1_2026,_Williams_F1_Team,_Willams_FW48,_Alexander_Albon,_Spa_Francorchamps_(55425959465).jpg",
+   "author": "Der Alf",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "0d5c6dc003.jpg",
+   "title": "File:Williams F1 Car (55384147295).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Williams_F1_Car_(55384147295).jpg",
+   "author": "Jason Puddephatt",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ ],
+ "circuit:Lusail": [],
+ "circuit:Yas Marina": []
+}

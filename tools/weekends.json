@@ -1,0 +1,27 @@
+{
+  "Las Vegas": {
+    "it": "Las Vegas", "en": "Las Vegas", "circuit_full": "Las Vegas Strip Circuit", "laps": 50, "length_km": 6.201,
+    "lat": 36.1147, "lon": -115.1728, "tz": "America/Los_Angeles", "tyres": {"H": "C3", "M": "C4", "S": "C5"},
+    "blurb_it": "Rettilinei lunghissimi, poche curve e asfalto freddo.", "blurb_en": "Very long straights, few corners and cold asphalt.",
+    "extra": [
+      {"d": "2026-11-19", "s": "15:00", "e": "16:00", "series": "FIA", "it": "Presentazione delle monoposto", "en": "F1 car presentation"},
+      {"d": "2026-11-19", "s": "18:00", "e": "18:40", "series": "F1 Academy", "it": "Prove libere", "en": "Practice"},
+      {"d": "2026-11-19", "s": "18:30", "e": "19:30", "series": "F1", "it": "Conferenza stampa dei team", "en": "Teams' press conference"},
+      {"d": "2026-11-19", "s": "21:30", "e": "22:00", "series": "F1 Academy", "it": "Qualifiche", "en": "Qualifying"},
+      {"d": "2026-11-20", "s": "18:15", "e": "18:50", "series": "F1 Academy", "it": "Gara inversa (13 giri)", "en": "Reverse race (13 laps)"},
+      {"d": "2026-11-20", "s": "21:00", "e": "22:00", "series": "F1", "it": "Conferenza stampa", "en": "Press conference"},
+      {"d": "2026-11-21", "s": "16:20", "e": "16:55", "series": "F1 Academy", "it": "Gara principale (13 giri)", "en": "Feature race (13 laps)"},
+      {"d": "2026-11-21", "s": "18:00", "e": "18:30", "series": "F1", "it": "Parata dei piloti", "en": "Drivers' parade"}
+    ]
+  },
+  "Lusail": {
+    "it": "Qatar", "en": "Qatar", "circuit_full": "Lusail International Circuit", "laps": 57, "length_km": 5.419,
+    "lat": 25.49, "lon": 51.454, "tz": "Asia/Qatar", "tyres": {"H": "C1", "M": "C2", "S": "C3"},
+    "blurb_it": "Curve veloci a ripetizione e gomme sotto stress.", "blurb_en": "Fast corner after fast corner, with the tyres under stress.", "extra": []
+  },
+  "Yas Marina Circuit": {
+    "it": "Abu Dhabi", "en": "Abu Dhabi", "circuit_full": "Yas Marina Circuit", "laps": 58, "length_km": 5.281,
+    "lat": 24.4672, "lon": 54.6031, "tz": "Asia/Dubai", "tyres": {"H": "C3", "M": "C4", "S": "C5"},
+    "blurb_it": "Gara al tramonto, curve lente e rettilinei lunghi.", "blurb_en": "A race into the night, slow corners and long straights.", "extra": []
+  }
+}

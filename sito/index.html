@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Robert Astancai · Portfolio</title>
+<meta name="description" content="Robert Astancai, studente di Informatica alla Sapienza di Roma. Portfolio con i miei progetti di web design e le mie passioni: Formula 1, ferrovie e design. Qui trovi anche il Portale analisi gara F1.">
+<meta name="author" content="Robert Astancai">
+<meta name="robots" content="index, follow">
+<meta name="google-site-verification" content="uWUIkl3Py_8VJieWhBDxLhcgcNmbsgwdoWK1y8q3SXo">
+<link rel="canonical" href="https://robertastancai.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Robert Astancai · Portfolio">
+<meta property="og:description" content="Robert Astancai, studente di Informatica alla Sapienza di Roma. Portfolio con i miei progetti di web design e le mie passioni: Formula 1, ferrovie e design.">
+<meta property="og:url" content="https://robertastancai.github.io/">
+<meta property="og:image" content="https://robertastancai.github.io/foto.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Robert Astancai", "alternateName": ["Astancai Robert", "Portfolio Robert Astancai"], "url": "https://robertastancai.github.io/"}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Robert Astancai",
+  "alternateName": "Astancai Robert",
+  "url": "https://robertastancai.github.io/",
+  "image": "https://robertastancai.github.io/foto.jpg",
+  "email": "mailto:astancaiionrobert@gmail.com",
+  "sameAs": ["https://www.instagram.com/_astancai.robert_/", "https://github.com/aryax7ari"],
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Sapienza Università di Roma" },
+  "knowsAbout": ["Informatica", "Web design", "Formula 1", "Ferrovie"]
+}
+</script>
+<style>
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; font: 14px system-ui, sans-serif; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+.proj-link { display: inline-flex; align-self: flex-start; gap: 8px; margin-top: 16px; font-weight: 600; text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 2px; transition: gap .25s; }
+.proj-link:hover { gap: 14px; }
+.thumb-link { display: block; text-decoration: none; color: inherit; }
+.proj-h { color: inherit; text-decoration: none; }
+.proj-h:hover { text-decoration: underline; text-underline-offset: 4px; }
+#p-f1 { cursor: pointer; }
+</style>
+</head>
+<body>
+<style>
+/* Layout: floating pill nav over a pastel gradient hero; a station departures board is the one bold object; sections stack on a cool neutral ground. */
+:root {
+  --bg: #eef3f6;
+  --surface: #ffffff;
+  --ink: #18203a;
+  --muted: #59627e;
+  --line: rgba(24, 32, 58, .12);
+  --blush: #f3e2e3;
+  --mint: #7ff0dd;
+  --glass: rgba(30, 38, 62, .80);
+  --glass-ink: #ffffff;
+  --pill: #ffffff;
+  --pill-ink: #18203a;
+  --board: #10131b;
+  --flap: #1c2030;
+  --flap-ink: #ffc93d;
+  --flap-dim: #8a91a8;
+  --signal: #e5412f;
+  --on-photo: #ffffff;
+  --aqua: #6ff3e1;
+  --paper: #ffffff;
+  --paper-ink: #18203a;
+  --deep-blue: #0d1120;
+  --black: #000000;
+  --sf-frame: #1b1c1e;
+  --sf-top: #34363a;
+  --sf-bot: #26282b;
+  --sf-ink: #f5f5f2;
+  --sf-dim: #8d9096;
+  /* system fonts only: nothing is requested from Google or any other font host */
+  --font-display: "Segoe UI Variable Display", "Segoe UI", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Roboto, Arial, sans-serif;
+  --font-body: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  --radius: 28px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1120; --surface: #151a2b; --ink: #e8edf7; --muted: #9ba4bf; --line: rgba(232, 237, 247, .12);
+    --blush: #2b2133; --mint: #145a55; --glass: rgba(21, 26, 43, .82); --glass-ink: #e8edf7;
+    --pill: #e8edf7; --pill-ink: #10131b; --board: #080a10; --flap: #161a26; --flap-ink: #ffc93d; --flap-dim: #727a92;
+    --signal: #ff5a46; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1120; --surface: #151a2b; --ink: #e8edf7; --muted: #9ba4bf; --line: rgba(232, 237, 247, .12);
+  --blush: #2b2133; --mint: #145a55; --glass: rgba(21, 26, 43, .82); --glass-ink: #e8edf7;
+  --pill: #e8edf7; --pill-ink: #10131b; --board: #080a10; --flap: #161a26; --flap-ink: #ffc93d; --flap-dim: #727a92;
+  --signal: #ff5a46; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--blush); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 8px; }
+
+/* language switching */
+.site[data-lang="it"] [lang="en"], .site[data-lang="en"] [lang="it"] { display: none !important; }
+
+.wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+.eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; border-radius: 2px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: -.035em; line-height: 1.02; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(2.4rem, 6vw, 4.6rem); }
+h3 { font-size: 1.45rem; letter-spacing: -.02em; line-height: 1.15; font-weight: 500; }
+p { margin: 0; }
+
+/* ---------- nav ---------- */
+.nav { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 18px); left: 0; right: 0; z-index: 50; pointer-events: none; }
+.nav .wrap { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
+/* the logo sits in its own fixed layer so its "difference" blend reaches the page underneath */
+.brand-fix { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 18px); left: 0; right: 0; z-index: 51; pointer-events: none; mix-blend-mode: difference; }
+.brand-fix .wrap { display: flex; }
+/* transparent logo: drawn in white with a "difference" blend, so it shows white over the photo and dark over light sections */
+.brand { pointer-events: auto; display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 500; padding: 6px; border-radius: 999px; background: transparent; color: #ffffff; }
+.brand-mark { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #ffffff; display: grid; place-items: center; }
+/* logo redrawn as SVG so it takes the nav's text color; the three strokes slide in on load, the slash leans on hover */
+.logo { width: 24px; height: auto; fill: currentColor; overflow: visible; }
+.logo > * { animation: stroke-in .8s cubic-bezier(.2, .8, .2, 1) both; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.lg-bar { animation-delay: .1s; } .lg-r { animation-delay: .2s; }
+@keyframes stroke-in { from { transform: translateY(90px); opacity: 0; } }
+.brand:hover .lg-slash { transform: translateX(-26px); }
+.brand:hover .lg-r { transform: translateX(26px); }
+.menu { pointer-events: auto; display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 999px; background: var(--glass); color: var(--glass-ink); backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3); box-shadow: 0 10px 30px rgba(10, 14, 30, .18); }
+.menu a { text-decoration: none; padding: 10px 16px; border-radius: 999px; font-size: .95rem; position: relative; transition: background .2s; }
+.menu a:hover { background: rgba(255, 255, 255, .1); }
+.menu a.active::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 5px; height: 2px; background: currentColor; border-radius: 2px; }
+/* language switch: one round button whose label rolls from IT to EN like a split-flap */
+.lang { appearance: none; border: 0; width: 40px; height: 40px; border-radius: 50%; margin-inline: 4px; background: rgba(255, 255, 255, .1); color: inherit; font: 500 .8rem var(--font-body); letter-spacing: .04em; cursor: pointer; overflow: hidden; display: grid; place-items: center; transition: background .2s, transform .2s; }
+.lang:hover { background: rgba(255, 255, 255, .2); }
+.lang:active { transform: scale(.92); }
+.lang-roll { display: block; height: 1.2em; line-height: 1.2em; overflow: hidden; }
+.lang-roll span { display: block; transition: transform .45s cubic-bezier(.7, 0, .2, 1); }
+.site[data-lang="en"] .lang-roll span { transform: translateY(-100%); }
+.menu .cta { background: var(--pill); color: var(--pill-ink); padding: 11px 22px; font-weight: 500; }
+.menu .cta:hover { background: var(--pill); transform: translateY(-1px); }
+@media (max-width: 860px) { .menu .link { display: none; } .brand-name { display: none; } }
+
+/* ---------- hero ---------- */
+/* full-bleed photo hero; the photo stays the same in both themes, so its text is always white */
+.hero { position: relative; min-height: 100vh; min-height: min(100svh, 1000px); display: flex; overflow: hidden; background: var(--board); color: var(--on-photo); }
+.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 62% 60%; animation: settle 2.4s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes settle { from { transform: scale(1.08); } }
+.hero-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 12, 24, .5) 0%, transparent 20%), linear-gradient(90deg, rgba(8, 12, 24, .58) 0%, rgba(8, 12, 24, .22) 50%, transparent 72%), linear-gradient(0deg, rgba(8, 12, 24, .5) 0%, transparent 38%); }
+.hero-inner { position: relative; width: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding-block: 130px 44px; }
+.hero-quote { margin: 0; }
+.hero h1 { font-size: clamp(3rem, 7.6vw, 7.2rem); font-weight: 300; letter-spacing: -.045em; line-height: .98; }
+.hero-quote figcaption { margin-top: 18px; font-size: .78rem; letter-spacing: .06em; opacity: .75; }
+.hero h1 span, .hero h1 strong { display: block; }
+.hero h1 strong { font-weight: 500; }
+.hero-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+.hero-card { width: 100%; max-width: 370px; padding: 30px; border-radius: 26px; background: rgba(30, 38, 62, .55); backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); display: grid; gap: 26px; }
+.hero-card p { font-size: 1.2rem; line-height: 1.5; }
+.btn { justify-self: start; display: inline-flex; align-items: center; gap: 14px; padding: 14px 26px; border-radius: 999px; background: #fff; color: #18203a; text-decoration: none; font-weight: 500; transition: transform .25s, gap .25s; }
+.btn:hover { transform: translateY(-2px); gap: 20px; }
+.hero-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+/* the two original chips, with light motion: they slide in one after the other, the CS ring turns, the dot pulses */
+.hero .chip { background: rgba(30, 38, 62, .6); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #fff; animation: chip-in .7s cubic-bezier(.2, .8, .2, 1) both; transition: transform .3s; }
+.hero .chip + .chip { animation-delay: .15s; }
+.hero .chip:hover { transform: translateY(-3px); }
+@keyframes chip-in { from { transform: translateX(-24px); opacity: 0; } }
+.hero .chip i { position: relative; border-color: transparent; }
+.hero .chip i::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px dashed rgba(255, 255, 255, .55); animation: ring 8s linear infinite; }
+@keyframes ring { to { transform: rotate(360deg); } }
+.hero .chip i.cap { width: 30px; height: 30px; border-color: rgba(255, 255, 255, .35); }
+.hero .chip i.cap::after { content: none; }
+.hero .chip i.cap svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+@media (max-width: 700px) { .hero-photo { object-position: 70% 50%; } .hero-scrim { background: linear-gradient(0deg, rgba(8, 12, 24, .65) 0%, rgba(8, 12, 24, .1) 60%, rgba(8, 12, 24, .35) 100%); } .hero-card { max-width: none; } }
+
+/* gradient band with the departures board, after the reference's pastel section */
+/* this band stays white to aqua in both themes, so its text keeps the light-theme ink */
+.band { background: linear-gradient(180deg, var(--paper) 0%, var(--paper) 30%, var(--aqua) 100%); color: var(--paper-ink); padding-block: 90px 240px; }
+.band .band-logo { fill: var(--paper-ink); }
+.band .band-kicker { color: var(--paper-ink); }
+.band-inner { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; }
+/* the /IR logo: the slash and the R open away from the bar and close again, on a slow loop */
+.band-logo { width: 64px; height: auto; overflow: visible; }
+.band-logo .lg-slash { animation: open-left 4s cubic-bezier(.65, 0, .35, 1) infinite; }
+.band-logo .lg-r { animation: open-right 4s cubic-bezier(.65, 0, .35, 1) infinite; }
+@keyframes open-left { 0%, 35%, 100% { transform: translateX(0); } 55%, 80% { transform: translateX(-34px); } }
+@keyframes open-right { 0%, 35%, 100% { transform: translateX(0); } 55%, 80% { transform: translateX(34px); } }
+.band-kicker { font-size: 1.6rem; color: var(--ink); }
+.band-statement { font-family: var(--font-display); font-size: clamp(2.4rem, 5.4vw, 4.6rem); letter-spacing: -.035em; line-height: 1.1; max-width: 22ch; text-wrap: balance; }
+@media (max-width: 900px) { .band { padding-block: 70px 140px; } .band-kicker { font-size: 1.25rem; } }
+.chip { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px 10px 10px; border-radius: 999px; background: var(--glass); color: var(--glass-ink); font-size: .95rem; }
+.chip i { width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .35); display: grid; place-items: center; font-style: normal; font-family: var(--font-mono); font-size: .7rem; }
+.live { width: 8px; height: 8px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 0 var(--signal); animation: pulse 2s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 60%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+
+/* ---------- departures board ---------- */
+.board { background: var(--board); color: var(--flap-ink); border-radius: var(--radius); padding: 22px; box-shadow: 0 30px 60px rgba(10, 14, 30, .28); font-family: var(--font-mono); min-width: 0; }
+.board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; color: #fff; margin-bottom: 14px; flex-wrap: wrap; }
+.board-head b { font-weight: 600; letter-spacing: .14em; font-size: .95rem; }
+.board-clock { width: clamp(7.5rem, 12vw, 10rem); align-self: center; }
+/* fixed split-flap title: same tiles as the rows, but it never animates */
+.board-title { width: min(100%, 40rem); }
+.board-clock .cell { color: var(--flap-ink); }
+.board-cols, .board-row { display: grid; grid-template-columns: 3.4em minmax(0, 1fr) 3.4em 2.4em; gap: 10px; align-items: center; }
+.board-cols { color: var(--flap-dim); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; padding: 0 6px 8px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.board-row { text-decoration: none; padding: 9px 6px; border-bottom: 1px solid rgba(255, 255, 255, .06); border-radius: 8px; transition: background .2s; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.board-row:hover { background: rgba(255, 255, 255, .05); }
+.board-row .dest { color: #fff; white-space: nowrap; overflow: hidden; text-overflow: clip; }
+/* project departures board above the project cards */
+/* split-flap board (teleindicatore a palette): every letter sits in its own dark tile split across the middle */
+.proj-board { margin-bottom: 20px; margin-inline: calc((min(100vw, 1640px) - 100%) / -2 + 16px); background: var(--sf-frame); border-radius: 16px; padding: 22px; }
+.proj-board .board-cols, .proj-board .board-row { grid-template-columns: 3.6em minmax(0, 24fr) 3.6em minmax(0, 9fr); gap: 12px; }
+/* logo tile: a fixed flap at the start of every project row, always showing the /IR logo */
+.logo-tile { align-self: stretch; position: relative; display: grid; place-items: center; border-radius: 4px; background: linear-gradient(180deg, var(--sf-top) 0 49.5%, var(--sf-bot) 50.5% 100%); }
+.logo-tile::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0, 0, 0, .8); }
+.logo-tile svg { width: 62%; height: auto; fill: var(--sf-ink); }
+.proj-board .board-row { padding: 5px 4px; border-radius: 6px; border-bottom: 1px solid rgba(0, 0, 0, .5); }
+.proj-board .board-row.blank { pointer-events: none; }
+.cells { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2px; container-type: inline-size; }
+/* each tile is a real split-flap: the upper flap with the old letter folds down, the lower flap with the new letter lands */
+.cell { position: relative; aspect-ratio: .74; border-radius: 3px; background: var(--sf-bot); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .55); color: var(--sf-ink); font: 700 calc(100cqi / var(--n) * .9) / 1 "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif; perspective: 260px; --fd: 80ms; }
+.cell > span { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; backface-visibility: hidden; }
+.cell > span b { position: absolute; left: 0; right: 0; height: 200%; display: grid; place-items: center; font: inherit; }
+.cell .top, .cell .flapT { top: 0; background: var(--sf-top); border-radius: 3px 3px 0 0; transform-origin: 50% 100%; }
+.cell .bot, .cell .flapB { bottom: 0; background: var(--sf-bot); border-radius: 0 0 3px 3px; transform-origin: 50% 0; }
+.cell .top b, .cell .flapT b { top: 0; }
+.cell .bot b, .cell .flapB b { top: -100%; }
+.cell .flapT, .cell .flapB { visibility: hidden; z-index: 2; }
+.cell .flapT { background: linear-gradient(180deg, var(--sf-top), #2c2e31); }
+.cell.go .flapT { visibility: visible; animation: fold-top var(--fd) ease-in forwards; }
+.cell.go .flapB { visibility: visible; animation: fold-bot var(--fd) ease-out var(--fd) both; }
+@keyframes fold-top { from { transform: rotateX(0); } to { transform: rotateX(-90deg); } }
+@keyframes fold-bot { from { transform: rotateX(90deg); } to { transform: rotateX(0); } }
+.cell::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0, 0, 0, .8); z-index: 3; }
+.proj-board .plat { align-self: stretch; display: grid; place-items: center; background: linear-gradient(180deg, var(--sf-top) 0 49.5%, var(--sf-bot) 50.5% 100%); color: var(--sf-ink); font: 700 1.9rem/1 "Arial Narrow", "Roboto Condensed", Arial, sans-serif; border-radius: 4px; padding: 0; position: relative; }
+.proj-board .plat::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0, 0, 0, .75); }
+@media (max-width: 600px) {
+  .proj-board { padding: 12px; }
+  .proj-board .board-cols, .proj-board .board-row { grid-template-columns: 2.6em minmax(0, 1fr) 2.6em; gap: 6px; }
+  .proj-board .board-cols > :last-child, .proj-board .stat { display: none; }
+  .proj-board .plat { font-size: 1.1rem; }
+}
+.board-row .plat { text-align: center; background: var(--flap); border-radius: 6px; padding: 2px 0; }
+.flap { display: inline-block; min-width: .62em; text-align: center; }
+.flap.spin { color: var(--flap-dim); }
+.board-foot { margin-top: 14px; color: var(--flap-dim); font-size: .72rem; display: flex; gap: 8px; align-items: center; }
+.board-foot .tick { overflow: hidden; white-space: nowrap; flex: 1; min-width: 0; }
+.board-foot .tick span { display: inline-block; padding-left: 100%; animation: ticker 22s linear infinite; }
+@keyframes ticker { to { transform: translateX(-100%); } }
+
+/* ---------- sections ---------- */
+section { padding-block: 110px; }
+.sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: end; margin-bottom: 56px; }
+.sec-head .eyebrow { margin-bottom: 18px; }
+.sec-head p { color: var(--muted); font-size: 1.15rem; max-width: 46ch; }
+@media (max-width: 820px) { .sec-head { grid-template-columns: minmax(0, 1fr); gap: 20px; } section { padding-block: 80px; } }
+
+/* about */
+.about-statement { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.3rem, 2.3vw, 1.75rem); letter-spacing: -.035em; line-height: 1.35; max-width: 44ch; text-wrap: pretty; }
+.about-statement em { font-style: normal; background: linear-gradient(90deg, var(--blush), var(--mint)); padding: 0 .18em; border-radius: .2em; }
+.about-body { margin-top: 22px; max-width: 52ch; font-size: 1.15rem; color: var(--muted); }
+.about-center { text-align: center; }
+/* the About section is white in both themes, like the welcome band */
+#chi-sono { background: var(--paper); color: var(--paper-ink); }
+#chi-sono .band-kicker { color: var(--paper-ink); }.about-center .band-kicker { margin-bottom: 26px; font-size: clamp(2.4rem, 5.4vw, 4.6rem); letter-spacing: -.035em; line-height: 1.1; }
+/* section titles use the same size and weight as "Chi sono" */
+.section-title { font-size: clamp(2.4rem, 5.4vw, 4.6rem); font-weight: 400; letter-spacing: -.035em; line-height: 1.1; text-align: left; margin-bottom: 48px; }
+/* lines the Projects title up with the left edge of the wider flap board below it */
+.contact .section-title { color: #ffffff; margin-bottom: 36px; }
+/* "Fuori dal codice." lines up with the Projects title on the left */
+#interessi .sec-head h2 { margin-left: calc((min(100vw, 1240px) - min(100vw, 1640px)) / 2); }
+#progetti .section-title { margin-inline: calc((min(100vw, 1640px) - 100%) / -2 + 16px); }
+.about-center .about-statement, .about-center .about-body { margin-inline: auto; }
+.about-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+.facts { margin: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.facts div { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.facts dt { font-family: var(--font-mono); font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding-top: 3px; }
+.facts dd { margin: 0; }
+@media (max-width: 820px) { .about-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
+
+/* certifications: timing-sheet style list */
+.certs { background: var(--surface); border-radius: var(--radius); padding: 8px 28px; }
+.cert { display: grid; grid-template-columns: 4.5em minmax(0, 1fr) auto; gap: 20px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.cert:last-child { border-bottom: 0; }
+.cert .year { font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--muted); }
+.cert h3 { font-size: 1.2rem; }
+.cert .issuer { color: var(--muted); font-size: .95rem; margin-top: 2px; }
+.badge { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; border: 1px dashed var(--muted); color: var(--muted); white-space: nowrap; }
+@media (max-width: 600px) { .cert { grid-template-columns: minmax(0, 1fr) auto; } .cert .year { grid-column: 1 / -1; } .certs { padding: 4px 20px; } }
+
+/* projects */
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+/* "building this site" thumbnail: an editor window where code lines type themselves next to a page preview */
+.thumb-build { background: linear-gradient(160deg, var(--paper), var(--aqua)); display: grid; place-items: center; padding: 22px; }
+.win { width: 100%; height: 100%; background: #12162a; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 18px 40px rgba(10, 14, 30, .25); }
+.win-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #1b2038; font: 500 .68rem var(--font-mono); color: #9aa3c4; }
+.win-bar i { width: 9px; height: 9px; border-radius: 50%; background: #ff6b5f; }
+.win-bar i:nth-child(2) { background: #ffc23d; } .win-bar i:nth-child(3) { background: #3ccf7a; }
+.win-bar span { margin-left: 8px; }
+.win-body { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px; min-height: 0; }
+.code { display: grid; align-content: start; gap: 9px; }
+.code span { height: 7px; border-radius: 4px; width: var(--w); background: linear-gradient(90deg, #7ff0dd, #a78bfa); transform-origin: left; animation: type 4.5s calc(var(--i, 0) * .35s) ease-out infinite; }
+.code span:nth-child(odd) { background: linear-gradient(90deg, #f3a6c3, #7ff0dd); margin-left: 10px; }
+@keyframes type { 0% { transform: scaleX(0); } 20%, 85% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+.preview { background: #f6f8fb; border-radius: 8px; padding: 8px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 8px 1fr 22px; gap: 6px; }
+.pv-nav { grid-column: 1 / -1; border-radius: 4px; background: #18203a; width: 60%; justify-self: end; }
+.pv-hero { grid-column: 1 / -1; border-radius: 5px; background: linear-gradient(180deg, #ffffff, #6ff3e1); }
+.pv-card { border-radius: 5px; background: #dfe5ee; }
+.project { background: var(--surface); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
+.project:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(10, 14, 30, .12); }
+.thumb { aspect-ratio: 4 / 3; max-width: 100%; position: relative; overflow: hidden; }
+.thumb-clinic { background: linear-gradient(180deg, var(--blush), var(--mint)); }
+.thumb-clinic .mini-pill { position: absolute; top: 14px; right: 14px; width: 46%; height: 18px; border-radius: 999px; background: var(--glass); }
+.thumb-clinic .mini-h { position: absolute; left: 16px; top: 44px; right: 30%; display: grid; gap: 8px; }
+.thumb-clinic .mini-h span { height: 18px; border-radius: 6px; background: var(--ink); opacity: .85; }
+.thumb-clinic .mini-h span:nth-child(2) { width: 70%; }
+.thumb-clinic .mini-card { position: absolute; right: 14px; bottom: 14px; width: 42%; height: 34%; border-radius: 12px; background: var(--glass); }
+.thumb-board { background: var(--board); display: grid; align-content: center; gap: 8px; padding: 22px; font-family: var(--font-mono); color: var(--flap-ink); font-size: .8rem; }
+.thumb-board div { display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255, 255, 255, .08); padding-bottom: 6px; }
+.thumb-board div span:nth-child(2) { color: #fff; }
+.thumb-telemetry { background: var(--ink); }
+.thumb-telemetry canvas { width: 100%; height: 100%; display: block; }
+.project-body { padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.project-body p { color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 10px; }
+.tags span { font-family: var(--font-mono); font-size: .72rem; padding: 4px 10px; border-radius: 999px; background: var(--bg); color: var(--muted); }
+.status { font-family: var(--font-mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+.status .dot { width: 7px; height: 7px; border-radius: 50%; background: #2fbf71; }
+.status .dot.wip { background: var(--flap-ink); }
+@media (max-width: 640px) { .projects { grid-template-columns: minmax(0, 1fr); } }
+
+/* certifications: same cards as the projects, three per row, real certificate images */
+.cert-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* divider between certifications and projects: two rails grow out from the /IR logo while scrolling */
+.sec-divider { display: flex; align-items: center; gap: 22px; padding-block: 20px; }
+.sec-divider i { flex: 1; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--ink)); opacity: .35; }
+.sec-divider i:last-child { background: linear-gradient(90deg, var(--ink), transparent); }
+.sec-divider svg { width: 54px; height: auto; fill: var(--ink); flex: none; }
+@supports (animation-timeline: view()) {
+  .sec-divider i { transform-origin: right; animation: rail-grow linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+  .sec-divider i:last-child { transform-origin: left; }
+  .sec-divider svg { animation: logo-in linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
+}
+@keyframes rail-grow { from { transform: scaleX(0); } }
+@keyframes logo-in { from { transform: scale(.4) rotate(-90deg); opacity: 0; } }
+.thumb-cert { aspect-ratio: 16 / 10; width: 100%; border: 0; padding: 18px; cursor: zoom-in; background: radial-gradient(circle at 50% 115%, var(--c) 0%, transparent 70%), var(--deep-blue); display: grid; place-items: center; }
+.thumb-cert img { position: absolute; inset: 18px; width: calc(100% - 36px); height: calc(100% - 36px); object-fit: contain; display: block; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); filter: drop-shadow(0 12px 24px rgba(0, 0, 0, .35)); }
+.thumb-cert.doc img { border-radius: 6px; }
+.project:hover .thumb-cert img { transform: scale(1.06) rotate(-1deg); }
+.thumb-cert .zoom { position: absolute; right: 12px; bottom: 12px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .14); color: #fff; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.thumb-cert .zoom svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.thumb-cert .course, .cd-media .course { color: #fff; text-align: center; display: grid; gap: 8px; }
+.thumb-cert .course small, .cd-media .course small { font: 500 .7rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--c); }
+.thumb-cert .course strong, .cd-media .course strong { font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.15; font-weight: 600; }
+.cert-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.cert-actions button, .cert-actions a { font: 500 .78rem var(--font-mono); padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; text-decoration: none; transition: background .2s, color .2s; }
+.cert-actions button { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.cert-actions a:hover { background: var(--bg); }
+.cert-scope { display: none; }
+@media (max-width: 960px) { .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .cert-grid { grid-template-columns: minmax(0, 1fr); } }
+/* certificate viewer */
+.cert-dialog { border: 0; padding: 0; border-radius: 24px; width: min(760px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); background: var(--surface); color: var(--ink); overflow: auto; }
+.cert-dialog[open] { animation: cert-pop .45s cubic-bezier(.34, 1.56, .64, 1); }
+.cert-dialog::backdrop { background: rgba(8, 12, 24, .7); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+@keyframes cert-pop { from { opacity: 0; transform: translateY(18px) scale(.96); } }
+.cd-media { background: radial-gradient(circle at 50% 115%, var(--c) 0%, transparent 70%), var(--deep-blue); min-height: 200px; padding: 24px; display: grid; place-items: center; }
+.cd-media img { max-width: 100%; max-height: 56dvh; object-fit: contain; border-radius: 6px; }
+.cd-body { padding: 24px 28px 28px; display: grid; gap: 10px; }
+.cd-body .label { font: 500 .72rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.cd-body p { color: var(--muted); }
+.cd-close { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .9); color: #18203a; font-size: 1.3rem; cursor: pointer; }
+
+/* interests */
+.marquee { overflow: hidden; border-block: 1px solid var(--line); padding-block: 22px; margin-bottom: 56px; }
+.marquee-inner { display: flex; gap: 48px; width: max-content; animation: marquee 38s linear infinite; font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -.03em; font-weight: 300; }
+.marquee-inner span { display: flex; align-items: center; gap: 48px; white-space: nowrap; }
+.marquee-inner span::after { content: ""; width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, var(--blush), var(--mint)); border: 1px solid var(--line); }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.interests { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.interest { border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 14px; min-height: 300px; position: relative; overflow: hidden; }
+.interest .unit { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+.interest .big { font-size: clamp(3rem, 6vw, 4.4rem); letter-spacing: -.04em; line-height: 1; font-weight: 300; font-variant-numeric: tabular-nums; }
+.interest p { max-width: 34ch; }
+.i-f1 { background: var(--ink); color: var(--bg); }
+.i-f1 .kerb { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: repeating-linear-gradient(90deg, var(--signal) 0 26px, var(--bg) 26px 52px); }
+.i-rail { background: var(--board); color: #fff; }
+.i-rail .big { color: var(--flap-ink); }
+.i-design { background: linear-gradient(160deg, var(--blush), var(--mint)); color: var(--ink); }
+.interest .foot { margin-top: auto; }
+@media (max-width: 900px) { .interests { grid-template-columns: minmax(0, 1fr); } .interest { min-height: 0; } }
+
+/* contacts */
+/* contact: deep blue fading to black in both themes; the section redefines its own text tokens to stay light */
+.contact { --ink: #e8edf7; --muted: #9ba4bf; --surface: #151a2b; --line: rgba(232, 237, 247, .12); background: linear-gradient(180deg, var(--deep-blue) 0%, var(--black) 100%); color: var(--ink); padding-block: 120px 60px; }
+.contact h2 { font-size: clamp(2.8rem, 8vw, 6.4rem); font-weight: 300; max-width: 14ch; }
+.contact-row { margin-top: 48px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.email { display: inline-flex; align-items: center; gap: 6px; padding: 6px 6px 6px 22px; border-radius: 999px; background: var(--glass); color: var(--glass-ink); font-size: 1.05rem; max-width: 100%; }
+.email code { font-family: var(--font-mono); font-size: .95rem; user-select: all; overflow-wrap: anywhere; }
+@media (max-width: 600px) { .email { padding-left: 16px; } .email code { font-size: .78rem; overflow-wrap: normal; white-space: nowrap; } .proj-board .cells.dest { row-gap: 4px; } }
+.write-btn { display: inline-flex; align-items: center; gap: 12px; padding: 16px 26px; border-radius: 999px; background: #ffffff; color: #18203a; text-decoration: none; font-weight: 500; font-size: 1.05rem; transition: transform .25s, gap .25s; }
+.write-btn:hover { transform: translateY(-2px); gap: 18px; }
+.email button { appearance: none; border: 0; background: var(--pill); color: var(--pill-ink); font: 500 .95rem var(--font-body); padding: 11px 18px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.social { text-decoration: none; padding: 16px 22px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); display: inline-flex; gap: 10px; align-items: center; transition: background .2s; }
+.social:hover { background: color-mix(in srgb, var(--surface) 50%, transparent); }
+.social::after { content: "↗"; font-size: .9em; }
+footer { margin-top: 100px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-family: var(--font-mono); font-size: .78rem; color: var(--ink); opacity: .75; }
+footer a { text-underline-offset: 3px; }
+.privacy { margin-top: 28px; padding: 6px 24px; border-radius: 20px; background: color-mix(in srgb, var(--surface) 70%, transparent); color: var(--ink); }
+.privacy summary { cursor: pointer; padding-block: 14px; font-weight: 500; }
+.privacy > div { padding-bottom: 20px; max-width: 70ch; display: grid; gap: 8px; font-size: .95rem; }
+.privacy h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; margin-top: 10px; }
+.privacy p { color: var(--muted); }
+.privacy .updated { font-family: var(--font-mono); font-size: .78rem; margin-top: 8px; }
+
+/* motion */
+.rise { animation: rise .9s cubic-bezier(.2, .8, .2, 1) both; }
+.rise.d1 { animation-delay: .08s; } .rise.d2 { animation-delay: .16s; } .rise.d3 { animation-delay: .24s; }
+@keyframes rise { from { transform: translateY(28px); } }
+@supports (animation-timeline: view()) {
+  .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+}
+/* scroll animations: titles slide in from the side, text rises; both land with a small bounce.
+   Hidden states only apply once the script has tagged an element with .sa */
+.sa { opacity: 0; transform: translateY(46px); transition: opacity .6s ease, transform .9s cubic-bezier(.34, 1.56, .64, 1); transition-delay: var(--sa-d, 0s); }
+.sa.sa-title { transform: translateX(-70px); }
+.sa.above { transform: translateY(-46px); }
+.sa.sa-title.above { transform: translateX(70px); }
+.sa.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+  /* the split-flap board is the page's signature and its flaps move in place, so it keeps animating */
+  .cell.go .flapT { animation: fold-top var(--fd) ease-in forwards !important; }
+  .cell.go .flapB { animation: fold-bot var(--fd) ease-out var(--fd) both !important; }
+  .sa { transition: opacity .6s ease, transform .9s cubic-bezier(.34, 1.56, .64, 1) !important; transition-delay: var(--sa-d, 0s) !important; }
+}
+</style>
+
+<div class="site" id="site" data-lang="it">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ir-logo" viewBox="226 300 572 422"><polygon points="400,317 440,317 282,706 240,706"/><rect x="480" y="317" width="43" height="389"/><path d="M563 317H635C713 317 763 363 763 425C763 478 730 514 681 526L784 706H735L635 535H563V506H635C688 506 718 472 718 425C718 376 686 345 635 345H563Z"/></symbol></svg>
+
+<div class="brand-fix">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Robert Astancai, home">
+      <span class="brand-mark">
+        <svg class="logo" viewBox="226 300 572 422" aria-hidden="true">
+          <polygon class="lg-slash" points="400,317 440,317 282,706 240,706"/>
+          <rect class="lg-bar" x="480" y="317" width="43" height="389"/>
+          <path class="lg-r" d="M563 317H635C713 317 763 363 763 425C763 478 730 514 681 526L784 706H735L635 535H563V506H635C688 506 718 472 718 425C718 376 686 345 635 345H563Z"/>
+        </svg>
+      </span>
+    </a>
+  </div>
+</div>
+<header class="nav">
+  <div class="wrap">
+    <nav class="menu" aria-label="Sezioni">
+      <a class="link" href="#chi-sono"><span lang="it">Chi sono</span><span lang="en">About</span></a>
+      <a class="link" href="#progetti"><span lang="it">Progetti</span><span lang="en">Projects</span></a>
+      <a class="link" href="#interessi"><span lang="it">Interessi</span><span lang="en">Interests</span></a>
+      <button type="button" class="lang" id="lang-toggle" aria-label="Switch to English">
+        <span class="lang-roll" aria-hidden="true"><span>IT</span><span>EN</span></span>
+      </button>
+      <a class="cta" href="#contatti"><span lang="it">Contattami</span><span lang="en">Get in touch</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <img class="hero-photo" src="foto.jpg" alt="Robert Astancai sul ponte di una nave nel porto di Genova, guarda in alto verso le colonne di luce">
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <figure class="hero-quote rise">
+        <h1>
+          <span>For all the kids</span>
+          <span>out there</span>
+          <strong>who dream</strong>
+          <strong>the impossible.</strong>
+        </h1>
+        <figcaption>— Lewis Hamilton</figcaption>
+      </figure>
+      <div class="hero-bottom">
+        <div class="hero-tags rise d1">
+          <span class="chip"><i class="cap" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/><path d="M21 10v5"/></svg></i><span lang="it">Informatica, Sapienza</span><span lang="en">Computer Science, Sapienza</span></span>        </div>
+        <div class="hero-card rise d2">
+          <p>
+            <span lang="it">Mi piace imparare, sperimentare e affrontare nuove sfide, trasformando la curiosità in competenze concrete.</span>
+            <span lang="en">I love learning, experimenting and taking on new challenges, turning curiosity into real skills.</span>
+          </p>
+          <a class="btn" href="#progetti"><span lang="it">Scopri i progetti</span><span lang="en">Explore my projects</span><span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap band-inner reveal">
+      <svg class="band-logo" viewBox="226 300 572 422" aria-hidden="true">
+        <polygon class="lg-slash" points="400,317 440,317 282,706 240,706"/>
+        <rect class="lg-bar" x="480" y="317" width="43" height="389"/>
+        <path class="lg-r" d="M563 317H635C713 317 763 363 763 425C763 478 730 514 681 526L784 706H735L635 535H563V506H635C688 506 718 472 718 425C718 376 686 345 635 345H563Z"/>
+      </svg>
+      <p class="band-kicker"><span lang="it">Benvenuto a bordo.</span><span lang="en">Welcome aboard.</span></p>
+      <p class="band-statement"><span lang="it">La curiosità mi fa fare domande. La creatività mi aiuta a trovare le risposte.</span><span lang="en">Curiosity makes me ask questions. Creativity helps me find the answers.</span></p>
+    </div>
+  </div>
+
+  <!-- CHI SONO -->
+  <section id="chi-sono">
+    <div class="wrap about-center">
+      <div class="reveal">
+        <p class="band-kicker"><span lang="it">Chi sono</span><span lang="en">About me</span></p>
+        <p class="about-statement">
+          <span lang="it">Sono una persona curiosa e determinata, sempre alla ricerca di nuove idee e cose da imparare. Mi appassionano la tecnologia, la Formula 1 e il mondo ferroviario, ma amo anche esprimere la mia creatività attraverso il video editing, il design e l'intelligenza artificiale.</span>
+          <span lang="en">I'm a curious and determined person, always looking for new ideas and things to learn. I'm passionate about technology, Formula 1 and railways, and I also love expressing my creativity through video editing, design and artificial intelligence.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICAZIONI -->
+  <section id="certificazioni">
+    <div class="wrap">
+      <h2 class="section-title reveal"><span lang="it">Certificazioni</span><span lang="en">Certifications</span></h2>
+      <div class="projects cert-grid">
+        <article class="project reveal">
+          <button type="button" class="thumb thumb-cert" style="--c:#e0902a" aria-label="Apri Unreal Engine Avanzato"><img src="certificati/unreal-avanzato.png" alt="Unreal Engine Avanzato" loading="lazy"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M11 8v6M8 11h6"/></svg></span></button>
+          <div class="project-body">
+            <span class="status"><span class="dot"></span><span lang="it">Ottenuto · 2025</span><span lang="en">Earned · 2025</span></span>
+            <h3><span lang="it">Unreal Engine Avanzato</span><span lang="en">Unreal Engine Advanced</span></h3>
+            <p><span lang="it">Corso avanzato su Unreal Engine all'IIS G. Marconi, riconosciuto con Open Badge digitale C-BOX.</span><span lang="en">Advanced Unreal Engine course at IIS G. Marconi, awarded as a C-BOX digital Open Badge.</span></p>
+            <div class="cert-scope"><span lang="it">Corso extracurricolare di livello avanzato all'IIS G. Marconi di Civitavecchia, riconosciuto come credito scolastico. Rilasciato come Open Badge digitale certificato su blockchain tramite la piattaforma C-BOX.</span><span lang="en">Advanced extracurricular course at IIS G. Marconi, Civitavecchia, recognised as school credit. Issued as a blockchain-certified digital Open Badge through the C-BOX platform.</span></div>
+            <div class="cert-actions"><button type="button" class="cert-open"><span lang="it">Vedi certificato</span><span lang="en">View certificate</span></button><a href="https://www.unrealengine.com/" target="_blank" rel="noopener"><span lang="it">Cos'è Unreal Engine</span><span lang="en">About Unreal Engine</span> ↗</a></div>
+            <div class="tags"><span>Unreal Engine</span><span>Open Badge</span></div>
+          </div>
+        </article>
+        <article class="project reveal">
+          <button type="button" class="thumb thumb-cert" style="--c:#e0902a" aria-label="Apri Unreal Engine Base"><img src="certificati/unreal-base.png" alt="Unreal Engine Base" loading="lazy"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M11 8v6M8 11h6"/></svg></span></button>
+          <div class="project-body">
+            <span class="status"><span class="dot"></span><span lang="it">Ottenuto · 2025</span><span lang="en">Earned · 2025</span></span>
+            <h3><span lang="it">Unreal Engine Base</span><span lang="en">Unreal Engine Basics</span></h3>
+            <p><span lang="it">Corso base su Unreal Engine all'IIS G. Marconi: primi passi nella creazione di ambienti 3D in tempo reale.</span><span lang="en">Introductory Unreal Engine course at IIS G. Marconi: first steps in building real-time 3D environments.</span></p>
+            <div class="cert-scope"><span lang="it">Corso extracurricolare di livello base all'IIS G. Marconi di Civitavecchia, riconosciuto come credito scolastico. Rilasciato come Open Badge digitale certificato su blockchain tramite la piattaforma C-BOX.</span><span lang="en">Introductory extracurricular course at IIS G. Marconi, Civitavecchia, recognised as school credit. Issued as a blockchain-certified digital Open Badge through the C-BOX platform.</span></div>
+            <div class="cert-actions"><button type="button" class="cert-open"><span lang="it">Vedi certificato</span><span lang="en">View certificate</span></button><a href="https://www.unrealengine.com/" target="_blank" rel="noopener"><span lang="it">Cos'è Unreal Engine</span><span lang="en">About Unreal Engine</span> ↗</a></div>
+            <div class="tags"><span>Unreal Engine</span><span>3D</span></div>
+          </div>
+        </article>
+        <article class="project reveal">
+          <button type="button" class="thumb thumb-cert" style="--c:#78a9ff" aria-label="Apri Cybersecurity Fundamentals"><img src="certificati/ibm-cyber.png" alt="Cybersecurity Fundamentals" loading="lazy"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M11 8v6M8 11h6"/></svg></span></button>
+          <div class="project-body">
+            <span class="status"><span class="dot"></span><span lang="it">Ottenuto · 2024</span><span lang="en">Earned · 2024</span></span>
+            <h3><span lang="it">Cybersecurity Fundamentals</span><span lang="en">Cybersecurity Fundamentals</span></h3>
+            <p><span lang="it">Badge IBM SkillsBuild sui fondamenti della sicurezza informatica: minacce, attacchi e difese.</span><span lang="en">IBM SkillsBuild badge on cybersecurity basics: threats, attacks and defences.</span></p>
+            <div class="cert-scope"><span lang="it">Badge digitale rilasciato da IBM SkillsBuild e verificato su Credly. Copre i concetti base della sicurezza informatica: tipi di minacce, attacchi comuni e come difendersi.</span><span lang="en">Digital badge issued by IBM SkillsBuild and verified on Credly. It covers cybersecurity basics: kinds of threats, common attacks and how to defend against them.</span></div>
+            <div class="cert-actions"><button type="button" class="cert-open"><span lang="it">Vedi certificato</span><span lang="en">View certificate</span></button><a href="https://www.credly.com/org/ibm-skillsbuild/badge/cybersecurity-fundamentals" target="_blank" rel="noopener"><span lang="it">Competenze su Credly</span><span lang="en">Skills on Credly</span> ↗</a></div>
+            <div class="tags"><span>Cybersecurity</span><span>Credly</span></div>
+          </div>
+        </article>
+        <article class="project reveal">
+          <button type="button" class="thumb thumb-cert doc" style="--c:#7bd88f" aria-label="Apri Sicurezza generale sul lavoro"><img src="certificati/sicurezza-generale.jpg" alt="Sicurezza generale sul lavoro" loading="lazy"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M11 8v6M8 11h6"/></svg></span></button>
+          <div class="project-body">
+            <span class="status"><span class="dot"></span><span lang="it">Ottenuto · 2024</span><span lang="en">Earned · 2024</span></span>
+            <h3><span lang="it">Sicurezza generale sul lavoro</span><span lang="en">Workplace safety (general)</span></h3>
+            <p><span lang="it">Formazione base sulla sicurezza nei luoghi di lavoro, Forma.Temp con Synergie Italia, 4 ore.</span><span lang="en">Basic workplace safety training, Forma.Temp with Synergie Italia, 4 hours.</span></p>
+            <div class="cert-scope"><span lang="it">Corso di formazione base “Sicurezza generale” finanziato da Forma.Temp e svolto da Synergie Italia il 22 e 23 gennaio 2024, per 4 ore. Nell'immagine i dati personali sono oscurati.</span><span lang="en">“Sicurezza generale” basic training course funded by Forma.Temp and run by Synergie Italia on 22 and 23 January 2024, 4 hours. Personal data is hidden in the image.</span></div>
+            <div class="cert-actions"><button type="button" class="cert-open"><span lang="it">Vedi certificato</span><span lang="en">View certificate</span></button><a href="https://www.formatemp.it/" target="_blank" rel="noopener"><span lang="it">Cos'è Forma.Temp</span><span lang="en">About Forma.Temp</span> ↗</a></div>
+            <div class="tags"><span>Sicurezza</span><span>Forma.Temp</span></div>
+          </div>
+        </article>
+        <article class="project reveal">
+          <button type="button" class="thumb thumb-cert" style="--c:#78a9ff" aria-label="Apri Artificial Intelligence Fundamentals"><img src="certificati/ibm-ai.png" alt="Artificial Intelligence Fundamentals" loading="lazy"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M11 8v6M8 11h6"/></svg></span></button>
+          <div class="project-body">
+            <span class="status"><span class="dot"></span><span lang="it">Ottenuto · 2024</span><span lang="en">Earned · 2024</span></span>
+            <h3><span lang="it">Artificial Intelligence Fundamentals</span><span lang="en">Artificial Intelligence Fundamentals</span></h3>
+            <p><span lang="it">Badge IBM SkillsBuild sui fondamenti dell'intelligenza artificiale e sul suo uso responsabile.</span><span lang="en">IBM SkillsBuild badge on the fundamentals of artificial intelligence and its responsible use.</span></p>
+            <div class="cert-scope"><span lang="it">Badge digitale rilasciato da IBM SkillsBuild e verificato su Credly. Copre i concetti base dell'intelligenza artificiale, le sue applicazioni e l'etica dell'AI.</span><span lang="en">Digital badge issued by IBM SkillsBuild and verified on Credly. It covers the basics of artificial intelligence, its applications and AI ethics.</span></div>
+            <div class="cert-actions"><button type="button" class="cert-open"><span lang="it">Vedi certificato</span><span lang="en">View certificate</span></button><a href="https://www.credly.com/org/ibm-skillsbuild/badge/artificial-intelligence-fundamentals" target="_blank" rel="noopener"><span lang="it">Competenze su Credly</span><span lang="en">Skills on Credly</span> ↗</a></div>
+            <div class="tags"><span>AI</span><span>Credly</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+    <dialog class="cert-dialog" id="cert-dialog" aria-labelledby="cd-title">
+      <button type="button" class="cd-close" id="cd-close" aria-label="Chiudi">×</button>
+      <div class="cd-media" id="cd-media"></div>
+      <div class="cd-body">
+        <span class="label"><span lang="it">Ambito</span><span lang="en">Scope</span></span>
+        <h3 id="cd-title"></h3>
+        <p id="cd-scope"></p>
+        <div class="cert-actions" id="cd-links"></div>
+      </div>
+    </dialog>
+    <script>
+    (() => {
+      const dlg = document.getElementById('cert-dialog');
+      const open = card => {
+        const img = card.querySelector('.thumb-cert img');
+        const media = document.getElementById('cd-media');
+        media.replaceChildren(img ? img.cloneNode() : card.querySelector('.thumb-cert .course').cloneNode(true));
+        media.style.setProperty('--c', card.querySelector('.thumb-cert').style.getPropertyValue('--c'));
+        if (img) media.firstChild.removeAttribute('loading');
+        document.getElementById('cd-title').innerHTML = [...card.querySelectorAll('h3 > [lang]')].map(s => '<span lang="' + s.lang + '">' + s.textContent + '</span>').join('');
+        document.getElementById('cd-scope').innerHTML = card.querySelector('.cert-scope').innerHTML;
+        document.getElementById('cd-links').replaceChildren(...[...card.querySelectorAll('.cert-actions a')].map(a => a.cloneNode(true)));
+        dlg.showModal();
+      };
+      document.querySelectorAll('#certificazioni .project').forEach(card => {
+        card.querySelectorAll('.thumb-cert, .cert-open').forEach(b => b.addEventListener('click', () => open(card)));
+      });
+      document.getElementById('cd-close').addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    })();
+    </script>
+  </section>
+
+  <div class="wrap sec-divider" aria-hidden="true"><i></i><svg viewBox="0 0 572 422"><use href="#ir-logo" width="572" height="422"/></svg><i></i></div>
+
+  <!-- PROGETTI -->
+  <section id="progetti">
+    <div class="wrap">
+      <h2 class="section-title reveal"><span lang="it">Progetti</span><span lang="en">Projects</span></h2>
+      <div class="board proj-board reveal" id="proj-board" aria-label="Elenco dei progetti">
+        <div class="board-head">
+          <span class="cells board-title" style="--n:21" data-fixed-it="PARTENZE · PROGETTI" data-fixed-en="DEPARTURES · PROJECTS" role="heading" aria-level="3"></span>
+          <span class="cells board-clock" id="clock" style="--n:5" role="timer" aria-label="Ora attuale"></span>
+        </div>
+        <div class="board-cols" aria-hidden="true">
+          <span></span>
+          <span><span lang="it">Progetto</span><span lang="en">Project</span></span>
+          <span><span lang="it">Bin.</span><span lang="en">Plat.</span></span>
+          <span><span lang="it">Stato</span><span lang="en">Status</span></span>
+        </div>
+        <a class="board-row" href="#p-sito" aria-label="Creazione di questo sito, online"><span class="logo-tile" aria-hidden="true"><svg viewBox="0 0 572 422"><use href="#ir-logo" width="572" height="422"/></svg></span><span class="cells dest" style="--n:24" data-it="CREAZIONE DI QUESTO SITO" data-en="BUILDING THIS SITE" aria-hidden="true"></span><span class="plat">1</span><span class="cells stat" style="--n:9" data-it="ONLINE" data-en="LIVE" aria-hidden="true"></span></a>
+        <a class="board-row" href="/portale/" aria-label="Portale analisi gara, online"><span class="logo-tile" aria-hidden="true"><svg viewBox="0 0 572 422"><use href="#ir-logo" width="572" height="422"/></svg></span><span class="cells dest" style="--n:24" data-it="PORTALE ANALISI GARA" data-en="RACE ANALYSIS PORTAL" aria-hidden="true"></span><span class="plat">2</span><span class="cells stat" style="--n:9" data-it="ONLINE" data-en="LIVE" aria-hidden="true"></span></a>
+        <div class="board-row blank" aria-hidden="true"><span class="logo-tile"></span><span class="cells dest" style="--n:24"></span><span class="plat"></span><span class="cells stat" style="--n:9"></span></div>
+        <div class="board-foot">
+          <span aria-hidden="true">●</span>
+          <div class="tick"><span lang="it">Tocca un progetto per vederlo · Nuove partenze in arrivo · Buon viaggio</span><span lang="en">Tap a project to see it · More departures coming soon · Have a good trip</span></div>
+        </div>
+      </div>
+      <div class="projects">
+        <article class="project reveal" id="p-sito">
+          <div class="thumb thumb-build" aria-hidden="true">
+            <div class="win">
+              <div class="win-bar"><i></i><i></i><i></i><span>index.html</span></div>
+              <div class="win-body">
+                <div class="code">
+                  <span style="--w:62%"></span><span style="--w:78%; --i:1"></span><span style="--w:48%; --i:2"></span><span style="--w:70%; --i:3"></span><span style="--w:40%; --i:4"></span><span style="--w:66%; --i:5"></span><span style="--w:54%; --i:6"></span>
+                </div>
+                <div class="preview">
+                  <span class="pv-nav"></span><span class="pv-hero"></span><span class="pv-card"></span><span class="pv-card"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <span class="status"><span class="dot"></span><span lang="it">Online</span><span lang="en">Live</span></span>
+            <h3><span lang="it">Creazione di questo sito</span><span lang="en">Building this site</span></h3>
+            <p><span lang="it">Ho unito le conoscenze da perito informatico all'uso di Claude Code: dall'idea al design, fino al codice e alla pubblicazione. Questo sito è il risultato.</span><span lang="en">I combined my IT technician background with Claude Code, from the idea and the design to the code and publishing. This site is the result.</span></p>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Claude Code</span></div>
+          </div>
+        </article>
+        <article class="project reveal" id="p-f1">
+          <a class="thumb-link" href="/portale/" tabindex="-1" aria-hidden="true"><div class="thumb thumb-telemetry"><canvas id="telemetry"></canvas></div></a>
+          <div class="project-body">
+            <span class="status"><span class="dot"></span><span lang="it">Online</span><span lang="en">Live</span></span>
+            <h3><a class="proj-h" href="/portale/"><span lang="it">Portale analisi gara</span><span lang="en">Race analysis portal</span></a></h3>
+            <p><span lang="it">Un portale sulla Formula 1: notizie dal paddock, previsioni, gomme, telemetria e passo gara di ogni GP, con grafici e confronti tra piloti.</span><span lang="en">A Formula 1 portal: paddock news, predictions, tyres, telemetry and race pace for every GP, with charts and driver comparisons.</span></p>
+            <div class="tags"><span>Data viz</span><span>Canvas</span><span>Open data</span></div>
+            <a class="proj-link" href="/portale/"><span lang="it">Apri il portale</span><span lang="en">Open the portal</span> →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERESSI -->
+  <section id="interessi" style="padding-top:0">
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-inner">
+        <span lang="it">Formula 1</span><span lang="it">Ferrovie</span><span lang="it">Design</span><span lang="it">Informatica</span><span lang="it">Formula 1</span><span lang="it">Ferrovie</span><span lang="it">Design</span><span lang="it">Informatica</span>
+        <span lang="en">Formula 1</span><span lang="en">Railways</span><span lang="en">Design</span><span lang="en">Computing</span><span lang="en">Formula 1</span><span lang="en">Railways</span><span lang="en">Design</span><span lang="en">Computing</span>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <h2><span lang="it">Fuori dal codice</span><span lang="en">Away from the code</span></h2>
+        </div>
+      </div>
+      <div class="interests">
+        <article class="interest i-f1 reveal">
+          <span class="unit">Formula 1 · Lap</span>
+          <span class="big" id="laptime">1:21.046</span>
+          <p><span lang="it">Seguo ogni weekend di gara, dalle libere alla bandiera a scacchi. Strategie, gomme e telemetria mi affascinano quanto i sorpassi.</span><span lang="en">I follow every race weekend, from practice to the chequered flag. Strategy, tyres and telemetry fascinate me as much as overtakes.</span></p>
+          <span class="kerb" aria-hidden="true"></span>
+        </article>
+        <article class="interest i-rail reveal">
+          <span class="unit"><span lang="it">Ferrovie · km/h</span><span lang="en">Railways · km/h</span></span>
+          <span class="big">300</span>
+          <p><span lang="it">Treni, linee e orari. L'alta velocità italiana viaggia a 300 km/h, ma mi piacciono anche i regionali e la segnaletica delle stazioni.</span><span lang="en">Trains, lines and timetables. Italian high-speed trains run at 300 km/h, but I also love regional lines and station signage.</span></p>
+        </article>
+        <article class="interest i-design reveal">
+          <span class="unit">Design · px</span>
+          <span class="big">8pt</span>
+          <p><span lang="it">Griglie, tipografia, spaziature. Mi piace capire perché un'interfaccia funziona e rifarla meglio.</span><span lang="en">Grids, typography, spacing. I like working out why an interface works, then making it better.</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATTI -->
+  <section class="contact" id="contatti">
+    <div class="wrap">
+      <h2 class="section-title reveal"><span lang="it">Contatti</span><span lang="en">Contact</span></h2>      <div class="contact-row reveal">
+        <a class="write-btn" href="mailto:astancaiionrobert@gmail.com"><span lang="it">Scrivimi una email</span><span lang="en">Email me</span><span aria-hidden="true">→</span></a>
+        <span class="email"><code id="email">astancaiionrobert@gmail.com</code><button type="button" id="copy"><span lang="it">Copia</span><span lang="en">Copy</span></button></span>
+        <a class="social" href="https://github.com/aryax7ari" target="_blank" rel="noopener">GitHub</a>
+        <a class="social" href="https://www.instagram.com/_astancai.robert_/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <footer>
+        <span>© 2026 Robert Astancai</span>
+        <a href="#privacy" id="privacy-link"><span lang="it">Privacy e cookie</span><span lang="en">Privacy and cookies</span></a>
+      </footer>
+
+      <details class="privacy" id="privacy">
+        <summary><span lang="it">Informativa privacy e cookie</span><span lang="en">Privacy and cookie notice</span></summary>
+        <div lang="it">
+          <p>Questa informativa spiega quali dati tratta questo sito, ai sensi del Regolamento UE 2016/679 (GDPR).</p>
+          <h3>Titolare</h3>
+          <p>Robert Astancai, proprietario di questo portfolio. Puoi contattarmi all'indirizzo astancaiionrobert@gmail.com.</p>
+          <h3>Cookie e statistiche</h3>
+          <p>Il sito non usa cookie, né strumenti di statistica, profilazione o pubblicità, e non carica contenuti da servizi di terze parti. Per questo non c'è un banner dei cookie.</p>
+          <h3>Preferenza della lingua</h3>
+          <p>Quando scegli italiano o inglese, il sito salva questa scelta nella memoria del tuo browser (localStorage) per mostrartela alla visita successiva. Il dato resta sul tuo dispositivo, non mi viene inviato e puoi cancellarlo dalle impostazioni del browser.</p>
+          <h3>Se mi scrivi</h3>
+          <p>Uso il tuo indirizzo email e il contenuto del messaggio solo per risponderti (art. 6.1.b GDPR). Non li cedo a nessuno e li cancello quando non servono più.</p>
+          <h3>Hosting e link esterni</h3>
+          <p>Il sito è ospitato su GitHub Pages da GitHub, Inc. (USA), che può registrare dati tecnici di connessione, come l'indirizzo IP, per motivi di sicurezza e di funzionamento del servizio (legittimo interesse, art. 6.1.f GDPR), secondo la propria informativa privacy. Il trasferimento di questi dati negli USA avviene con le garanzie previste dal GDPR, come le clausole contrattuali standard. I link esterni (GitHub, Instagram e le pagine degli enti che hanno rilasciato le certificazioni) portano a siti che hanno le loro informative. Il Portale analisi gara (/portale/) ha le sue note legali e la sua informativa in fondo alla pagina.</p>
+          <h3>I tuoi diritti</h3>
+          <p>Puoi chiedermi in qualsiasi momento di accedere ai tuoi dati, correggerli o cancellarli scrivendomi. Puoi anche presentare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p>
+          <p class="updated">Ultimo aggiornamento: 30 novembre 2026</p>
+        </div>
+        <div lang="en">
+          <p>This notice explains what data this site processes, under EU Regulation 2016/679 (GDPR).</p>
+          <h3>Controller</h3>
+          <p>Robert Astancai, the owner of this portfolio. You can reach me at astancaiionrobert@gmail.com.</p>
+          <h3>Cookies and analytics</h3>
+          <p>This site uses no cookies and no analytics, profiling or advertising tools, and loads no content from third-party services. That's why there is no cookie banner.</p>
+          <h3>Language preference</h3>
+          <p>When you pick Italian or English, the site saves that choice in your browser's storage (localStorage) so it can show it on your next visit. It stays on your device, is never sent to me, and you can clear it in your browser settings.</p>
+          <h3>If you email me</h3>
+          <p>I use your email address and message only to reply to you (Art. 6.1.b GDPR). I don't share them with anyone and I delete them once they're no longer needed.</p>
+          <h3>Hosting and external links</h3>
+          <p>This site is hosted on GitHub Pages by GitHub, Inc. (USA), which may log technical connection data, such as your IP address, for security and to run the service (legitimate interest, Art. 6.1.f GDPR), under its own privacy policy. Transfers of this data to the USA rely on the safeguards set out in the GDPR, such as standard contractual clauses. External links (GitHub, Instagram and the pages of the organisations that issued my certifications) lead to sites with their own privacy notices. The Race analysis portal (/portale/) has its own legal notes and privacy notice at the bottom of the page.</p>
+          <h3>Your rights</h3>
+          <p>You can ask me at any time to access, correct or delete your data by emailing me. You can also lodge a complaint with the Italian Data Protection Authority (garanteprivacy.it).</p>
+          <p class="updated">Last updated: 30 November 2026</p>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+</div>
+
+<script>
+(function () {
+  const site = document.getElementById('site');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // project board (split-flap): each .cells row gets one tile per character, built from two halves and two moving flaps
+  const projBoard = document.getElementById('proj-board');
+  function buildCells(el, count) {
+    el.textContent = '';
+    for (let i = 0; i < count; i++) {
+      const c = document.createElement('span');
+      c.className = 'cell';
+      c.innerHTML = '<span class="top"><b></b></span><span class="bot" aria-hidden="true"><b></b></span><span class="flapT" aria-hidden="true"><b></b></span><span class="flapB" aria-hidden="true"><b></b></span>';
+      el.appendChild(c);
+    }
+  }
+  projBoard.querySelectorAll('.cells:not(.dest)').forEach(el => buildCells(el, +el.style.getPropertyValue('--n')));
+
+  // on phones the project names get two lines of 14 bigger tiles instead of one line of 24
+  const phone = window.matchMedia('(max-width: 600px)');
+  let destCols = 24, destRows = 1;
+  function layoutDest() {
+    destCols = phone.matches ? 14 : 24;
+    destRows = phone.matches ? 2 : 1;
+    projBoard.querySelectorAll('.cells.dest').forEach(el => {
+      el.style.setProperty('--n', destCols);
+      buildCells(el, destCols * destRows);
+    });
+  }
+  layoutDest();
+
+  // wraps a name onto the board's lines at word boundaries, padding each line to the full width
+  function wrapText(text) {
+    if (destRows === 1) return text;
+    const lines = [''];
+    text.split(' ').forEach(w => {
+      const cur = lines[lines.length - 1];
+      if (!cur) lines[lines.length - 1] = w;
+      else if ((cur + ' ' + w).length <= destCols) lines[lines.length - 1] = cur + ' ' + w;
+      else lines.push(w);
+    });
+    return lines.map(l => l.padEnd(destCols)).join('');
+  }
+  const boardRows = [...projBoard.querySelectorAll('.cells[data-it]')];
+  let boardOn = false, boardRun = 0;
+
+  function setTile(cell, ch) {
+    cell.dataset.ch = ch;
+    cell.classList.remove('go');
+    cell.querySelectorAll('b').forEach(b => { b.textContent = ch; });
+  }
+
+  // one flip: the old letter's upper half folds down and the new letter's lower half drops into place
+  function flipTo(cell, ch) {
+    const old = cell.dataset.ch || '';
+    const [top, bot, flapT, flapB] = cell.querySelectorAll('b');
+    top.textContent = ch;
+    bot.textContent = old;
+    flapT.textContent = old;
+    flapB.textContent = ch;
+    cell.dataset.ch = ch;
+    cell.classList.remove('go');
+    void cell.offsetWidth;
+    cell.classList.add('go');
+  }
+
+  // every tile steps through the alphabet one flap at a time (A, B, C...) and stops on its own letter
+  const ORDER = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789./-';
+  function flap(el, text, run) {
+    [...el.children].forEach((cell, i) => {
+      const target = (text[i] || ' ').toUpperCase();
+      const end = ORDER.indexOf(target) < 0 ? ORDER.length - 1 : ORDER.indexOf(target);
+      let pos = 0;
+      setTile(cell, '');
+      if (end === 0) return;
+      setTimeout(() => {
+        const t = setInterval(() => {
+          if (run !== boardRun) { clearInterval(t); return; }
+          pos++;
+          flipTo(cell, pos === end && ORDER.indexOf(target) < 0 ? target : ORDER[pos]);
+          if (pos >= end) clearInterval(t);
+        }, 170);
+      }, i * 90);
+    });
+  }
+
+  // rows fill in when the board scrolls into view and clear when it leaves, so it refills every time
+  function fillBoard() {
+    const run = ++boardRun, lang = site.dataset.lang;
+    boardRows.forEach((el, i) => setTimeout(() => { if (run === boardRun) flap(el, el.classList.contains('dest') ? wrapText(el.dataset[lang]) : el.dataset[lang], run); }, i * 900));
+  }
+  function clearBoard() { boardRun++; boardRows.forEach(row => [...row.children].forEach(c => setTile(c, ''))); }
+  phone.addEventListener('change', () => { boardRun++; layoutDest(); if (boardOn) fillBoard(); });
+
+  function setLang(lang) {
+    site.dataset.lang = lang;
+    document.documentElement.lang = lang;
+    langBtn.setAttribute('aria-label', lang === 'it' ? 'Switch to English' : "Passa all'italiano");
+    projBoard.querySelectorAll('[data-fixed-it]').forEach(el => {
+      const text = el.dataset['fixed' + lang[0].toUpperCase() + lang.slice(1)];
+      el.setAttribute('aria-label', text);
+      [...el.children].forEach((c, i) => setTile(c, text[i] || ''));
+    });
+    if (boardOn) fillBoard();
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  }
+
+  const langBtn = document.getElementById('lang-toggle');
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  setLang(saved === 'en' ? 'en' : 'it');
+  langBtn.addEventListener('click', () => setLang(site.dataset.lang === 'it' ? 'en' : 'it'));
+
+  // the footer link opens the privacy notice before jumping to it
+  document.getElementById('privacy-link').addEventListener('click', () => { document.getElementById('privacy').open = true; });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !boardOn) { boardOn = true; fillBoard(); }
+      else if (!e.isIntersecting && boardOn) { boardOn = false; clearBoard(); }
+    }, { threshold: .35 }).observe(projBoard);
+  } else { boardOn = true; fillBoard(); }
+
+  // board clock: five split-flap tiles (HH:MM); each changed digit flips forward one number at a time
+  const clock = document.getElementById('clock');
+  const clockTiles = [...clock.children];
+  setTile(clockTiles[2], ':');
+  function stepDigit(cell, target) {
+    const t = setInterval(() => {
+      const cur = cell.dataset.ch === '' || cell.dataset.ch === undefined ? -1 : +cell.dataset.ch;
+      if (String(cur) === target) { clearInterval(t); return; }
+      flipTo(cell, String((cur + 1) % 10));
+    }, 170);
+  }
+  const tick = () => {
+    const d = new Date();
+    const hhmm = String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0');
+    [0, 1, 3, 4].forEach((pos, i) => { if (clockTiles[pos].dataset.ch !== hhmm[i]) stepDigit(clockTiles[pos], hhmm[i]); });
+  };
+  tick(); setInterval(tick, 5000);
+
+  // active link in the pill nav
+  const links = [...document.querySelectorAll('.menu .link')];
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('section[id]').forEach(s => io.observe(s));
+  }
+
+  // copy email
+  const copyBtn = document.getElementById('copy');
+  copyBtn.addEventListener('click', () => {
+    const text = document.getElementById('email').textContent;
+    const done = () => { const l = site.dataset.lang; copyBtn.querySelector('[lang="' + l + '"]').textContent = l === 'it' ? 'Copiato' : 'Copied'; };
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents(document.getElementById('email')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  });
+
+  // lap timer: counts like a live timing screen
+  const lap = document.getElementById('laptime');
+  if (!reduce) {
+    let ms = 81046;
+    setInterval(() => {
+      ms += 37 + Math.floor(Math.random() * 20);
+      if (ms > 84999) ms = 79800 + Math.floor(Math.random() * 1500);
+      const m = Math.floor(ms / 60000), s = Math.floor(ms / 1000) % 60, r = ms % 1000;
+      lap.textContent = m + ':' + String(s).padStart(2, '0') + '.' + String(r).padStart(3, '0');
+    }, 60);
+  }
+
+  // telemetry thumbnail: two speed traces drawn on canvas
+  const cv = document.getElementById('telemetry');
+  const ctx = cv.getContext('2d');
+  function speed(x, phase) {
+    return .55 + .3 * Math.sin(x * 9 + phase) + .12 * Math.sin(x * 23 + phase * 2) - .18 * Math.max(0, Math.sin(x * 4.5 + 1));
+  }
+  let off = 0;
+  function draw() {
+    const w = cv.clientWidth, h = cv.clientHeight, dpr = window.devicePixelRatio || 1;
+    if (cv.width !== w * dpr) { cv.width = w * dpr; cv.height = h * dpr; }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const css = getComputedStyle(document.documentElement);
+    ctx.strokeStyle = 'rgba(255,255,255,.08)';
+    for (let y = 1; y < 5; y++) { ctx.beginPath(); ctx.moveTo(0, h * y / 5); ctx.lineTo(w, h * y / 5); ctx.stroke(); }
+    [[css.getPropertyValue('--mint').trim() || '#7ff0dd', 0], [css.getPropertyValue('--signal').trim() || '#e5412f', .7]].forEach(([c, p]) => {
+      ctx.strokeStyle = c; ctx.lineWidth = 2; ctx.beginPath();
+      for (let i = 0; i <= w; i += 2) {
+        const v = speed(i / w + off, p);
+        const y = h - v * h * .8 - h * .08;
+        i ? ctx.lineTo(i, y) : ctx.moveTo(i, y);
+      }
+      ctx.stroke();
+    });
+    if (!reduce) { off += .0015; requestAnimationFrame(draw); }
+  }
+  draw();
+
+  // scroll animations: every title and paragraph animates in when it enters the screen, from below when
+  // scrolling down and from above when scrolling up, and resets when it leaves so it plays again next time
+  const animated = [...document.querySelectorAll('h1, h2, h3, figcaption, .band-kicker, .band-statement, .about-statement, .hero-card p, .project-body p, .interest p, .interest .big, .interest .unit, .eyebrow, .contact-row')]
+    .filter(el => !el.closest('.privacy, .proj-board'));
+  animated.forEach(el => {
+    el.classList.add('sa');
+    if (el.matches('h1, h2, .band-kicker, .eyebrow')) el.classList.add('sa-title');
+    const sibs = [...el.parentElement.children].filter(c => animated.includes(c));
+    el.style.setProperty('--sa-d', Math.min(sibs.indexOf(el), 4) * 0.08 + 's');
+  });
+  if ('IntersectionObserver' in window) {
+    const sio = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); return; }
+      e.target.classList.remove('in');
+      e.target.classList.toggle('above', e.boundingClientRect.top < 0);
+    }), { threshold: 0.15 });
+    requestAnimationFrame(() => animated.forEach(el => sio.observe(el)));
+  } else animated.forEach(el => el.classList.add('in'));
+})();
+
+/* the whole portal box opens the portal */
+(function () { var c = document.getElementById('p-f1'); if (c) c.addEventListener('click', function (e) { if (e.target.closest('a')) return; location.href = '/portale/'; }); })();
+</script>
+
+</body>
+</html>
