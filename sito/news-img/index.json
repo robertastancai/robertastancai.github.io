@@ -608,5 +608,39 @@
   }
  ],
  "circuit:Lusail": [],
- "circuit:Yas Marina": []
+ "circuit:Yas Marina": [],
+ "team:Racing Bulls": [
+  {
+   "file": "215bf7eb81.jpg",
+   "title": "File:2026 Chinese GP - Racing Bulls - Arvid Lindblad - Qualifying.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Racing_Bulls_-_Arvid_Lindblad_-_Qualifying.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "273437dbac.jpg",
+   "title": "File:2026 Chinese GP - Racing Bulls - Liam Lawson - Qualifying.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Racing_Bulls_-_Liam_Lawson_-_Qualifying.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "c7b66c25a8.jpg",
+   "title": "File:2026 Chinese GP - Racing Bulls - Liam Lawson - FP1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Racing_Bulls_-_Liam_Lawson_-_FP1.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "f9a6771062.jpg",
+   "title": "File:2026 Singapore GP - Racing Bulls - Arvid Lindblad - Sprint Race.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Singapore_GP_-_Racing_Bulls_-_Arvid_Lindblad_-_Sprint_Race.jpg",
+   "author": "Liauzh",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ ]
 }
