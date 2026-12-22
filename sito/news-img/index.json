@@ -643,5 +643,39 @@
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
   }
  ],
- "circuit:Miami International Autodrome": []
+ "circuit:Miami International Autodrome": [],
+ "team:Alpine": [
+  {
+   "file": "47a5bdaf3c.jpg",
+   "title": "File:2026 Chinese GP - Alpine - Pierre Gasly - Qualifying.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Alpine_-_Pierre_Gasly_-_Qualifying.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "4ad8bb94f6.jpg",
+   "title": "File:2026 Chinese GP - Alpine - Franco Colapinto - Qualifying.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Alpine_-_Franco_Colapinto_-_Qualifying.jpg",
+   "author": "Liauzh",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "1abdb946f1.jpg",
+   "title": "File:F1 2026, Alpine F1 Team, Alpine A526, Pierre Gasly, Spa Francorchamps (55425960465).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:F1_2026,_Alpine_F1_Team,_Alpine_A526,_Pierre_Gasly,_Spa_Francorchamps_(55425960465).jpg",
+   "author": "Der Alf",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "6ec93180c4.jpg",
+   "title": "File:FIA F1 Austria 2026 Alpine.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2026_Alpine.jpg",
+   "author": "Lukas Raich",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ ]
 }
